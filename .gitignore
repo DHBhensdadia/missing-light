@@ -1,0 +1,27 @@
+# Local configuration
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+/.venv/
+/node_modules/
+__pycache__/
+/.cache/
+
+# Local observations, training output and derived products
+/data/raw/
+/data/processed/
+/checkpoints/
+/runs/
+/artifacts/
+/exports/
+*.fits
+*.fits.gz
+*.fits.fz
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.log

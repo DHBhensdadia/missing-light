@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.fits binary
+*.fits.gz binary
+*.fits.fz binary
+*.safetensors binary
+*.ckpt binary
+*.pt binary
+*.pth binary
+*.onnx binary
