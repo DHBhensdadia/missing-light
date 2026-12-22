@@ -40,6 +40,8 @@ uv run --locked python scripts/verify_wheel.py
 
 Tests use synthetic inputs and block Python socket access by default. The package check builds a wheel from the source distribution, verifies an incomplete installation fails as expected and tests both entry points with only locked runtime dependencies. It runs outside the checkout in a temporary environment. CI repeats these checks on Linux, macOS and Windows.
 
+Automatic checks use Intel macOS runners. To repeat the suite with Apple silicon, open **Actions → Verify → Run workflow** and select the branch. Both paths run the same tests. Manual runs have a separate result and cannot replace a pull request check.
+
 ## Local data
 
 Keep observations, workspace databases, credentials, trained models and generated results out of Git. Prefer a separate workspace for scientific work. Local `data/raw/`, `data/processed/`, `runs/`, `checkpoints/`, `artifacts/` and `exports/` are ignored. Inspect staged files before publishing.
