@@ -56,6 +56,51 @@ def verify(directory: Path) -> None:
     report = doctor(command, expected=0)
     if doctor(python, "-I", "-m", "missing_light", expected=0) != report:
         raise RuntimeError("Console and module diagnostics disagree after restart")
+
+    def case(*args: str) -> dict[str, object]:
+        result = subprocess.run(
+            [
+                python,
+                "-I",
+                "-m",
+                "missing_light",
+                "case",
+                "test case.sqlite",
+                *args,
+                "--by",
+                "observer",
+                "--json",
+            ],
+            cwd=directory,
+            env=env,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        data: dict[str, object] = json.loads(result.stdout)["data"]
+        return data
+
+    case("init", "--question", "How much light was lost?")
+    case("revise", "--input", str(ROOT / "examples/window.json"), "--reason", "First window")
+    case(
+        "plan",
+        "--revision",
+        "2",
+        "--center",
+        "1",
+        "--duration-hours",
+        "1.2",
+        "--seed",
+        "17",
+        "--minimum",
+        "3",
+    )
+    output = case("execute", "3")["output"]
+    if not isinstance(output, dict) or abs(output["loss_ppm"] - 2500) > 1e-6:
+        raise RuntimeError("Unexpected loss from installed wheel")
+    comparison = case("replay", "3")["comparison"]
+    if not isinstance(comparison, dict) or comparison["passed"] is not True:
+        raise RuntimeError("Replay failed after restart")
     print(f"Verified {wheel.name} with locked runtime dependencies.")
 
 
