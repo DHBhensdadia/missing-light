@@ -1,6 +1,6 @@
 # Missing Light
 
-Tools for investigating dips in stellar brightness and identifying which star in a crowded field dimmed. The initial focus is TESS photometry. The current package checks the local scientific environment. Observation analysis is still in development.
+Tools for investigating dips in stellar brightness and identifying which star in a crowded field dimmed. The initial focus is TESS photometry. The local tools keep a record of selections and judgements, measure loss in supplied windows and replay those measurements against the original evidence. They accept prepared light curves. Native telescope file import and discovery are still in development.
 
 ## Check your installation
 
@@ -25,6 +25,14 @@ Use `missing-light doctor --json` in the activated environment for automation. R
 
 If a library fails, check the active interpreter and run `uv sync --locked` again. For a damaged installation use `uv sync --locked --reinstall`. If SQLite fails, check available temporary storage, permissions and Python's sqlite3 support. Rerun the diagnostic after repairs.
 
+## Investigate a light curve
+
+Follow the [worked investigation](docs/investigations.md) to annotate a sample, change the mask and finish a measurement planned before the change. The [synthetic table](examples/window.json) gives 2,500 ppm loss on the first selection. Removing one central sample leaves too little evidence for the second. The case can replay both outcomes offline.
+
+```sh
+uv run --offline --no-sync missing-light case demo.sqlite --help
+```
+
 ## Development
 
 Keep packaging metadata in `pyproject.toml` and commit changes to `uv.lock` alongside dependency changes. Use `uv lock` to update the lock deliberately. Run the following checks before opening a pull request.
@@ -38,7 +46,7 @@ uv run --locked pytest -q
 uv run --locked python scripts/verify_wheel.py
 ```
 
-Tests use synthetic inputs and block Python socket access by default. The package check builds a wheel from the source distribution, verifies an incomplete installation fails as expected and tests both entry points with only locked runtime dependencies. It runs outside the checkout in a temporary environment. CI repeats these checks on Linux, macOS and Windows.
+Tests use synthetic inputs and block Python socket access by default. The package check builds a wheel from the source distribution, verifies an incomplete installation fails as expected and tests both entry points with only locked runtime dependencies. It also creates, measures and replays a case across process restarts. It runs outside the checkout in a temporary environment. CI repeats these checks on Linux, macOS and Windows.
 
 Automatic checks use Intel macOS runners. To repeat the suite with Apple silicon, open **Actions → Verify → Run workflow** and select the branch. Both paths run the same tests. Manual runs have a separate result and cannot replace a pull request check.
 
