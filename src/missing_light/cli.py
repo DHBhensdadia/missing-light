@@ -1,0 +1,47 @@
+"""Command-line entry point for the local installation."""
+
+import argparse
+import json
+import platform
+from collections.abc import Sequence
+from dataclasses import asdict
+from importlib.metadata import version
+
+from .diagnostics import run_checks
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    release = version("missing-light")
+    parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
+    commands = parser.add_subparsers(required=True)
+    doctor = commands.add_parser(
+        "doctor",
+        help="check the local installation",
+        description="Test synthetic flux, time precision and temporary storage offline.",
+        allow_abbrev=False,
+    )
+    doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
+    args = parser.parse_args(argv)
+
+    checks = run_checks()
+    passed = all(check.passed for check in checks)
+    python = platform.python_version()
+    if args.json:
+        report = {
+            "schema_version": 1,
+            "version": release,
+            "python": python,
+            "passed": passed,
+            "checks": [asdict(check) for check in checks],
+        }
+        print(json.dumps(report, allow_nan=False))
+    else:
+        print(f"Missing Light {release} / Python {python}")
+        for check in checks:
+            status = "PASS" if check.passed else "FAIL"
+            component = f"{check.name} {check.version}" if check.version else check.name
+            print(f"  {status}  {component:<16}  {check.detail}")
+            if check.remedy:
+                print(f"        {check.remedy}")
+    return 0 if passed else 1

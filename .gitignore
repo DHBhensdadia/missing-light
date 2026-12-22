@@ -8,6 +8,22 @@ Thumbs.db
 /node_modules/
 __pycache__/
 /.cache/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+/.coverage.*
+/htmlcov/
+/dist/
+/build/
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.sqlite-*
+*.sqlite3-*
 
 # Local observations, training output and derived products
 /data/raw/

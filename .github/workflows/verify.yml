@@ -1,0 +1,64 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        python: ["3.12", "3.13", "3.14"]
+        include:
+          - os: macos-15
+            python: "3.14"
+          - os: windows-2025
+            python: "3.14"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: ${{ matrix.python }}
+          enable-cache: false
+          require-checksums: true
+          checksum: >-
+            ${{ runner.os == 'Linux' && '5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9'
+                || runner.os == 'macOS' && '9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1'
+                || '4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f' }}
+      - name: Install locked environment
+        run: uv sync --locked
+      - name: Check lint
+        run: uv run --locked ruff check .
+      - name: Check formatting
+        run: uv run --locked ruff format --check .
+      - name: Check types
+        run: uv run --locked mypy
+      - name: Run test suite
+        run: uv run --locked pytest -q
+      - name: Test installed wheel
+        run: uv run --locked python scripts/verify_wheel.py
+
+  verify:
+    name: Runtime verification
+    needs: test
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every platform to pass
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: test "$RESULT" = success

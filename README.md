@@ -1,11 +1,45 @@
-# Exoplanet transit analysis
+# Missing Light
 
-This project aims to identify dips in stellar brightness, compare possible causes and determine which star in a crowded field actually dimmed. The initial scientific focus is TESS photometry.
+Tools for investigating dips in stellar brightness and identifying which star in a crowded field dimmed. The initial focus is TESS photometry. The current package checks the local scientific environment. Observation analysis is still in development.
 
-## Development status
+## Check your installation
 
-The repository is ready for development. There is no runnable application or trained model yet.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run these commands from the checkout. CI uses uv 0.14.0. The default is Python 3.14, with support for 3.12 through 3.14. Initial setup needs access to Python and package downloads unless they are already cached.
+
+```sh
+uv sync --locked
+uv run --locked missing-light doctor
+```
+
+The diagnostic uses synthetic samples and a disposable SQLite file. It reads no observations and needs no credentials, network connection or GPU. To run without syncing or downloading anything after setup, use `uv run --offline --no-sync missing-light doctor`.
+
+| Check | What must work |
+|---|---|
+| NumPy | Recover the expected 2,500 ppm loss after excluding flagged and missing samples. |
+| Astropy | Preserve a one-microsecond separation between two TDB instants near Julian date 2,457,000. |
+| SQLite | Commit one row, roll back another and recover only the committed row after reopening the file. |
+
+Passing verifies these operations in the current environment. It cannot establish the accuracy of a telescope clock, data quality or write access to a different directory.
+
+Use `missing-light doctor --json` in the activated environment for automation. Report format 1 includes the package and Python versions, an overall `passed` flag and an ordered list of checks with component, version, outcome, detail and remedy. The command exits with 0 on success, 1 for failed checks and 2 for invalid arguments. Usage errors go to standard error. The module entry point is `python -m missing_light`.
+
+If a library fails, check the active interpreter and run `uv sync --locked` again. For a damaged installation use `uv sync --locked --reinstall`. If SQLite fails, check available temporary storage, permissions and Python's sqlite3 support. Rerun the diagnostic after repairs.
+
+## Development
+
+Keep packaging metadata in `pyproject.toml` and commit changes to `uv.lock` alongside dependency changes. Use `uv lock` to update the lock deliberately. Run the following checks before opening a pull request.
+
+```sh
+uv sync --locked
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked mypy
+uv run --locked pytest -q
+uv run --locked python scripts/verify_wheel.py
+```
+
+Tests use synthetic inputs and block Python socket access by default. The package check builds a wheel from the source distribution, verifies an incomplete installation fails as expected and tests both entry points with only locked runtime dependencies. It runs outside the checkout in a temporary environment. CI repeats these checks on Linux, macOS and Windows.
 
 ## Local data
 
-Keep downloaded observations in `data/raw/`, derived observations in `data/processed/`, and training output in `runs/` or `checkpoints/`. These directories are excluded from version control. Keep credentials in local configuration and omit them from example files.
+Keep observations, workspace databases, credentials, trained models and generated results out of Git. Prefer a separate workspace for scientific work. Local `data/raw/`, `data/processed/`, `runs/`, `checkpoints/`, `artifacts/` and `exports/` are ignored. Inspect staged files before publishing.
