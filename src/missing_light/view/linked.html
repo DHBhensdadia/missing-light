@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Investigation</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="explore">Explore</button
+          ><button id="display">Display</button
+          ><button id="save">Bookmark</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >Open this offline report with JavaScript enabled to inspect the
+        evidence.</noscript
+      >
+      <div id="status" role="status">Reading the selected revision…</div>
+      <div class="intro">
+        <div>
+          <div id="kind" class="eyebrow"></div>
+          <h1 id="title"></h1>
+          <p class="meta" id="source"></p>
+        </div>
+        <div class="outcome">
+          <div class="eyebrow">Supported windows</div>
+          <div id="measure"></div>
+          <p id="period" class="meta"></p>
+        </div>
+      </div>
+      <nav id="views" aria-label="Investigation"></nav>
+      <div class="workspace">
+        <section class="field" aria-labelledby="heading">
+          <div class="toolbar">
+            <h2 id="heading" tabindex="-1"></h2>
+            <button id="zoom">Zoom to sample</button>
+          </div>
+          <p class="meta" id="caption"></p>
+          <div id="plots"></div>
+          <div
+            id="ledger"
+            class="scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Timed exposures"
+          ></div>
+          <div class="toolbar" id="paging">
+            <button id="prev">Previous</button
+            ><span class="meta" id="pages"></span
+            ><button id="next">Next</button>
+          </div>
+          <p class="meta" id="key"></p>
+        </section>
+        <aside class="probe" aria-label="Selected exposure">
+          <div class="toolbar">
+            <h2>Exposure</h2>
+            <span id="cycle" class="eyebrow"></span>
+          </div>
+          <form id="jump">
+            <label for="lookup">Cadence</label
+            ><input
+              id="lookup"
+              inputmode="numeric"
+              autocomplete="off"
+              required
+            /><button>Go</button>
+          </form>
+          <div class="stepper">
+            <button id="earlier" aria-label="Earlier exposure">−</button
+            ><input
+              id="scrub"
+              type="range"
+              min="0"
+              aria-label="Exposure in time order"
+            /><button id="later" aria-label="Later exposure">+</button>
+          </div>
+          <p id="reason"></p>
+          <dl id="readout"></dl>
+          <div class="event">
+            <h3 id="eventTitle"></h3>
+            <p id="counts" class="meta"></p>
+          </div>
+          <button id="compare">Compare events</button>
+        </aside>
+      </div>
+      <footer>
+        <span id="reference"></span>
+        <div class="actions">
+          <button id="lesson">Profile exercise</button
+          ><button id="method">Source &amp; method ↗</button>
+        </div>
+      </footer>
+    </main>
+    <div class="sr" role="status" id="announce" aria-atomic="true"></div>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="toolbar">
+        <h2 id="panelTitle" tabindex="-1"></h2>
+        <button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

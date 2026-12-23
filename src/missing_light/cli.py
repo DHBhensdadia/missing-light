@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dataclasses import asdict
 from importlib.metadata import version
 
-from . import case_cli, import_cli, inspection, reference_cli
+from . import case_cli, import_cli, inspection, linked, reference_cli
 from .diagnostics import run_checks
 
 
@@ -16,6 +16,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    linked.configure(
+        commands.add_parser(
+            "investigate", help="link a case revision to a periodic clock", allow_abbrev=False
+        )
+    )
     inspection.configure(
         commands.add_parser("inspect", help="create an offline event inspector", allow_abbrev=False)
     )
@@ -43,6 +48,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "investigate":
+        return linked.run(args)
     if args.command == "inspect":
         return inspection.run(args)
     if args.command == "ingest":
