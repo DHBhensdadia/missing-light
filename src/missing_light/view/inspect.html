@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Event inspector</title>
+    <style>
+      @CSS@
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10" />
+            <path d="M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="tools">
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path
+                d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"
+              /></svg
+            >Explore
+          </button>
+          <button id="display">
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M1 5h8m4 0h6M1 15h4m4 0h10" />
+              <circle cx="11" cy="5" r="2.3" />
+              <circle cx="7" cy="15" r="2.3" /></svg
+            >Display
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >This local inspector requires JavaScript. The source table remains
+        unchanged.</noscript
+      >
+      <div id="loading" role="status">Reading the embedded observation…</div>
+      <div id="ready" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow" id="kind"></div>
+            <h1 id="title"></h1>
+            <p class="meta" id="source"></p>
+          </div>
+          <div class="outcome">
+            <div id="measureLabel" class="eyebrow"></div>
+            <div id="measure"></div>
+            <div id="scatter" class="meta"></div>
+          </div>
+        </div>
+        <div class="workspace">
+          <section aria-label="Observation" class="field">
+            <div class="toolbar">
+              <h2 id="viewHeading">Light curve</h2>
+              <div role="group" aria-label="Evidence view" class="switch">
+                <button id="plot" aria-pressed="true">
+                  <svg aria-hidden="true" viewBox="0 0 20 20">
+                    <path d="M1 6h4l3 9h4l3-9h4" /></svg
+                  >Plot
+                </button>
+                <button id="table" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 20 20">
+                    <path d="M2 3h16v14H2zM2 8h16M2 12.5h16M8 3v14" /></svg
+                  >Table
+                </button>
+              </div>
+            </div>
+            <div id="figure">
+              <div id="units"></div>
+              <div id="canvas">
+                <svg
+                  id="chart"
+                  role="img"
+                  aria-labelledby="viewHeading units"
+                  aria-describedby="summary"
+                ></svg>
+              </div>
+              <div id="legend">
+                <span>● &nbsp;Eligible</span><span>× &nbsp;Excluded</span
+                ><span>◎ &nbsp;Selected</span>
+              </div>
+            </div>
+            <div id="ledger" hidden>
+              <div
+                tabindex="0"
+                role="region"
+                aria-label="Scrollable timed samples"
+                class="scroll"
+              >
+                <table>
+                  <caption id="caption"></caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Cadence</th>
+                      <th scope="col">TDB offset (d)</th>
+                      <th scope="col" id="fluxHeading"></th>
+                      <th scope="col">Contribution</th>
+                      <th scope="col">Row</th>
+                    </tr>
+                  </thead>
+                  <tbody id="entries"></tbody>
+                </table>
+              </div>
+              <div class="pager">
+                <button id="earlier">Previous page</button
+                ><span id="pages"></span><button id="later">Next page</button>
+              </div>
+            </div>
+            <p id="summary"></p>
+          </section>
+          <section class="probe" aria-labelledby="probeHeading">
+            <h2 id="probeHeading">Selected sample</h2>
+            <div id="selection">
+              <div class="stepper">
+                <button id="prev" aria-label="Previous sample">←</button
+                ><label for="cursor" class="sr">Sample in time order</label
+                ><input
+                  id="cursor"
+                  type="range"
+                  step="1"
+                  min="0"
+                  aria-describedby="keyHint"
+                /><button id="next" aria-label="Next sample">→</button>
+              </div>
+              <p class="meta" id="keyHint">
+                Use arrow keys to step through time.
+              </p>
+              <form id="jump">
+                <label for="lookup">Cadence</label
+                ><input
+                  id="lookup"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  required
+                  aria-describedby="message"
+                /><button>Go</button>
+              </form>
+              <div role="alert" id="message"></div>
+              <dl id="facts"></dl>
+              <div class="audio">
+                <button id="tone">
+                  <svg aria-hidden="true" viewBox="0 0 20 20">
+                    <path d="M2 8v4m4-8v12m4-15v18m4-14v10m4-8v6" /></svg
+                  ><span id="play">Play pitch</span></button
+                ><span id="hz"></span>
+              </div>
+            </div>
+            <p id="empty" hidden>
+              No timestamp falls in this interval. Check the reference day and
+              supplied centre.
+            </p>
+            <button class="primary" id="inspect">
+              Inspect event <span aria-hidden="true">↗</span>
+            </button>
+          </section>
+        </div>
+        <footer>
+          <span id="clock"></span
+          ><button id="origin">
+            Source &amp; method <span aria-hidden="true">↗</span>
+          </button>
+        </footer>
+      </div>
+    </main>
+    <div id="live" class="sr" role="status" aria-atomic="true"></div>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="toolbar">
+        <h2 id="panelTitle" tabindex="-1"></h2>
+        <button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
