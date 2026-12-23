@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dataclasses import asdict
 from importlib.metadata import version
 
-from . import case_cli
+from . import case_cli, reference_cli
 from .diagnostics import run_checks
 
 
@@ -16,6 +16,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    reference_cli.configure(
+        commands.add_parser(
+            "reference", help="group evidence and evaluate periodic alerts", allow_abbrev=False
+        )
+    )
     case_cli.configure(
         commands.add_parser(
             "case", help="record and replay a local investigation", allow_abbrev=False
@@ -30,6 +35,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "reference":
+        return reference_cli.run(args)
     if args.command == "case":
         return case_cli.run(args)
     checks = run_checks()

@@ -101,6 +101,24 @@ def verify(directory: Path) -> None:
     comparison = case("replay", "3")["comparison"]
     if not isinstance(comparison, dict) or comparison["passed"] is not True:
         raise RuntimeError("Replay failed after restart")
+    trial = directory / "reference trial"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    checked = subprocess.run(
+        [command, "reference", "compare", "study.json", "alerts.json", "--tables", ".", "--json"],
+        cwd=trial,
+        env=env,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    scores = json.loads(checked.stdout)
+    if scores["table_check"]["verified"] != 4 or scores["changed"] != ["alert-b"]:
+        raise RuntimeError("The installed evaluator missed a table or a changed classification")
     print(f"Verified {wheel.name} with locked runtime dependencies.")
 
 
