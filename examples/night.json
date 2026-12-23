@@ -1,0 +1,21 @@
+{
+  "target": "Star A",
+  "observation": "Night 1",
+  "product": "Aperture photometry",
+  "release": "1",
+  "release_notes": "Synthetic V-band observations",
+  "columns": {
+    "cadence": "slot",
+    "time": "btjd",
+    "flux": "mag",
+    "error": "sigma",
+    "quality": "flag"
+  },
+  "kind": "magnitude",
+  "unit": "mag",
+  "reference_mag": 10,
+  "clock": "BTJD_TDB",
+  "stamp": "middle",
+  "cadence_s": 864,
+  "exposure_s": 120
+}

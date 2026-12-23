@@ -1,6 +1,6 @@
 # Missing Light
 
-Tools for investigating dips in stellar brightness and identifying which star in a crowded field dimmed. The initial focus is TESS photometry. The local tools keep a record of selections and judgements, measure loss in supplied windows and replay those measurements against the original evidence. They accept prepared light curves. Native telescope file import and discovery are still in development.
+Tools for investigating dips in stellar brightness and identifying which star in a crowded field dimmed. The initial focus is TESS photometry. The local tools keep a record of selections and judgements, measure loss in supplied windows and replay those measurements against the original evidence. Start with a local TESS SPOC light curve, mapped personal observations or a prepared table.
 
 ## Check your installation
 
@@ -24,6 +24,16 @@ Passing verifies these operations in the current environment. It cannot establis
 Use `missing-light doctor --json` in the activated environment for automation. Report format 1 includes the package and Python versions, an overall `passed` flag and an ordered list of checks with component, version, outcome, detail and remedy. The command exits with 0 on success, 1 for failed checks and 2 for invalid arguments. Usage errors go to standard error. The module entry point is `python -m missing_light`.
 
 If a library fails, check the active interpreter and run `uv sync --locked` again. For a damaged installation use `uv sync --locked --reinstall`. If SQLite fails, check available temporary storage, permissions and Python's sqlite3 support. Rerun the diagnostic after repairs.
+
+## Audit observations
+
+Use the [import guide](docs/ingestion.md) to check competing star identities, inspect clock corrections and explain gaps before creating a case. Try this synthetic night from the checkout.
+
+```sh
+uv run --offline --no-sync missing-light ingest read examples/night.csv --map examples/night.json --exclude "3=cloud" --row 1 --timeline
+```
+
+Three of six slots remain usable. Two missing values and a quality flag affect the same slot.
 
 ## Investigate a light curve
 
