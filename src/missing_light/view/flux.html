@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Flux comparison</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >This comparison needs JavaScript. The original light curve is
+        unchanged.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div class="eyebrow" id="target"></div>
+          <h1>Aperture comparison</h1>
+          <p class="meta" id="timing"></p>
+        </div>
+        <div class="outcome">
+          <div class="eyebrow">Common exposures</div>
+          <div id="total"></div>
+          <p class="meta">Two reductions of the same light</p>
+        </div>
+      </div>
+      <p id="empty" hidden>
+        No predicted centre falls within the timed span. Check the epoch and
+        period in Method &amp; source.
+      </p>
+      <div id="content" hidden>
+        <div class="workspace">
+          <section class="field" aria-label="Aligned reductions">
+            <div class="toolbar">
+              <div class="actions">
+                <button id="prev" aria-label="Previous cycle">←</button
+                ><select id="cycle" aria-label="Predicted cycle"></select
+                ><button id="next" aria-label="Next cycle">→</button>
+              </div>
+              <div class="actions" role="group" aria-label="Visible reductions">
+                <button id="both" aria-pressed="true">Overlay</button
+                ><button id="sap" aria-pressed="false">● SAP</button
+                ><button id="pdc" aria-pressed="false">+ PDCSAP</button>
+              </div>
+            </div>
+            <p id="clock" class="meta"></p>
+            <canvas
+              id="curve"
+              role="img"
+              aria-label="Relative flux in ppm against hours from centre. Use the exposure slider for values."
+            ></canvas>
+            <p id="gap"></p>
+            <p id="legend">
+              Hours from predicted centre · ticks below mark excluded pairs
+            </p>
+            <div class="stepper">
+              <button id="back" aria-label="Previous sample">−</button
+              ><input
+                id="samples"
+                type="range"
+                min="0"
+                aria-label="Timed exposure"
+              /><button id="forward" aria-label="Next sample">+</button>
+            </div>
+            <div class="toolbar">
+              <h2 id="identity">Exposure</h2>
+              <span id="time" class="meta"></span>
+            </div>
+            <p id="point"></p>
+            <p class="meta" id="quality"></p>
+          </section>
+          <aside class="probe" aria-label="Measured losses">
+            <div class="eyebrow">Event loss</div>
+            <div id="delta"></div>
+            <p class="meta">PDCSAP minus SAP</p>
+            <dl id="loss"></dl>
+            <h2 id="state"></h2>
+            <p class="meta" id="cut"></p>
+            <p id="support"></p>
+          </aside>
+        </div>
+        <section aria-labelledby="tableHeading" class="history">
+          <div class="toolbar">
+            <h2 id="tableHeading">Across the sector</h2>
+            <span class="meta" id="changes"></span>
+          </div>
+          <div
+            class="scroll"
+            role="region"
+            tabindex="0"
+            aria-label="All event measurements"
+          >
+            <table>
+              <caption>
+                Choose a cycle to compare its exposures. Loss and change in ppm.
+              </caption>
+              <thead>
+                <tr>
+                  <th>Cycle</th>
+                  <th>Centre · BTJD</th>
+                  <th>SAP</th>
+                  <th>PDCSAP</th>
+                  <th>Change</th>
+                  <th>Excluded</th>
+                  <th>At cut</th>
+                </tr>
+              </thead>
+              <tbody id="events"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Local comparison · No independent detection or host inference
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="toolbar">
+        <h2 id="panelTitle">Method &amp; source</h2>
+        <button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="details">
+        <p>
+          SAP sums the aperture signal. PDCSAP applies pipeline corrections. The
+          series share exposures. Their agreement does not establish two
+          independent detections.
+        </p>
+        <p id="inputs"></p>
+        <p id="history"></p>
+        <p>
+          Only quality-zero pairs with two finite fluxes enter either estimate.
+          For each series, average its median levels from −2 to −1 and +1 to +2
+          durations. Relative flux is the fractional change from that baseline
+          in ppm. Both plots keep the same vertical limits across all supported
+          windows.
+        </p>
+        <p>
+          Positive loss means dimming. The core spans ±0.3 durations. All
+          boundaries are inclusive. A hand-set loss cut illustrates sensitivity
+          to processing. It has no false-alarm calibration.
+        </p>
+        <p id="provenance"></p>
+      </div>
+    </dialog>
+    <div class="sr" id="live" role="status"></div>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
