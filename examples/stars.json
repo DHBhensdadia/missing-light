@@ -1,0 +1,16 @@
+{
+  "source": "Synthetic field at the RA boundary",
+  "captured": "2025-01-01",
+  "stars": [
+    {
+      "id": "Star A", "aliases": ["Variable A"],
+      "ra": 359.999, "dec": 0, "epoch": 2000,
+      "pm_ra_cosdec": 720, "pm_dec": 0
+    },
+    {
+      "id": "Star B", "aliases": [],
+      "ra": 0.0012, "dec": 0, "epoch": 2000,
+      "pm_ra_cosdec": null, "pm_dec": null
+    }
+  ]
+}

@@ -57,7 +57,7 @@ def verify(directory: Path) -> None:
     if doctor(python, "-I", "-m", "missing_light", expected=0) != report:
         raise RuntimeError("Console and module diagnostics disagree after restart")
 
-    def case(*args: str) -> dict[str, object]:
+    def case(*args: str, database: str = "test case.sqlite") -> dict[str, object]:
         result = subprocess.run(
             [
                 python,
@@ -65,7 +65,7 @@ def verify(directory: Path) -> None:
                 "-m",
                 "missing_light",
                 "case",
-                "test case.sqlite",
+                database,
                 *args,
                 "--by",
                 "observer",
@@ -119,6 +119,44 @@ def verify(directory: Path) -> None:
     scores = json.loads(checked.stdout)
     if scores["table_check"]["verified"] != 4 or scores["changed"] != ["alert-b"]:
         raise RuntimeError("The installed evaluator missed a table or a changed classification")
+    night = directory / "night one"
+    inspection = subprocess.run(
+        [
+            command,
+            "ingest",
+            "read",
+            str(ROOT / "examples/night.csv"),
+            "--map",
+            str(ROOT / "examples/night.json"),
+            "--exclude",
+            "3=cloud",
+            "--save",
+            str(night),
+            "--json",
+        ],
+        cwd=directory,
+        env=env,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    audit = json.loads(inspection.stdout)
+    table = json.loads((night / "table.json").read_bytes())
+    if (
+        audit["coverage"]["duty"] != 0.5
+        or audit["rows"][0]["bjd_tdb"] != "2457001"
+        or [s["row"] for s in table["samples"]] != [0, 1, 2, 4]
+    ):
+        raise RuntimeError("Unexpected support, clock or row selection in installed importer")
+    case("init", "--question", "Which measurements can we use?", database="night.sqlite")
+    case(
+        "revise",
+        "--input",
+        str(night / "table.json"),
+        "--reason",
+        "Check imported table",
+        database="night.sqlite",
+    )
     print(f"Verified {wheel.name} with locked runtime dependencies.")
 
 
