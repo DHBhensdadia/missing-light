@@ -909,7 +909,7 @@ function explore() {
     button("Check evidence and assumptions", method),
   );
   para(
-    "Related local commands · ingest prepares observations, case records masks and hypotheses, inspect measures one window and reference compares alert policies.",
+    "Related local commands · ingest prepares observations, case records masks and hypotheses, inspect measures one window and reference compares alert policies. Use survey flux on the original SPOC file to compare reductions.",
   );
 }
 function save() {

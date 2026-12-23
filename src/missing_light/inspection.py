@@ -110,12 +110,15 @@ def evidence(obs: Observation, window: Window, *, simulated: bool = False) -> Do
 
 
 def render(data: Document, *, linked: bool = False) -> str:
+    return render_view(data, "linked" if linked else "inspect")
+
+
+def render_view(data: Document, view: str) -> str:
     assets = files("missing_light").joinpath("view")
-    view = "linked" if linked else "inspect"
     script = assets.joinpath(f"{view}.js").read_text(encoding="utf-8")
     style = assets.joinpath("inspect.css").read_text(encoding="utf-8")
-    if linked:
-        style += assets.joinpath("linked.css").read_text(encoding="utf-8")
+    if view != "inspect":
+        style += assets.joinpath(f"{view}.css").read_text(encoding="utf-8")
     template = assets.joinpath(f"{view}.html").read_text(encoding="utf-8")
     # Embed data last, as inert JSON. Keep even hostile closing tags out of HTML.
     safe = encode(data).replace("<", r"\u003c")

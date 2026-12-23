@@ -35,6 +35,10 @@ uv run --offline --no-sync missing-light ingest read examples/night.csv --map ex
 
 Three of six slots remain usable. Two missing values and a quality flag affect the same slot.
 
+## Compare survey evidence
+
+Use the [offline survey walkthrough](docs/survey.md) to reconcile a target list with archive files, audit selection, overlay SAP and PDCSAP, compare seasons and stellar solutions, or review a particular pipeline signal. Start with `missing-light survey --help`. The walkthrough generates local synthetic inputs.
+
 ## Inspect an event offline
 
 Build a self-contained, read-only [event inspector](docs/inspection.md). Open the new file in a current browser to follow a selected observation between a plot, a labelled table and the measurement it supports.

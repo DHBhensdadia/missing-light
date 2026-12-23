@@ -1,0 +1,22 @@
+{
+  "tic": 17,
+  "solutions": [
+    {
+      "id": "photometry",
+      "reference": "Simulated broadband model A",
+      "estimates": {
+        "mass": {"value": 1.1, "minus": 0.1, "plus": 0.1},
+        "radius": {"value": 1.2, "minus": 0.1, "plus": 0.2},
+        "temperature": {"value": 5800, "minus": 150, "plus": 100}
+      }
+    },
+    {
+      "id": "spectrum",
+      "reference": "Simulated spectroscopic model B",
+      "estimates": {
+        "radius": {"value": 1.7, "minus": 0.1, "plus": 0.12},
+        "temperature": {"value": 6010, "minus": 100, "plus": null}
+      }
+    }
+  ]
+}

@@ -151,6 +151,42 @@ def verify(directory: Path) -> None:
     html = linked.read_text(encoding="utf-8")
     if 'id="views"' not in html or '"cadence":"105"' not in html or "@JS@" in html:
         raise RuntimeError("Incomplete linked investigation")
+    survey = directory / "survey"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/survey_trial.py"), str(survey)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    paired = subprocess.run(
+        [
+            command,
+            "survey",
+            "flux",
+            "early.fits",
+            "--epoch",
+            "0.5",
+            "--period-days",
+            "1",
+            "--duration-hours",
+            "1.44",
+            "--threshold-ppm",
+            "9000",
+            "--html",
+            "pair.html",
+            "--json",
+        ],
+        cwd=survey,
+        env=env,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    states = [event["state"] for event in json.loads(paired.stdout)["events"]]
+    if states != ["SAP only", "unsupported", "both", "both"]:
+        raise RuntimeError("Unexpected paired loss classification")
+    if 'id="curve"' not in (survey / "pair.html").read_text(encoding="utf-8"):
+        raise RuntimeError("Missing paired comparison")
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],
