@@ -33,6 +33,10 @@ Follow the [worked investigation](docs/investigations.md) to annotate a sample, 
 uv run --offline --no-sync missing-light case demo.sqlite --help
 ```
 
+## Compare reference labels
+
+Use the [reference evaluation walkthrough](docs/references.md) to import dated TOI rows, trace conflicting host claims, audit group separation and compare the same periodic alerts under two label rules. A [synthetic trial](examples/reference_trial.py) exercises the complete workflow offline. These tools evaluate prepared alerts. They do not train a classifier or perform a blind search.
+
 ## Development
 
 Keep packaging metadata in `pyproject.toml` and commit changes to `uv.lock` alongside dependency changes. Use `uv lock` to update the lock deliberately. Run the following checks before opening a pull request.
