@@ -124,6 +124,33 @@ def verify(directory: Path) -> None:
     content = view.read_text(encoding="utf-8")
     if 'id="chart"' not in content or "1.000000000000000001" not in content or "@DATA@" in content:
         raise RuntimeError("Incomplete offline event inspector")
+    linked = directory / "linked report.html"
+    subprocess.run(
+        [
+            command,
+            "investigate",
+            "test case.sqlite",
+            "--revision",
+            "2",
+            "--epoch",
+            "1",
+            "--period-days",
+            "2",
+            "--duration-hours",
+            "1.2",
+            "--minimum",
+            "3",
+            "--simulated",
+            "--output",
+            str(linked),
+        ],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    html = linked.read_text(encoding="utf-8")
+    if 'id="views"' not in html or '"cadence":"105"' not in html or "@JS@" in html:
+        raise RuntimeError("Incomplete linked investigation")
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

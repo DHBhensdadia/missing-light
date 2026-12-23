@@ -51,6 +51,8 @@ Follow the [worked investigation](docs/investigations.md) to annotate a sample, 
 uv run --offline --no-sync missing-light case demo.sqlite --help
 ```
 
+For a periodic signal, [trace an exposure across views](docs/linked.md) with `missing-light investigate`. Compare aligned events, inspect fitted residuals, bookmark a selection and try the two teaching profiles in one private HTML file. The example includes a missing event.
+
 ## Compare reference labels
 
 Use the [reference evaluation walkthrough](docs/references.md) to import dated TOI rows, trace conflicting host claims, audit group separation and compare the same periodic alerts under two label rules. A [synthetic trial](examples/reference_trial.py) exercises the complete workflow offline. These tools evaluate prepared alerts. They do not train a classifier or perform a blind search.

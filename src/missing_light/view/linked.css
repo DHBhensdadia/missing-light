@@ -1,0 +1,205 @@
+body {
+  background:
+    radial-gradient(
+      ellipse 44% 12rem at 73% 0%,
+      color-mix(in srgb, var(--data) 14%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 35% 12rem at 94% 0%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent
+    ),
+    var(--base);
+}
+#status:not(:empty) {
+  margin-top: 1rem;
+  color: var(--accent);
+}
+.intro > div {
+  min-width: 0;
+}
+.intro > div:first-child {
+  flex: 1 1 24rem;
+}
+.outcome {
+  text-align: right;
+}
+#measure {
+  font-size: 2.05rem;
+}
+#views,
+.actions,
+.stepper,
+.options {
+  display: flex;
+  flex-wrap: wrap;
+}
+#views {
+  gap: 0.4rem 1.3rem;
+  margin-bottom: 1rem;
+}
+#views button {
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.35rem 0.2rem;
+  font-size: 1rem;
+}
+#views button[aria-pressed="true"],
+#views button:hover {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+#plots,
+#caption,
+#key {
+  margin-top: 0.75rem;
+}
+#plots canvas,
+#details canvas {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  forced-color-adjust: none;
+}
+#plots canvas {
+  cursor: crosshair;
+}
+#plots .strip {
+  height: 7rem;
+}
+#plots .residual {
+  height: 10rem;
+}
+#plots .stack {
+  height: 6rem;
+}
+#plots .rowhead {
+  margin-top: 0.45rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.4rem;
+}
+#plots .rowhead button {
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--mono);
+}
+#plots .mean {
+  margin-top: 1rem;
+  color: var(--data);
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+#plots .gap {
+  padding: 0.6rem 0;
+  color: var(--dim);
+}
+#plots .axis {
+  margin-top: 0.35rem;
+}
+#jump {
+  margin: 0;
+}
+#lookup,
+#scrub {
+  flex: 1;
+  width: 5rem;
+}
+#lookup {
+  font-family: var(--mono);
+}
+#readout {
+  display: grid;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: baseline;
+  gap: 0.7rem 0.5rem;
+}
+#readout dd {
+  font: 0.88rem/1.45 var(--mono);
+  margin: 0;
+}
+#reason {
+  color: var(--accent);
+}
+.event {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+#counts {
+  margin-top: 0.35rem;
+}
+#details canvas {
+  height: 8rem;
+}
+.options {
+  gap: 0.55rem;
+}
+#details .options button {
+  width: auto;
+}
+#panel.lesson {
+  width: min(46rem, 94%);
+}
+#ledger td:last-child {
+  white-space: normal;
+  min-width: 9rem;
+}
+@media (max-width: 62rem) {
+  .probe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 38rem) {
+  .outcome {
+    text-align: left;
+  }
+  #views {
+    gap: 0.2rem 0.65rem;
+  }
+  #measure {
+    font-size: 1.65rem;
+  }
+  #plots canvas {
+    height: 14rem;
+  }
+  .actions {
+    gap: 0.15rem;
+  }
+}
+@media (forced-colors: active) {
+  body {
+    background: Canvas;
+  }
+}
+
+.probe {
+  gap: 0.8rem;
+}
+#plots .mean + canvas {
+  margin-bottom: 0.7rem;
+}
+#panel > .toolbar {
+  position: sticky;
+  top: -1px;
+  background: var(--surface);
+  padding-bottom: 0.5rem;
+  z-index: 1;
+}
+@media (width > 62rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 29%);
+  }
+}
+@media (max-width: 38rem) {
+  #readout {
+    display: block;
+  }
+  #readout dd {
+    margin-bottom: 0.4rem;
+  }
+}
