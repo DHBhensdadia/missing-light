@@ -35,6 +35,14 @@ uv run --offline --no-sync missing-light ingest read examples/night.csv --map ex
 
 Three of six slots remain usable. Two missing values and a quality flag affect the same slot.
 
+## Inspect an event offline
+
+Build a self-contained, read-only [event inspector](docs/inspection.md). Open the new file in a current browser to follow a selected observation between a plot, a labelled table and the measurement it supports.
+
+```sh
+uv run --offline --no-sync missing-light inspect examples/window.json --center 1 --duration-hours 1.2 --minimum 3 --simulated --output ../sample-event.html
+```
+
 ## Investigate a light curve
 
 Follow the [worked investigation](docs/investigations.md) to annotate a sample, change the mask and finish a measurement planned before the change. The [synthetic table](examples/window.json) gives 2,500 ppm loss on the first selection. Removing one central sample leaves too little evidence for the second. The case can replay both outcomes offline.

@@ -101,6 +101,29 @@ def verify(directory: Path) -> None:
     comparison = case("replay", "3")["comparison"]
     if not isinstance(comparison, dict) or comparison["passed"] is not True:
         raise RuntimeError("Replay failed after restart")
+    view = directory / "event report.html"
+    subprocess.run(
+        [
+            command,
+            "inspect",
+            str(ROOT / "examples/window.json"),
+            "--center",
+            "1",
+            "--duration-hours",
+            "1.2",
+            "--minimum",
+            "3",
+            "--simulated",
+            "--output",
+            str(view),
+        ],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    content = view.read_text(encoding="utf-8")
+    if 'id="chart"' not in content or "1.000000000000000001" not in content or "@DATA@" in content:
+        raise RuntimeError("Incomplete offline event inspector")
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],
