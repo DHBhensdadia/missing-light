@@ -186,11 +186,11 @@ function canvas(parent, css, label) {
     ctx.lineTo(u, v);
     ctx.stroke();
   };
-  const labelAt = (s, x, y, align = "left") => {
-    ctx.font = "13px ui-monospace,monospace";
+  ctx.font = "13px ui-monospace,monospace";
+  const labelAt = (s, x, y, align = "left", maxWidth = w) => {
     ctx.textAlign = align;
     ctx.fillStyle = color("dim");
-    ctx.fillText(s, x, y);
+    ctx.fillText(s, x, y, maxWidth);
   };
   return { w, h, ctx, c, color, line, labelAt };
 }
@@ -237,12 +237,21 @@ function plot({
       ticks.push(0);
     for (const v of ticks) {
       line(left, Y(v), right, Y(v), v === 0 ? "border" : "line");
-      labelAt(compact(v), left - 8, Y(v) + 4, "right");
+      labelAt(compact(v), left - 8, Y(v) + 4, "right", left - 10);
     }
   }
-  labelAt(labels[0], left, h - 3);
-  labelAt(labels[1], right, h - 3, "right");
-  if (w > 430 && labels[2]) labelAt(labels[2], X(0.5), h - 3, "center");
+  // Long TDB offsets can consume the entire plot width on a phone. Borrow
+  // the vertical axis margin before compressing either endpoint label.
+  const widths = labels.map((s) => ctx.measureText(s).width);
+  const start = Math.max(0, Math.min(left, right - widths[0] - widths[1] - 16));
+  const half = (right - start - 12) / 2;
+  labelAt(labels[0], start, h - 3, "left", half);
+  labelAt(labels[1], right, h - 3, "right", half);
+  if (
+    labels[2] &&
+    right - left > 2 * Math.max(widths[0], widths[1]) + widths[2] + 24
+  )
+    labelAt(labels[2], X(0.5), h - 3, "center");
   if (model != null) {
     ctx.setLineDash([5, 4]);
     for (const [a, b, v] of [
@@ -291,6 +300,9 @@ function plot({
     line(a, top, a, rail, "accent");
     ctx.beginPath();
     ctx.arc(a, b, 6, 0, Math.PI * 2);
+    ctx.strokeStyle = color("surface");
+    ctx.lineWidth = 5;
+    ctx.stroke();
     ctx.strokeStyle = color("accent");
     ctx.lineWidth = 2;
     ctx.stroke();
