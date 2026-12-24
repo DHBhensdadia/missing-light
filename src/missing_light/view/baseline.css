@@ -1,0 +1,119 @@
+#overview,
+#tracks {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  font: 12px var(--mono);
+}
+#overview {
+  height: 52px;
+  background: var(--base);
+  border-radius: 5px;
+  margin: 1.2rem 0;
+}
+#tracks {
+  height: 318px;
+}
+.key,
+.scrub {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+.key {
+  font-size: 0.87rem;
+  color: var(--dim);
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.52rem;
+  height: 0.52rem;
+  background: var(--data);
+  border-radius: 50%;
+  margin-right: 0.4rem;
+}
+.key .fit::before {
+  height: 2px;
+  width: 1.1rem;
+  background: var(--accent);
+  border-radius: 0;
+  vertical-align: middle;
+}
+.key .event::before {
+  background: var(--plane);
+  border: 1px dashed var(--border);
+  border-radius: 0;
+}
+.scrub input {
+  flex: 1;
+  height: 38px;
+  margin: 0;
+}
+.scrub button {
+  width: 42px;
+}
+#axis {
+  margin: 0.5rem 0 0;
+}
+#cadence {
+  margin: 0.6rem 0;
+}
+#details dd {
+  max-width: 100%;
+}
+#method p {
+  margin: 1rem 0;
+}
+#tracks .cursor {
+  stroke: var(--ink);
+  stroke-dasharray: 4 3;
+}
+#tracks .trace {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+}
+#tracks .selection {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+#tracks .shade {
+  fill: var(--plane);
+  stroke: var(--border);
+  stroke-dasharray: 3 5;
+}
+@media (max-width: 38rem) {
+  .toolbar label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .toolbar select {
+    width: 70%;
+  }
+  .scrub {
+    gap: 0.35rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toolbar button,
+  select {
+    transition: background-color 0.15s;
+  }
+}
+#method #close {
+  width: auto;
+  padding: 0 0.9rem;
+  font-size: 1rem;
+}
+.probe {
+  gap: 0.3rem;
+}
+#details {
+  margin: 0.5rem 0;
+}

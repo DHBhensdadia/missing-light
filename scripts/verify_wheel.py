@@ -246,6 +246,21 @@ def verify(directory: Path) -> None:
         ):
             raise RuntimeError("Unexpected paired search outcome")
 
+    for args in (
+        ["inspect", "north.json", "--html", "baseline.html"],
+        ["audit", "study", "--method", "median"],
+    ):
+        subprocess.run(
+            [command, "baseline", *args, "--window-hours", "6", "--gap-hours", "0.5"],
+            cwd=experiment,
+            env=env,
+            capture_output=True,
+            check=True,
+        )
+    html = (experiment / "baseline.html").read_text(encoding="utf-8")
+    if "baseline-inspection/1" not in html or "@JS@" in html:
+        raise RuntimeError("Incomplete baseline report")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Baseline inspection</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to inspect this local report.</noscript>
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="target"></p>
+          <h1>Baseline inspection</h1>
+          <p class="meta" id="config"></p>
+        </div>
+        <div class="outcome">
+          <p class="meta" id="metric"></p>
+          <p id="measure"></p>
+          <p class="meta" id="count"></p>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="field" aria-label="Synchronized light curves">
+          <div class="toolbar">
+            <label
+              >Fit
+              <select id="stage"></select
+            ></label>
+            <label
+              >Span
+              <select id="span">
+                <option value="1">One window</option>
+                <option value="3">Three windows</option>
+                <option value="0">Full record</option>
+              </select></label
+            >
+            <button id="event">Next event</button
+            ><button id="flag">Next flag</button>
+          </div>
+          <svg
+            id="overview"
+            role="img"
+            aria-label="Entire observation with selected interval"
+          ></svg>
+          <div class="key">
+            <span id="unit"></span><span class="fit">Fitted baseline</span
+            ><span class="event">Predicted</span>
+          </div>
+          <svg
+            id="tracks"
+            role="img"
+            aria-label="Input and corrected flux on the same time axis"
+          ></svg>
+          <div class="scrub">
+            <button id="earlier" aria-label="Previous sample">−</button>
+            <label for="sample">Time</label
+            ><input type="range" id="sample" min="0" step="1" /><button
+              id="later"
+              aria-label="Next sample"
+            >
+              +
+            </button>
+          </div>
+          <p class="meta" id="axis"></p>
+        </section>
+        <section class="probe" aria-label="Selected measurement">
+          <p class="eyebrow" id="segment"></p>
+          <h2 id="cadence"></h2>
+          <p class="meta" id="status"></p>
+          <dl id="details"></dl>
+          <p class="meta" id="change"></p>
+        </section>
+      </div>
+      <footer>
+        <span id="support"></span
+        ><span>Private observation · Offline copy</span>
+      </footer>
+      <dialog id="method" aria-labelledby="methodTitle">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <p id="source"></p>
+        <p id="clock"></p>
+        <p>
+          Intact uses all usable points. Positive mask leaves bright excursions
+          out of the baseline. Protected also excludes predicted events. Each
+          pass divides the same measurements by its own local fit. All three
+          share a scale at a given time span.
+        </p>
+        <p>
+          Positive candidates reach 5 robust standard deviations. Tails continue
+          while at least 2 above the centre. Isolated negative points stay in
+          the fit. Omission shows the change in corrected ppm if only this
+          flagged sample leaves the intact fit.
+        </p>
+        <p>
+          Use the overview to move in time, then the arrow keys on Time to step
+          through samples. Gaps and manual boundaries break the fit. An edge has
+          a truncated window. A dash means unavailable.
+        </p>
+        <button id="close">Close</button>
+      </dialog>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

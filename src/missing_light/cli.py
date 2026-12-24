@@ -8,6 +8,7 @@ from dataclasses import asdict
 from importlib.metadata import version
 
 from . import (
+    baseline_cli,
     case_cli,
     import_cli,
     inspection,
@@ -25,6 +26,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    baseline_cli.configure(
+        commands.add_parser(
+            "baseline",
+            help="inspect baseline removal and audit transit preservation",
+            allow_abbrev=False,
+        )
+    )
     trial_cli.configure(
         commands.add_parser(
             "trials", help="compare searches on controlled transit injections", allow_abbrev=False
@@ -72,6 +80,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "baseline":
+        return baseline_cli.run(args)
     if args.command == "trials":
         return trial_cli.run(args)
     if args.command == "jobs":

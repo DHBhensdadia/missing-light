@@ -14,7 +14,9 @@ from .trial_design import curve_at, manifest_at
 from .trial_models import scatter
 
 
-def search(curve: Document, grid: Document, method: str) -> Document:
+def search(
+    curve: Document, grid: Document, method: str, *, spectrum: list[float] | None = None
+) -> Document:
     import numpy as np
     from astropy.timeseries import BoxLeastSquares  # type: ignore[import-untyped]
 
@@ -34,6 +36,8 @@ def search(curve: Document, grid: Document, method: str) -> Document:
         grid["periods"], grid["hours"] / 24, objective="snr", method="fast", oversample=10
     )
     scores = np.asarray(fit.power)
+    if spectrum is not None:
+        spectrum.extend(float(x) if np.isfinite(x) and x > 0 else 0.0 for x in scores)
     supported = np.flatnonzero(np.isfinite(scores) & (scores > 0))
     if not len(supported):
         return quiet
