@@ -294,6 +294,28 @@ def verify(directory: Path) -> None:
     if "periodic/1" not in review or "unresolved candidate" not in review or "@JS@" in review:
         raise RuntimeError("Incomplete periodic search report")
 
+    pair = directory / "transit pair"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/transit_pair.py"), str(pair)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    for options in (
+        ["--save", "prediction.json"],
+        ["--reveal", "prediction.json", "later.json", "--html", "pair.html"],
+    ):
+        subprocess.run(
+            [command, "templates", "search.json", *options],
+            env=env,
+            cwd=pair,
+            capture_output=True,
+            check=True,
+        )
+    page = (pair / "pair.html").read_text(encoding="utf-8")
+    if "templates/1" not in page or "supports prediction" not in page or "@JS@" in page:
+        raise RuntimeError("Incomplete transit prediction report")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Transit templates</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to review this local search.</noscript>
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="target"></p>
+          <h1>Transit templates</h1>
+          <p class="meta" id="domain"></p>
+        </div>
+        <div class="outcome">
+          <h2 id="state"></h2>
+          <p id="meaning" class="meta"></p>
+        </div>
+      </div>
+      <p id="empty" hidden>
+        No repeated shape has enough support. Review the observing span,
+        exposure lengths and width limits.
+      </p>
+      <section class="folio" id="atlas" aria-label="Template comparison" hidden>
+        <div class="toolbar head">
+          <div id="pick" role="group" aria-label="Fitted signals"></div>
+          <label
+            >Visit
+            <select id="visit">
+              <option value="-1">All training visits</option>
+            </select></label
+          >
+          <button id="compare">Compare fits</button>
+        </div>
+        <div class="workspace">
+          <div class="field">
+            <div class="toolbar">
+              <h2>Across the transit</h2>
+              <p id="fraction" class="meta"></p>
+            </div>
+            <div class="keys meta">
+              <span class="solid">Exposure average</span
+              ><span class="dashed">Instantaneous</span>
+              <span id="shared">◇ Overlap</span>
+            </div>
+            <svg
+              id="plot"
+              role="img"
+              aria-label="Folded flux and aligned residuals in ppm. Use the exposure slider to inspect samples."
+            ></svg>
+            <div class="toolbar">
+              <label id="sampleLabel" for="sample">Exposure</label>
+              <button id="overlap">Next overlap</button>
+            </div>
+            <input type="range" step="1" id="sample" min="0" max="1" />
+            <div class="toolbar meta" id="readout">
+              <span id="stamp"></span><span id="observed"></span>
+            </div>
+          </div>
+          <aside class="probe" aria-label="Fitted signal">
+            <div>
+              <p class="eyebrow" id="shape"></p>
+              <p id="period"></p>
+              <p class="meta" id="geometry"></p>
+            </div>
+            <div>
+              <h3>Depth before integration</h3>
+              <p id="depth"></p>
+              <p id="depthNote" class="meta"></p>
+            </div>
+            <div>
+              <h3 id="visitTitle">Season agreement</h3>
+              <p id="support" class="meta"></p>
+            </div>
+            <div>
+              <h3>Competing explanation</h3>
+              <p id="rival" class="meta"></p>
+            </div>
+          </aside>
+        </div>
+        <section class="foot" aria-label="Later visit">
+          <div class="toolbar">
+            <h2 id="laterHeading">Later visit</h2>
+            <p id="verdict" class="eyebrow"></p>
+          </div>
+          <p id="prediction" class="meta"></p>
+          <div id="reveal" hidden>
+            <svg
+              id="timing"
+              role="img"
+              aria-label="Change in chi squared versus timing shift, with the original prediction marked"
+            ></svg>
+            <div class="toolbar">
+              <label
+                >Predicted cycle
+                <select id="event"></select
+              ></label>
+              <p id="eventInfo" class="meta"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer>
+        <p id="origin"></p>
+        <span>Private observation · Offline</span>
+      </footer>
+      <dialog id="method" aria-labelledby="methodTitle">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <p>
+          Choose a signal and a visit. The upper trace removes the other fitted
+          signal and the visit level. The lower trace also removes this signal.
+          Both use the same scale. The readout preserves the original
+          measurement.
+        </p>
+        <p>
+          Use the slider or touch a sample. The model lines show instantaneous
+          flux and the average over the selected exposure length. Gaps in the
+          points have no measurements.
+        </p>
+        <p>
+          Compare fits to inspect the box, residual and harmonic checks. In the
+          later visit, zero shift is the frozen prediction. The timing scan is a
+          separate diagnostic. Scores assume independent errors and cannot
+          establish a planetary origin.
+        </p>
+        <div id="provenance"></div>
+        <button>Close</button>
+      </dialog>
+      <dialog id="alternatives" aria-labelledby="compareTitle">
+        <h2 id="compareTitle">Compare fits</h2>
+        <div id="checks"></div>
+        <button>Close</button>
+      </dialog>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

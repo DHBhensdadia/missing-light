@@ -47,6 +47,10 @@ Use [search jobs](docs/jobs.md) to estimate a seasonal grid, pause between targe
 
 Run `missing-light periodic --help` or follow the [two-visit example](docs/periodic.md). Compare rival periods against the original timestamps, trace a folded bin back to individual samples and inspect the limits of a search that came up empty.
 
+## Separate overlapping transits and test a prediction
+
+Follow the [transit template walkthrough](docs/templates.md) to compare finite exposures with an instantaneous model, search for another signal and test the earlier fit against a withheld visit. Run `missing-light templates --help` for the local command.
+
 ## Compare transit searches on matched controls
 
 Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal, compare equally deep alternatives and measure recovery under a shared review cap. Start with `missing-light trials --help`. The example generates two artificial noise backgrounds.

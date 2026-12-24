@@ -1,0 +1,140 @@
+.folio {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: clip;
+}
+.head,
+.foot {
+  padding: 1.2rem 1.6rem;
+}
+.head {
+  border-bottom: 1px solid var(--line);
+}
+.foot {
+  border-top: 1px solid var(--line);
+}
+.folio .workspace {
+  border: none;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 29%);
+}
+.folio .probe {
+  border-radius: 0;
+  justify-content: space-between;
+}
+#plot,
+#timing {
+  display: block;
+  width: 100%;
+  font: 12px var(--mono);
+}
+#plot {
+  height: 316px;
+  cursor: crosshair;
+  margin: 0.45rem 0;
+}
+#timing {
+  height: 152px;
+  margin: 0.55rem 0;
+}
+#sample {
+  display: block;
+  width: 100%;
+  margin: 0.45rem 0;
+  height: 28px;
+}
+#period {
+  font: clamp(1.65rem, 2.4vw, 2.3rem) var(--title);
+  letter-spacing: -0.025em;
+}
+#depth {
+  font: 1.08rem var(--mono);
+}
+#pick,
+.keys,
+.head label,
+.foot label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.keys {
+  margin-top: 0.4rem;
+  column-gap: 1.3rem;
+}
+.solid::before,
+.dashed::before {
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  content: "";
+  border-top: 2px solid var(--accent);
+}
+.dashed::before {
+  border-top: 2px dashed var(--dim);
+}
+#pick button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#stamp,
+#observed {
+  font: 0.83rem/1.5 var(--mono);
+}
+.probe div + div {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+#prediction,
+.probe p {
+  margin-top: 0.34rem;
+}
+dialog p,
+dialog h3,
+dialog button {
+  margin-top: 0.85rem;
+}
+dialog p {
+  color: var(--dim);
+}
+dialog h3 {
+  color: var(--accent);
+}
+label,
+select,
+.head div {
+  max-width: 100%;
+}
+@media (max-width: 62rem) {
+  .folio .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .folio .probe {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .probe div + div {
+    border: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 38rem) {
+  .head,
+  .foot {
+    padding: 0.9rem;
+  }
+  #plot {
+    height: 285px;
+  }
+  .keys {
+    font-size: 0.8rem;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .head {
+    align-items: stretch;
+  }
+}

@@ -111,12 +111,17 @@ class Data:
     target: str
     spec: str
     limits: Limits
+    unit: str
 
 
 def load(path: Path) -> Data:
     raw = read_input(path)
+    return prepare(path, decode(raw), digest(raw))
+
+
+def prepare(path: Path, document: object, stamp: str) -> Data:
     spec = fields(
-        decode(raw),
+        document,
         {
             "sources",
             "period_days",
@@ -132,7 +137,7 @@ def load(path: Path) -> Data:
     if not isinstance(sources, list) or not 1 <= len(sources) <= 16:
         raise CaseError("Supply one to sixteen prepared sectors.")
     with localcontext(Context(prec=60)):
-        return _combine(path.parent, sources, cfg, digest(raw))
+        return _combine(path.parent, sources, cfg, stamp)
 
 
 def _combine(root: Path, sources: list[Document], cfg: Limits, stamp: str) -> Data:
@@ -249,4 +254,5 @@ def _combine(root: Path, sources: list[Document], cfg: Limits, stamp: str) -> Da
         identity[0],
         stamp,
         cfg,
+        identity[2],
     )
