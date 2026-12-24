@@ -1,5 +1,6 @@
 """Generate simulated short-cadence observations for the offline survey walkthrough."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -61,6 +62,34 @@ def generate(directory: Path) -> None:
     directory.mkdir(parents=True)
     series(directory / "early.fits", 1, 0, 1000)
     series(directory / "late.fits", 2, 20, 4000)
+    # A flat comparison target makes a completed null fit distinct from a missing result.
+    for stem in ("early", "late"):
+        table = json.loads((directory / f"{stem}.json").read_bytes())
+        table["target"] = "Simulated dip"
+        (directory / f"{stem}-dip.json").write_text(json.dumps(table), encoding="utf-8")
+        table.update(
+            target="Simulated flat star",
+            source_sha256=None,
+            product="Constant flux control",
+            release_notes="Synthetic control",
+        )
+        for sample in table["samples"]:
+            sample["flux"] = 1000.0
+        (directory / f"{stem}-flat.json").write_text(json.dumps(table), encoding="utf-8")
+    grid = dict(
+        reference="2457000",
+        epochs=["0.5"],
+        periods=["0.997", "1", "1.003"],
+        duration_hours="1.44",
+        minimum=3,
+    )
+    targets = [
+        dict(tables=[f"early{suffix}.json", f"late{suffix}.json"], exclude=[], grid=grid)
+        for suffix in ("-dip", "-flat")
+    ]
+    (directory / "jobs.json").write_text(
+        json.dumps(dict(targets=targets), indent=2), encoding="utf-8"
+    )
     header = "TICID,Camera,CCD\n"
     report = "tess2019255032927-s0001-s0001-0000000000000017-00001_dvr.xml"
     files = {

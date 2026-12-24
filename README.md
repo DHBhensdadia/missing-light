@@ -39,6 +39,10 @@ Three of six slots remain usable. Two missing values and a quality flag affect t
 
 Use the [offline survey walkthrough](docs/survey.md) to reconcile a target list with archive files, audit selection, overlay SAP and PDCSAP, compare seasons and stellar solutions, or review a particular pipeline signal. Start with `missing-light survey --help`. The walkthrough generates local synthetic inputs.
 
+## Resume a survey or run it on a second computer
+
+Use [search jobs](docs/jobs.md) to estimate a seasonal grid, pause between targets and recover a disconnected worker's results. Start with `missing-light jobs --help`. The guide includes a synthetic interruption and return exercise.
+
 ## Inspect an event offline
 
 Build a self-contained, read-only [event inspector](docs/inspection.md). Open the new file in a current browser to follow a selected observation between a plot, a labelled table and the measurement it supports.

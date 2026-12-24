@@ -187,6 +187,31 @@ def verify(directory: Path) -> None:
         raise RuntimeError("Unexpected paired loss classification")
     if 'id="curve"' not in (survey / "pair.html").read_text(encoding="utf-8"):
         raise RuntimeError("Missing paired comparison")
+
+    def jobs(*args: str, expected: int = 0) -> dict[str, object]:
+        result = subprocess.run(
+            [command, "jobs", *args, "--json"], env=env, cwd=survey, capture_output=True, text=True
+        )
+        if result.returncode != expected:
+            raise RuntimeError(result.stderr or "Unexpected job status")
+        output: dict[str, object] = json.loads(result.stdout)
+        return output
+
+    jobs("prepare", "jobs.json", "--out", "request")
+    if jobs("estimate", "request")["evaluations"] != 25920:
+        raise RuntimeError("Unexpected workload")
+    worker = ("request", "--store", "worker.sqlite")
+    if jobs("run", *worker, "--targets", "1", expected=1)["verified"] != 1:
+        raise RuntimeError("Expected one checkpoint")
+    if jobs("run", *worker)["added"] != 1:
+        raise RuntimeError("Failed to resume the pending target")
+    jobs("export", *worker, "--out", "return")
+    home = ("request", "--store", "home.sqlite")
+    if jobs("accept", *home, "--bundle", "return")["added"] != 2:
+        raise RuntimeError("Incomplete return")
+    if jobs("status", *home)["verified"] != 2:
+        raise RuntimeError("Could not reopen returned targets")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],
