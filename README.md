@@ -43,6 +43,10 @@ Use the [offline survey walkthrough](docs/survey.md) to reconcile a target list 
 
 Use [search jobs](docs/jobs.md) to estimate a seasonal grid, pause between targets and recover a disconnected worker's results. Start with `missing-light jobs --help`. The guide includes a synthetic interruption and return exercise.
 
+## Find periodic dips and inspect missed events
+
+Run `missing-light periodic --help` or follow the [two-visit example](docs/periodic.md). Compare rival periods against the original timestamps, trace a folded bin back to individual samples and inspect the limits of a search that came up empty.
+
 ## Compare transit searches on matched controls
 
 Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal, compare equally deep alternatives and measure recovery under a shared review cap. Start with `missing-light trials --help`. The example generates two artificial noise backgrounds.

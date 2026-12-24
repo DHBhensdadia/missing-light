@@ -14,6 +14,7 @@ from . import (
     inspection,
     job_cli,
     linked,
+    periodic_cli,
     reference_cli,
     survey_cli,
     trial_cli,
@@ -27,6 +28,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    periodic_cli.configure(
+        commands.add_parser(
+            "periodic",
+            help="search weighted transit boxes and trace competing clocks",
+            allow_abbrev=False,
+        )
+    )
     variability_cli.configure(
         commands.add_parser(
             "variability",
@@ -88,6 +96,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "periodic":
+        return periodic_cli.run(args)
     if args.command == "variability":
         return variability_cli.run(args)
     if args.command == "baseline":

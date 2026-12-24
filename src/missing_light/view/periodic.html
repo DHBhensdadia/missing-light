@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Periodic search</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to inspect this local report.</noscript>
+
+      <div class="intro">
+        <div>
+          <p id="target" class="eyebrow"></p>
+          <h1>Periodic search</h1>
+          <p id="limits" class="meta"></p>
+        </div>
+        <div class="outcome">
+          <h2 id="state"></h2>
+          <p id="meaning" class="meta"></p>
+        </div>
+      </div>
+      <section class="atlas" aria-label="Period search evidence">
+        <div class="strip">
+          <h2>Periodogram</h2>
+          <p class="meta" id="coverage"></p>
+          <button id="openGrid">Search limits</button>
+        </div>
+        <svg
+          id="spectrum"
+          class="plot"
+          role="img"
+          aria-label="Best weighted box score for each trial period in days"
+        ></svg>
+        <p class="meta" id="noFit" hidden>
+          There is no supported box. Check the observing span and usable samples
+          under Search limits.
+        </p>
+        <div id="available">
+          <div class="strip choose">
+            <label
+              >Clock
+              <select id="clock"></select
+            ></label>
+            <p id="estimate"></p>
+            <button id="aliases">Harmonic review</button>
+          </div>
+          <div class="pair">
+            <div class="plots">
+              <div class="strip">
+                <h2>Observed time</h2>
+                <span class="meta">Days from first timestamp · ppm</span>
+              </div>
+              <svg
+                id="timeline"
+                class="plot"
+                role="img"
+                aria-label="Input flux and predicted transits on fixed elapsed time"
+              ></svg>
+              <div class="keys">
+                <span>● Full</span><span>○ Partial</span><span>× Missed</span
+                ><span class="accent">◇ Selected samples</span>
+              </div>
+              <div class="strip">
+                <h2>Folded light curve</h2>
+                <label
+                  >Span
+                  <select id="span">
+                    <option value="transit">Near transit</option>
+                    <option value="orbit">Full orbit</option>
+                  </select></label
+                >
+              </div>
+              <svg
+                id="fold"
+                class="plot"
+                role="img"
+                aria-label="Measured phases by cycle, weighted bins and fitted box"
+              ></svg>
+              <div class="keys">
+                <span>● Cycle colours</span><span>━ Weighted bins</span
+                ><span class="accent">┄ Fitted box</span>
+              </div>
+            </div>
+            <div class="rail">
+              <section aria-label="Predicted event">
+                <div class="strip">
+                  <p class="eyebrow">Event coverage</p>
+                  <button id="miss">Next miss</button>
+                </div>
+                <label
+                  >Cycle
+                  <select id="event"></select
+                ></label>
+                <p id="center"></p>
+                <svg
+                  id="contacts"
+                  role="img"
+                  aria-label="Contact interval with covered portions"
+                ></svg>
+                <p id="eventText" class="meta"></p>
+                <details>
+                  <summary>Sector counts</summary>
+                  <div id="sectors"></div>
+                </details>
+              </section>
+              <section aria-label="Folded bin">
+                <p class="eyebrow">Trace a bin</p>
+                <label for="bin" id="binLabel">Phase bin</label
+                ><input type="range" id="bin" min="0" step="1" />
+                <p id="binStats"></p>
+                <p class="meta" id="dominant"></p>
+                <label
+                  >Contributor
+                  <select id="member"></select
+                ></label>
+                <p class="values" id="date"></p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span id="origin"></span><span>Private observation · Offline</span>
+      </footer>
+      <dialog id="method" aria-labelledby="methodTitle">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <p id="source"></p>
+        <p>
+          Choose a peak in the periodogram or from Clock. Each alternative has
+          its own event markers and phase fold. The original time axis stays
+          fixed. A residual fit leaves out the leading box samples.
+        </p>
+        <p>
+          Select a cycle to inspect both contacts. The strip shows exposure
+          overlap in blue and single-exposure sensitivity in amber. A missed
+          interval has no usable exposures. A sensitive event could resolve the
+          requested minimum depth under independent errors.
+        </p>
+        <p>
+          Pick a phase bin in the lower plot or use the slider. Contributor
+          lists every input date in the bin. The upper plot outlines these
+          samples. Changing clocks keeps the selected date when possible.
+        </p>
+        <div id="sources"></div>
+        <form method="dialog"><button>Close</button></form>
+      </dialog>
+      <dialog id="grid" aria-labelledby="gridTitle">
+        <h2 id="gridTitle">Search limits</h2>
+        <p id="domain"></p>
+        <p id="support"></p>
+        <label for="period" id="periodLabel">Trial period</label
+        ><input id="period" type="range" min="0" step="1" />
+        <p id="drift"></p>
+        <div id="widths"></div>
+        <p>
+          Each phase tests a midpoint box. Sensitivity assumes the supplied
+          errors are independent. Response adds the minimum box depth at the
+          tested phase. Sparse events, red noise and untested durations can hide
+          signals.
+        </p>
+        <form method="dialog"><button>Close</button></form>
+      </dialog>
+      <dialog id="family" aria-labelledby="familyTitle">
+        <h2 id="familyTitle">Harmonic review</h2>
+        <p id="diagnosis"></p>
+        <div id="clocks"></div>
+        <p>
+          The comparison uses the leading clock. Unequal depths can indicate
+          alternating eclipses. Another clock that survives the primary mask and
+          drifts from the exact ratio can suggest two signals. These tests
+          cannot establish a physical cause.
+        </p>
+        <form method="dialog"><button>Close</button></form>
+      </dialog>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
