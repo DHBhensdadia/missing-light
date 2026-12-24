@@ -17,6 +17,7 @@ from . import (
     reference_cli,
     survey_cli,
     trial_cli,
+    variability_cli,
 )
 from .diagnostics import run_checks
 
@@ -26,6 +27,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    variability_cli.configure(
+        commands.add_parser(
+            "variability",
+            help="compare stellar activity and joint transit searches",
+            allow_abbrev=False,
+        )
+    )
     baseline_cli.configure(
         commands.add_parser(
             "baseline",
@@ -80,6 +88,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "variability":
+        return variability_cli.run(args)
     if args.command == "baseline":
         return baseline_cli.run(args)
     if args.command == "trials":

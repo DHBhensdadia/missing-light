@@ -51,6 +51,10 @@ Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal,
 
 Use [baseline inspection and paired audits](docs/baseline.md) to overlay a local trend on the input, check individual flags and see how much injected depth survives each operation. Run `missing-light baseline --help` to compare median, biweight and cubic fits in physical time.
 
+## Separate stellar variability from a possible transit
+
+Use the [variability walkthrough](docs/variability.md) to compare joint and sequential searches, check comparison stars for shared eclipses, inspect Gaussian baseline uncertainty and explore noise, rotation and flare recovery on the original measurements. Start with `missing-light variability --help`.
+
 ## Inspect an event offline
 
 Build a self-contained, read-only [event inspector](docs/inspection.md). Open the new file in a current browser to follow a selected observation between a plot, a labelled table and the measurement it supports.

@@ -261,6 +261,21 @@ def verify(directory: Path) -> None:
     if "baseline-inspection/1" not in html or "@JS@" in html:
         raise RuntimeError("Incomplete baseline report")
 
+    for args in (
+        ["inspect", "north.json", "trial.json", "--html", "activity.html", "--exposure-s", "420"],
+        ["audit", "study"],
+    ):
+        subprocess.run(
+            [command, "variability", *args, "--gap-hours", "0.5"],
+            cwd=experiment,
+            env=env,
+            capture_output=True,
+            check=True,
+        )
+    activity = (experiment / "activity.html").read_text(encoding="utf-8")
+    if "variability/1" not in activity or "Transit comparison" not in activity:
+        raise RuntimeError("Incomplete variability report")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],
