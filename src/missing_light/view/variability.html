@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Stellar variability</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to inspect this local report.</noscript>
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="target"></p>
+          <h1>Stellar variability</h1>
+          <p id="meta" class="meta"></p>
+        </div>
+        <label
+          >Explore
+          <select id="view">
+            <option value="compare">Transit comparison</option>
+            <option value="noise">Noise by timescale</option>
+            <option value="activity">Rotation &amp; flares</option>
+          </select></label
+        >
+      </div>
+      <section id="compare" aria-label="Transit comparison">
+        <div class="spread">
+          <div class="index">
+            <p class="eyebrow">Search results</p>
+            <h2 id="verdict"></h2>
+            <p class="meta" id="rule"></p>
+            <div id="methods"></div>
+            <p id="extent" class="meta"></p>
+          </div>
+          <div class="reading">
+            <div class="toolbar">
+              <div>
+                <h2 id="fit"></h2>
+                <p class="meta" id="estimate"></p>
+              </div>
+              <label
+                >Span
+                <select id="zoom">
+                  <option value="0">Full record</option>
+                  <option value="8">Eight durations</option>
+                  <option value="3">Three durations</option>
+                </select></label
+              >
+            </div>
+            <p id="explanation"></p>
+            <div class="legend">
+              <span>Input · ppm</span><span id="trendKey">Fitted trend</span
+              ><span id="sigma">±1 σ</span><span id="boxKey">Fitted box</span>
+            </div>
+            <svg
+              id="trace"
+              role="img"
+              aria-label="Input and fitted trend above corrected flux, in parts per million"
+            ></svg>
+            <div class="toolbar">
+              <button id="peak">Next predicted dip</button
+              ><label for="sample">Time</label
+              ><input id="sample" type="range" min="0" step="1" />
+            </div>
+            <p id="point"></p>
+            <details id="references">
+              <summary>Comparison star review</summary>
+              <div id="refList"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="noise" hidden>
+        <div class="spread">
+          <div class="index">
+            <p class="eyebrow">Integration length</p>
+            <h2>Does averaging help?</h2>
+            <p class="meta">
+              The dashed line predicts independent noise. Each point uses
+              separate windows within a visit. A gap in the line means
+              insufficient support.
+            </p>
+            <p id="noiseNote"></p>
+          </div>
+          <div class="reading">
+            <svg
+              id="scale"
+              role="img"
+              aria-label="Measured and independent scatter by integration time, both axes logarithmic"
+            ></svg>
+            <div id="bins"></div>
+          </div>
+        </div>
+      </section>
+      <section id="activity" hidden>
+        <div class="spread">
+          <div class="index">
+            <p class="eyebrow">Spot modulation</p>
+            <h2 id="rotation"></h2>
+            <p class="meta" id="confidence"></p>
+            <div id="aliases"></div>
+            <p class="meta">
+              Lag correlation uses nearby observations within each visit. A spot
+              pattern can repeat twice per rotation.
+            </p>
+          </div>
+          <div class="reading">
+            <h2>Flare recurrence</h2>
+            <p id="flareCount"></p>
+            <svg
+              id="recurrence"
+              role="img"
+              aria-label="Candidate peaks on the original input"
+            ></svg>
+            <div class="toolbar">
+              <label
+                >Candidate
+                <select id="flare"></select></label
+              ><button id="locate">Inspect sample</button>
+            </div>
+            <div id="recovery"></div>
+            <p class="meta">
+              Each test adds a single exposure-averaged flare. Misses depend on
+              cadence, amplitude and the assumed shape. No trials means
+              insufficient clean samples.
+            </p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span id="origin"></span><span>Offline · Private observation</span>
+      </footer>
+      <dialog id="guidePanel" aria-labelledby="guideTitle">
+        <h2 id="guideTitle">Method &amp; source</h2>
+        <p id="source"></p>
+        <p id="conditions"></p>
+        <p>
+          All fits share the same input, time axis and box search. Their scores
+          are correlated. An alert only crosses the supplied threshold. Use a
+          paired audit for controls across all attempted searches.
+        </p>
+        <p>
+          Switch fits without changing time. The lower trace subtracts the
+          selected trend. A shaded band shows conditional uncertainty in a
+          Gaussian baseline. Choose a narrower span and use the time slider for
+          exact measurements.
+        </p>
+        <p>
+          Noise uses disjoint averages. Rotation and flare candidates use the
+          selected input column, which may already suppress stellar variability.
+          Check the product history before interpreting activity.
+        </p>
+        <button id="dismiss">Close</button>
+      </dialog>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
