@@ -1,0 +1,189 @@
+.atlas {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: clip;
+}
+.strip,
+.keys {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.atlas > .strip,
+.choose {
+  padding: 1rem 1.5rem;
+}
+.choose {
+  background: var(--plane);
+  border-block: 1px solid var(--line);
+}
+.choose label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  max-width: 100%;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19.5rem, 30%);
+}
+.plots {
+  padding: 1.4rem;
+  min-width: 0;
+}
+.plot,
+#contacts {
+  display: block;
+  width: 100%;
+  height: 180px;
+  font: 12px var(--mono);
+}
+.plot {
+  cursor: crosshair;
+}
+#spectrum {
+  height: 130px;
+}
+#contacts {
+  height: 54px;
+}
+.keys {
+  justify-content: start;
+  font-size: 0.84rem;
+  color: var(--dim);
+  margin-top: 0.6rem;
+}
+.keys + .strip {
+  margin-top: 1.3rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+}
+.rail {
+  border-left: 1px solid var(--line);
+  min-width: 0;
+}
+.rail section {
+  padding: 1rem 1.35rem;
+}
+.rail section + section {
+  border-top: 1px solid var(--line);
+}
+.rail label {
+  display: block;
+  margin: 0.7rem 0 0.25rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+.rail select {
+  display: block;
+  margin-top: 0.3rem;
+  width: 100%;
+  color: var(--ink);
+}
+#bin,
+#period {
+  width: 100%;
+  height: 30px;
+  margin: 0;
+}
+.rail details {
+  margin-top: 0.55rem;
+}
+summary {
+  cursor: pointer;
+}
+#estimate,
+.values,
+#center,
+#binStats,
+#state {
+  font: 0.87rem/1.6 var(--mono);
+}
+#state {
+  font-size: 1rem;
+}
+.values,
+#center {
+  margin-top: 0.6rem;
+}
+.accent,
+#state {
+  color: var(--accent);
+}
+#noFit {
+  padding: 2rem;
+}
+#sectors p,
+dialog div p {
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+}
+#sectors p {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+}
+dialog p,
+dialog form {
+  margin-top: 1rem;
+}
+dialog label {
+  display: block;
+  margin-top: 1rem;
+  color: var(--accent);
+}
+.outcome {
+  max-width: 26rem;
+}
+@media (max-width: 58rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .rail section + section {
+    border-top: none;
+    border-left: 1px solid var(--line);
+  }
+}
+@media (max-width: 40rem) {
+  .rail {
+    display: block;
+  }
+  .rail section + section {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .plots,
+  .rail section,
+  .atlas > .strip,
+  .choose {
+    padding: 0.85rem;
+  }
+  .outcome {
+    text-align: left;
+  }
+  .keys {
+    font-size: 0.78rem;
+  }
+  .choose label {
+    width: 100%;
+  }
+  #clock {
+    flex: 1;
+  }
+  .plot {
+    height: 160px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .strip button {
+    transition: background-color 0.15s;
+  }
+}

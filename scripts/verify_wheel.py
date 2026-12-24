@@ -276,6 +276,24 @@ def verify(directory: Path) -> None:
     if "variability/1" not in activity or "Transit comparison" not in activity:
         raise RuntimeError("Incomplete variability report")
 
+    visits = directory / "periodic example"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/periodic_trial.py"), str(visits)],
+        env=env,
+        cwd=directory,
+        check=True,
+    )
+    subprocess.run(
+        [command, "periodic", "search.json", "--html", "periods.html"],
+        env=env,
+        cwd=visits,
+        capture_output=True,
+        check=True,
+    )
+    review = (visits / "periods.html").read_text(encoding="utf-8")
+    if "periodic/1" not in review or "unresolved candidate" not in review or "@JS@" in review:
+        raise RuntimeError("Incomplete periodic search report")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],
