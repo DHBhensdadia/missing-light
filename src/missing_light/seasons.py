@@ -1,6 +1,7 @@
 """Compare supplied clocks on fixed samples with separate seasonal nuisance fits."""
 
 import math
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from decimal import Context, Decimal, localcontext
 from itertools import pairwise
@@ -26,16 +27,17 @@ class Season:
     sources: list[str] = field(default_factory=list)
 
 
-def _join(paths: list[Path], origin: Decimal) -> tuple[dict[str, Season], Document]:
-    if not 2 <= len(paths) <= 32:
-        raise CaseError("Supply 2 to 32 prepared tables.")
+def join_seasons(
+    observations: Iterable[Observation], origin: Decimal, mask: set[tuple[str, int]]
+) -> tuple[dict[str, Season], Document]:
+    """Reconcile exposures before excluding any explicitly masked samples."""
+    remaining = mask.copy()
     seasons: dict[str, Season] = {}
     by_time: dict[Decimal, tuple[str, int]] = {}
     reductions: dict[str, tuple[str, str]] = {}
     by_key: dict[tuple[str, int], tuple[Decimal | None, float | None, int]] = {}
     identity: Document = {}
-    for path in paths:
-        obs = Observation.parse(read_input(path))
+    for obs in observations:
         key = {k: obs.metadata[k] for k in ("target", "flux_column", "flux_unit", "time_scale")}
         if identity and identity != key:
             raise CaseError("Use one target, time scale, flux column and unit.")
@@ -63,11 +65,14 @@ def _join(paths: list[Path], origin: Decimal) -> tuple[dict[str, Season], Docume
                 if when in by_time:
                     raise CaseError("Same midpoint under different exposure keys.")
                 by_time[when] = exposure
-            if when is None or sample.quality or sample.flux is None:
+            remaining.discard(exposure)
+            if exposure in mask or when is None or sample.quality or sample.flux is None:
                 season.excluded += 1
             else:
                 season.offsets.append(when)
                 season.flux.append(sample.flux)
+    if remaining:
+        raise CaseError("Mask references an unknown observation or cadence.")
     if len(seasons) < 2:
         raise CaseError("Need at least two distinct observing seasons.")
     spans = sorted((min(s.offsets), max(s.offsets)) for s in seasons.values() if s.offsets)
@@ -153,8 +158,21 @@ def compare_seasons(
     duration_hours: str,
     minimum: int = 3,
 ) -> Document:
+    if not 2 <= len(paths) <= 32:
+        raise CaseError("Supply 2 to 32 prepared tables.")
+    validate_grid(reference, epochs, periods, duration_hours, minimum)
+    with localcontext(Context(prec=60)):
+        seasons, identity = join_seasons(
+            (Observation.parse(read_input(p)) for p in paths), Decimal(reference), set()
+        )
+    return fit_grid(seasons, identity, reference, epochs, periods, duration_hours, minimum)
+
+
+def validate_grid(
+    reference: str, epochs: list[str], periods: list[str], duration_hours: str, minimum: int
+) -> None:
     integer(minimum, "minimum", 2, 40000)
-    origin = Decimal(decimal_days(reference, "reference JD"))
+    decimal_days(reference, "reference JD")
     duration = Decimal(decimal_days(duration_hours, "duration in hours"))
     if not epochs or not periods or len(epochs) * len(periods) > 256 or duration <= 0:
         raise CaseError("Supply a positive duration and between 1 and 256 clocks.")
@@ -164,13 +182,47 @@ def compare_seasons(
         for period in periods:
             if Decimal(decimal_days(period, "period")) * 24 <= duration:
                 raise CaseError("Period must exceed duration.")
-        seasons, identity = _join(paths, origin)
+
+
+def fit_grid(
+    seasons: dict[str, Season],
+    identity: Document,
+    reference: str,
+    epochs: list[str],
+    periods: list[str],
+    duration_hours: str,
+    minimum: int,
+) -> Document:
+    """Evaluate validated clocks on a reconciled set of exposures."""
+    duration = Decimal(duration_hours)
+    with localcontext(Context(prec=60)):
         if sum(len(s.flux) for s in seasons.values()) * len(epochs) * len(periods) > 5000000:
             raise CaseError("Narrow the trial grid to five million sample evaluations.")
         try:
             trials = [_trial(seasons, e, p, duration, minimum) for e in epochs for p in periods]
         except OverflowError as error:
             raise CaseError("Rescale the seasonal flux.") from error
+    status, winners = rank(trials)
+    return dict(
+        identity=identity,
+        reference_jd=reference,
+        duration_hours=duration_hours,
+        minimum=minimum,
+        inputs=input_summary(seasons),
+        trials=trials,
+        best_indices=winners,
+        status=status,
+    )
+
+
+def input_summary(seasons: dict[str, Season]) -> Document:
+    return {
+        name: dict(used=len(s.flux), excluded=s.excluded, duplicates=s.repeats, inputs=s.sources)
+        for name, s in seasons.items()
+    }
+
+
+def rank(trials: list[Document]) -> tuple[str, list[int]]:
     eligible = [t for t in trials if t["score"] is not None]
     best = max((t["score"] for t in eligible), default=None)
     winners = [
@@ -184,17 +236,4 @@ def compare_seasons(
     if best is not None and best <= 1e-9:
         status = "no_improvement"
         winners = []
-    info = {
-        name: dict(used=len(s.flux), excluded=s.excluded, duplicates=s.repeats, inputs=s.sources)
-        for name, s in seasons.items()
-    }
-    return dict(
-        identity=identity,
-        reference_jd=reference,
-        duration_hours=duration_hours,
-        minimum=minimum,
-        inputs=info,
-        trials=trials,
-        best_indices=winners,
-        status=status,
-    )
+    return status, winners
