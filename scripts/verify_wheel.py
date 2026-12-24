@@ -212,6 +212,40 @@ def verify(directory: Path) -> None:
     if jobs("status", *home)["verified"] != 2:
         raise RuntimeError("Could not reopen returned targets")
 
+    experiment = directory / "trial inputs"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/transit_trial.py"), str(experiment)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+
+    def trials(*args: str) -> dict[str, object]:
+        result = subprocess.run(
+            [command, "trials", *args, "--json"],
+            cwd=experiment,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        data: dict[str, object] = json.loads(result.stdout)
+        return data
+
+    if trials("prepare", "trial.json", "--out", "study")["curves"] != 20:
+        raise RuntimeError("Incomplete trial study")
+    for method in ("box", "cap-bright"):
+        trials("search", "study/curves", "--method", method, "--out", method + ".json")
+    comparison = trials("compare", "study", "box.json", "cap-bright.json")
+    for side in ("a", "b"):
+        metrics = comparison[side]
+        if (
+            not isinstance(metrics, dict)
+            or metrics["recovered"] != 2
+            or metrics["twin_disagreements"]
+        ):
+            raise RuntimeError("Unexpected paired search outcome")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],
