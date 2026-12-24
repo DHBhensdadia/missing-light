@@ -16,6 +16,7 @@ from . import (
     linked,
     periodic_cli,
     reference_cli,
+    sparse_cli,
     survey_cli,
     transit_cli,
     trial_cli,
@@ -29,6 +30,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    sparse_cli.configure(
+        commands.add_parser(
+            "sparse",
+            help="scan isolated dips and compare possible transit times",
+            allow_abbrev=False,
+        )
+    )
     transit_cli.configure(
         commands.add_parser(
             "templates",
@@ -104,6 +112,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "sparse":
+        return sparse_cli.run(args)
     if args.command == "templates":
         return transit_cli.run(args)
     if args.command == "periodic":

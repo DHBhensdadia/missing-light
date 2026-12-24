@@ -51,6 +51,10 @@ Run `missing-light periodic --help` or follow the [two-visit example](docs/perio
 
 Follow the [transit template walkthrough](docs/templates.md) to compare finite exposures with an instantaneous model, search for another signal and test the earlier fit against a withheld visit. Run `missing-light templates --help` for the local command.
 
+## Inspect a lone dip or compare possible periods
+
+Use [sparse transit evidence](docs/sparse.md) to check a partial event against detector artifacts, inspect missing transits for each possible cycle count, or test timing offsets against a regular clock. Run `missing-light sparse --help` for options.
+
 ## Compare transit searches on matched controls
 
 Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal, compare equally deep alternatives and measure recovery under a shared review cap. Start with `missing-light trials --help`. The example generates two artificial noise backgrounds.
