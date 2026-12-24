@@ -43,6 +43,10 @@ Use the [offline survey walkthrough](docs/survey.md) to reconcile a target list 
 
 Use [search jobs](docs/jobs.md) to estimate a seasonal grid, pause between targets and recover a disconnected worker's results. Start with `missing-light jobs --help`. The guide includes a synthetic interruption and return exercise.
 
+## Compare transit searches on matched controls
+
+Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal, compare equally deep alternatives and measure recovery under a shared review cap. Start with `missing-light trials --help`. The example generates two artificial noise backgrounds.
+
 ## Inspect an event offline
 
 Build a self-contained, read-only [event inspector](docs/inspection.md). Open the new file in a current browser to follow a selected observation between a plot, a labelled table and the measurement it supports.
