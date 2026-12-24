@@ -174,11 +174,40 @@ def test_paths_against_exhaustive_search(cycles: list[int]) -> None:
     assert free[0] == pytest.approx(sum(scores[0, i, j] for i, j in enumerate(path)) / 2)
 
 
+def assert_replay(first: object, second: object, field: str = "") -> None:
+    # Last bits of the matrix products can differ even with identical noise draws.
+    if isinstance(first, dict):
+        assert isinstance(second, dict) and first.keys() == second.keys()
+        for key, value in first.items():
+            assert_replay(value, second[key], key)
+    elif isinstance(first, list):
+        assert isinstance(second, list)
+        for a, b in zip(first, second, strict=True):
+            assert_replay(a, b, field)
+    elif isinstance(first, float) and field in {
+        "depth_ppm",
+        "error_ppm",
+        "score",
+        "scores",
+        "regular_depth_ppm",
+        "regular_score",
+        "flexible_score",
+        "gain",
+        "regular_q95",
+        "flexible_q95",
+        "lag_one",
+    }:
+        assert isinstance(second, float)
+        np.testing.assert_allclose(second, first, rtol=1e-12, atol=1e-12, equal_nan=False)
+    else:
+        assert first == second
+
+
 def test_timing_controls_and_gaps(example: Path) -> None:
     data = load(example / "timing.json")
     runs = segments(data)
     r = timing(data, runs, CLOCK, 128, 168)
-    assert r == timing(data, runs, CLOCK, 128, 168)
+    assert_replay(r, timing(data, runs, CLOCK, 128, 168))
     assert r["status"] == "timing candidate" and r["gain"] > 5
     np.testing.assert_allclose(
         [v["offset_min"] for v in r["cycles"]], [0, 30, 60, 30, 0, -30, -60, -30], atol=7.5
