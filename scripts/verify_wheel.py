@@ -316,6 +316,30 @@ def verify(directory: Path) -> None:
     if "templates/1" not in page or "supports prediction" not in page or "@JS@" in page:
         raise RuntimeError("Incomplete transit prediction report")
 
+    visits = directory / "sparse visits"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/sparse_trial.py"), str(visits)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    sparse = subprocess.run(
+        [command, "sparse", "pair.json", "--json", "--html", "windows.html"],
+        env=env,
+        cwd=visits,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    windows = json.loads(sparse.stdout)
+    page = (visits / "windows.html").read_text(encoding="utf-8")
+    if (
+        windows["aliases"]["modes"][1]["past"][0]["status"] != "sensitive absence"
+        or "sparse/1" not in page
+        or "@JS@" in page
+    ):
+        raise RuntimeError("The installed search missed a covered prediction")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

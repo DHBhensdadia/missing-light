@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Sparse transits</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to review this local search.</noscript>
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="target"></p>
+          <h1>Sparse transits</h1>
+          <p class="meta" id="domain"></p>
+        </div>
+        <div class="outcome">
+          <p class="eyebrow">Local search</p>
+          <p id="measure"></p>
+          <p id="counts" class="meta"></p>
+        </div>
+      </div>
+      <section class="workspace" id="local" hidden aria-labelledby="detail">
+        <div class="field">
+          <div class="toolbar">
+            <h2 id="detail">Event profile</h2>
+            <label
+              >Event
+              <select id="event"></select
+            ></label>
+          </div>
+          <p id="units">Relative flux · ppm</p>
+          <svg
+            id="chart"
+            role="img"
+            aria-label="Measured flux with a fitted dip and local baseline"
+          ></svg>
+          <div id="legend">
+            <span>● Exposure</span><span>┄ Baseline</span
+            ><span>━ Trial shape</span>
+          </div>
+          <div class="stepper">
+            <input
+              type="range"
+              id="cursor"
+              min="0"
+              step="1"
+              aria-label="Inspect exposure"
+            />
+          </div>
+          <p id="stamp" aria-live="polite"></p>
+        </div>
+        <div class="probe" aria-live="polite">
+          <div>
+            <p class="eyebrow">Evidence</p>
+            <h2 id="verdict"></h2>
+          </div>
+          <p id="epoch"></p>
+          <dl id="fits"></dl>
+          <p class="meta" id="extent"></p>
+        </div>
+      </section>
+      <section aria-labelledby="hypotheses">
+        <div class="intro">
+          <div>
+            <h2 id="hypotheses">Competing periods</h2>
+            <p id="connection" class="meta"></p>
+          </div>
+          <label id="choose" hidden
+            >Period
+            <select id="mode"></select
+          ></label>
+        </div>
+        <div class="workspace" id="family" hidden>
+          <div class="field">
+            <p class="meta" id="axis"></p>
+            <div
+              class="tracks"
+              tabindex="0"
+              role="region"
+              aria-label="Period comparisons"
+            >
+              <svg
+                id="lanes"
+                role="img"
+                aria-label="Observation spans, extra transits and forecasts by cycle count"
+              ></svg>
+            </div>
+            <p class="key">
+              ▰ Visit　● Anchor　○ Gap　× Sensitive absence　+ Dip　? Unclear　◇
+              Future
+            </p>
+            <p id="summary" tabindex="0" aria-live="polite"></p>
+          </div>
+          <div class="probe">
+            <p class="eyebrow">Next three windows</p>
+            <p class="meta" id="forecast"></p>
+            <ol id="future"></ol>
+          </div>
+        </div>
+      </section>
+      <section id="timing" hidden aria-labelledby="drift">
+        <div class="intro">
+          <div>
+            <h2 id="drift">Timing departures</h2>
+            <p class="meta" id="clock"></p>
+          </div>
+          <p id="decision"></p>
+        </div>
+        <div class="workspace" hidden id="compare">
+          <div class="field">
+            <div class="toolbar">
+              <p class="meta">Offset · minutes</p>
+              <label
+                >Cycle
+                <select id="cycle"></select
+              ></label>
+            </div>
+            <svg
+              id="path"
+              role="img"
+              aria-label="Flexible timing offsets compared with the best linear clock"
+            ></svg>
+            <p class="key">
+              ● Flexible　┄ Linear　│ Local score profile　× Skipped
+            </p>
+            <p id="offset" aria-live="polite"></p>
+          </div>
+          <div class="probe">
+            <p class="eyebrow">Control searches</p>
+            <p id="gain"></p>
+            <div id="controls"></div>
+            <p class="meta" id="lag"></p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        Conditional evidence only · JD TDB throughout<span
+          >Private observation · Offline</span
+        >
+      </footer>
+      <dialog id="method" aria-labelledby="methodTitle">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <div id="details">
+          <p>
+            Each exposure is integrated into a trial dip on a local linear
+            baseline. The score is depth divided by its formal error. A positive
+            Δχ² favours the dip over a competing change in the measurements.
+            Neither value establishes a detection.
+          </p>
+          <p>
+            For a truncated event the time axis refers to the observed window.
+            The inferred shape can extend beyond the data. No midpoint is
+            assigned. Bounds assume a single dip, a continuing baseline and
+            reliable errors.
+          </p>
+          <p>
+            Only two supported anchors define a period family. The period range
+            and forecasts use twice the propagated timing error. Each forecast
+            also includes half the trial duration. An absence requires adequate
+            sensitivity at all tested offsets. Gaps carry no penalty.
+          </p>
+          <p id="aboutTiming" hidden>
+            Timing follows a bounded path on the supplied clock. Strokes span
+            the local range within one unit of peak squared positive score.
+            Controls repeat both searches. Tail fractions compare the flexible
+            score and its gain against noise, then the gain against an injected
+            regular train. Strong residual correlation can mimic a signal. None
+            of these tests accounts for choosing a clock after seeing the data.
+          </p>
+          <h3>Search inputs</h3>
+          <p id="limits"></p>
+        </div>
+        <button>Close</button>
+      </dialog>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
