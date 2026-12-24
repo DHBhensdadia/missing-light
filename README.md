@@ -47,6 +47,10 @@ Use [search jobs](docs/jobs.md) to estimate a seasonal grid, pause between targe
 
 Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal, compare equally deep alternatives and measure recovery under a shared review cap. Start with `missing-light trials --help`. The example generates two artificial noise backgrounds.
 
+## Check what baseline removal changes
+
+Use [baseline inspection and paired audits](docs/baseline.md) to overlay a local trend on the input, check individual flags and see how much injected depth survives each operation. Run `missing-light baseline --help` to compare median, biweight and cubic fits in physical time.
+
 ## Inspect an event offline
 
 Build a self-contained, read-only [event inspector](docs/inspection.md). Open the new file in a current browser to follow a selected observation between a plot, a labelled table and the measurement it supports.
