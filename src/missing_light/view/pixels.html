@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Aperture study</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to inspect the pixel evidence.</noscript>
+      <div class="intro">
+        <div>
+          <div id="context" class="eyebrow"></div>
+          <h1>Aperture study</h1>
+          <p id="span"></p>
+        </div>
+        <div class="outcome">
+          <span class="eyebrow">Mean event depth</span>
+          <p id="measure"></p>
+          <p id="sample"></p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label
+          >Aperture
+          <select id="mask"></select
+        ></label>
+        <label
+          >Source
+          <select id="star"></select
+        ></label>
+        <label
+          ><input type="checkbox" id="marks" checked /> Stars &amp;
+          centroid</label
+        >
+        <label><input type="checkbox" id="sky" /> Sky pixels</label>
+      </div>
+      <section class="plate" aria-label="Exposure comparison">
+        <div class="strip">
+          <figure>
+            <figcaption>Control median</figcaption>
+            <canvas
+              id="ref"
+              aria-label="Median image outside the event"
+            ></canvas>
+            <div id="median"></div>
+          </figure>
+          <figure>
+            <figcaption>Selected exposure</figcaption>
+            <canvas id="frame" aria-label="Current detector image"></canvas>
+            <div id="reading"></div>
+          </figure>
+          <figure>
+            <figcaption>Control − exposure</figcaption>
+            <canvas
+              id="diff"
+              aria-label="Signed change from reference"
+            ></canvas>
+            <div id="loss"></div>
+          </figure>
+        </div>
+        <div class="toolbar" id="coordinate">
+          <label
+            >Column
+            <select id="x"></select></label
+          ><label
+            >Row
+            <select id="y"></select
+          ></label>
+          <span id="pixel"></span><span id="position"></span>
+        </div>
+        <p id="key"></p>
+      </section>
+      <section class="time">
+        <div class="toolbar">
+          <div>
+            <h2 id="clock"></h2>
+            <p role="status" id="state"></p>
+          </div>
+          <div class="switch">
+            <button id="event">Event centre</button
+            ><button id="gap">Next gap</button
+            ><button id="trail">Next crossing</button>
+          </div>
+        </div>
+        <canvas
+          id="trace"
+          aria-label="Aperture brightness around the event, select an exposure on the time slider"
+        ></canvas>
+        <div class="stepper">
+          <button id="prev" aria-label="Previous exposure">−</button
+          ><input
+            id="cursor"
+            type="range"
+            min="0"
+            aria-label="Exposure"
+          /><button id="next" aria-label="Next exposure">+</button>
+        </div>
+        <div class="toolbar">
+          <span id="axis"></span
+          ><label><input type="checkbox" id="raw" /> Raw aperture sums</label>
+        </div>
+        <p id="location"></p>
+      </section>
+      <section class="interpret">
+        <div>
+          <span class="eyebrow">Light budget</span>
+          <h2 id="name"></h2>
+          <p id="origin"></p>
+          <dl id="fraction"></dl>
+        </div>
+        <div>
+          <span class="eyebrow">Eclipse test</span>
+          <h2 id="claim"></h2>
+          <p id="interpretation"></p>
+          <dl id="test"></dl>
+        </div>
+      </section>
+      <section class="audit">
+        <h2>What changes with the mask?</h2>
+        <p id="comparison"></p>
+        <div class="scroll">
+          <table>
+            <caption>
+              Common exposures · select an aperture to trace it above
+            </caption>
+            <thead>
+              <tr>
+                <th>Aperture</th>
+                <th>Depth (ppm)</th>
+                <th>Change from pipeline (ppm)</th>
+                <th>Predicted (ppm)</th>
+              </tr>
+            </thead>
+            <tbody id="options"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Pointing &amp; moving light</summary>
+          <div id="motion"></div>
+        </details>
+      </section>
+      <footer>
+        <span>Local evidence · Keep this file private</span
+        ><a href="#mask">Back to aperture ↑</a>
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="methods">
+      <div class="toolbar">
+        <h2 id="methods">Method &amp; source</h2>
+        <button id="close" aria-label="Close method">×</button>
+      </div>
+      <div id="details">
+        <label><input id="still" type="checkbox" /> Reduce motion</label>
+        <p>
+          Select a cell on any image or use the column and row controls. Columns
+          increase right, rows up. The sky position refers to the reference WCS.
+          The aperture is fixed on the detector. Circles follow catalogue
+          positions with the reported pointing offset where available. The cross
+          marks the pipeline centre of light.
+        </p>
+        <p>
+          The exposure slider follows measured times. A gap has no substitute
+          image. The signed view compares one raw frame with the pixel median
+          outside 0.75 event durations. Its reference error uses median scatter
+          and assumes independent frames. A difference can reflect pointing as
+          well as dimming.
+        </p>
+        <p>
+          All masks use the same complete, quality-zero frames. A time trend and
+          optional external pointing terms use only controls. Measured errors
+          combine shared pixel noise and short blocks of residuals. Depth is a
+          mean over the supplied event.
+        </p>
+        <p>
+          The circular Gaussian response is approximate. Intervals span the
+          middle 95% of joint draws under supplied errors. A source may be
+          absent from the catalogue. The budget leaves missing or excess light
+          visible. No star is identified by this test.
+        </p>
+        <div id="source"></div>
+      </div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

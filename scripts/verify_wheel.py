@@ -496,6 +496,32 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed comparison lost a signed peak or report asset")
 
+    stamp = directory / "aperture study"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/pixel_study.py"), str(stamp)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    study = subprocess.run(
+        [command, "pixels", "blend.json", "--html", "blend.html", "--json"],
+        cwd=stamp,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    results = json.loads(study.stdout)
+    page = (stamp / "blend.html").read_text(encoding="utf-8")
+    if (
+        results["photometry"]["common"] != 142
+        or results["scene"]["stars"][1]["budgets"][0]["status"] != "possible"
+        or "pixels/1" not in page
+        or "@JS@" in page
+        or "@CSS@" in page
+    ):
+        raise RuntimeError("The installed pixel study lost an exposure, light budget or report")
+
     field = directory / "field"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/shared_signals.py"), str(field)],
