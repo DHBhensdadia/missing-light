@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Orbital comparison</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Probes &amp; method</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <noscript
+        >This report needs JavaScript. The score command also exports
+        JSON.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Representation study · TESS</div>
+          <h1>Orbital comparison</h1>
+          <p class="meta" id="source"></p>
+        </div>
+        <button id="reset">Reset comparison</button>
+      </div>
+      <div class="controls">
+        <label>Compare with paired views<select id="method"></select></label>
+        <label
+          >Observation product<select id="product">
+            <option value="">All products · system mean</option>
+          </select></label
+        >
+        <label
+          >Test condition<select id="condition">
+            <option value="nominal">Original period</option>
+            <option value="drift">Period +1%</option>
+            <option value="gap">Remove phase 0–0.2</option>
+            <option value="no_image">Withhold images</option>
+          </select></label
+        >
+      </div>
+      <section class="readout" aria-live="polite" aria-label="Ranking evidence">
+        <div>
+          <h2>Average precision</h2>
+          <p id="metric"></p>
+          <p class="meta" id="support"></p>
+        </div>
+        <div>
+          <h2 id="contrast"></h2>
+          <p id="interval"></p>
+        </div>
+        <div>
+          <h2 id="budget"></h2>
+          <p id="review"></p>
+        </div>
+      </section>
+      <div class="desk">
+        <section aria-label="System ranking">
+          <div class="line">
+            <h2>System scores</h2>
+            <span class="meta">High to low</span>
+          </div>
+          <p class="key"><span>○ Paired</span> <span id="filled"></span></p>
+          <div class="row scale" aria-hidden="true">
+            <span>System</span><span><i>0</i><i>0.5</i><i>1</i></span
+            ><span>Score</span>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <section aria-label="Observation detail" id="detail">
+          <div class="line">
+            <h2 id="target"></h2>
+            <span class="meta" id="truth"></span>
+          </div>
+          <div
+            id="products"
+            aria-label="Select an observation"
+            role="group"
+          ></div>
+          <p id="score" aria-live="polite"></p>
+          <p class="meta" id="exposure"></p>
+          <div id="tracks"></div>
+          <h3>Diagnostic evidence</h3>
+          <dl id="families"></dl>
+          <p id="scaleNote" class="meta"></p>
+        </section>
+      </div>
+      <footer>
+        Experimental rankings only. Scores are uncalibrated. Each system has one
+        vote in the summary.
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="title">
+      <div class="line">
+        <h2 id="title">Probes &amp; method</h2>
+        <button id="close" autofocus>Close</button>
+      </div>
+      <div id="notes"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

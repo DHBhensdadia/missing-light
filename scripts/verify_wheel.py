@@ -556,6 +556,35 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("Resumed worker disagrees with the direct classifier")
 
+    trial = directory / "orbit trial"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/orbital_trial.py"), str(trial)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [command, "views", "fit", "train.json", "--save", "model.json", "--cache", "cache"],
+        cwd=trial,
+        env=env,
+        check=True,
+    )
+    scored = subprocess.run(
+        [command, "views", "score", "model.json", "test.json", "--json", "--html", "orbit.html"],
+        cwd=trial,
+        env=env,
+        check=True,
+        capture_output=True,
+    )
+    result = json.loads(scored.stdout)
+    if (
+        result["conditions"]["nominal"]["overall"]["supported"] != 11
+        or "transfer" not in result["fits"]
+        or result["probes"]["masked"]["cadence"]["groups"] != 11
+        or "Orbital comparison" not in (trial / "orbit.html").read_text(encoding="utf-8")
+    ):
+        raise RuntimeError("Orbital comparison failed in the installed wheel")
+
     recover = directory / "stellar recovery"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/stellar_recovery.py"), str(recover)],
