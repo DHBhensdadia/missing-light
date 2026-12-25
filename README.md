@@ -53,6 +53,8 @@ Follow the [transit template walkthrough](docs/templates.md) to compare finite e
 
 ## Inspect a lone dip or compare possible periods
 
+[Find individual dips without a period](docs/events.md) with `missing-light events`. Compare learned proposals with box templates, inspect joint parameter estimates and check their timing against independent answers.
+
 Use [sparse transit evidence](docs/sparse.md) to check a partial event against detector artifacts, inspect missing transits for each possible cycle count, or test timing offsets against a regular clock. Run `missing-light sparse --help` for options.
 
 ## Measure the transit

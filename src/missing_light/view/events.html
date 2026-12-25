@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Individual events</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <noscript
+        >Use the saved JSON for a text record. Interactive selection requires
+        JavaScript.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Individual events · no period supplied</div>
+          <h1 id="target"></h1>
+          <p id="source" class="meta"></p>
+        </div>
+        <button id="reset">Reset selection</button>
+      </div>
+      <section aria-labelledby="title">
+        <div class="pair">
+          <h2 id="title">Observation span</h2>
+          <span class="meta" id="span"></span>
+        </div>
+        <div id="lanes"></div>
+        <div class="pair ruler" id="axis"></div>
+        <p class="meta" id="holes"></p>
+        <p class="meta" id="status" aria-live="polite"></p>
+      </section>
+      <div class="tools">
+        <label
+          >Detector<select id="arm">
+            <option value="sequence">Sequence model</option>
+            <option value="box">Box template</option>
+          </select></label
+        >
+        <label>Proposal in time order<select id="event"></select></label>
+        <label
+          >Window<select id="zoom">
+            <option value="1.8">Local context</option>
+            <option value="0.8">Close view</option>
+            <option value="3.5">Wider baseline</option>
+          </select></label
+        >
+      </div>
+      <div class="focus">
+        <section id="field" aria-labelledby="windowTitle">
+          <div class="pair">
+            <h2 id="windowTitle">Exposure detail</h2>
+            <span id="range" class="meta"></span>
+          </div>
+          <p class="meta" id="caption"></p>
+          <div id="plot"></div>
+          <div id="ticks" class="pair ruler"></div>
+          <div class="pair" id="key">
+            <span>● Exposure midpoint</span><span>▧ Proposed interval</span>
+          </div>
+          <label for="probe">Inspect an exposure</label>
+          <input id="probe" type="range" min="0" step="1" />
+          <p id="reading"></p>
+        </section>
+        <section
+          id="detail"
+          aria-label="Evidence at selection"
+          aria-live="polite"
+        ></section>
+      </div>
+      <footer>
+        Experimental proposals. A single dip cannot establish a period, host or
+        planetary origin.
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="dialogTitle">
+      <div class="pair">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" autofocus>Close</button>
+      </div>
+      <div id="notes"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
