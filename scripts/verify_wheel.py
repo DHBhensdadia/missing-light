@@ -528,6 +528,34 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed classification audit lost scores or report assets")
 
+    def training(*args: str, expected: int = 0) -> dict[str, object]:
+        process = subprocess.run(
+            [command, "training", *args, "--json"],
+            cwd=signals,
+            env=env,
+            capture_output=True,
+        )
+        if process.returncode != expected:
+            raise RuntimeError(f"Unexpected training result for {args[0]}: {process.stdout!r}")
+        output: dict[str, object] = json.loads(process.stdout)
+        return output
+
+    training("prepare", "development.json", "test.json", "--out", "request")
+    worker = ("request", "--store", "worker.sqlite")
+    pilot = training("run", *worker, "--steps", "3", expected=1)
+    resumed = training("run", *worker)
+    training("export", *worker, "--out", "return")
+    accepted = training("accept", "request", "return", "test.json", "--out", "verified")
+    if (
+        pilot["completed"] != 3
+        or resumed["reused"] != 3
+        or accepted["compared"] != 412 * 12
+        or (signals / "verified" / "model.json").read_bytes()
+        != (signals / "model.json").read_bytes()
+        or (signals / "verified" / "audit.html").read_text(encoding="utf-8") != audit_page
+    ):
+        raise RuntimeError("Resumed worker disagrees with the direct classifier")
+
     recover = directory / "stellar recovery"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/stellar_recovery.py"), str(recover)],

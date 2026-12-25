@@ -79,6 +79,8 @@ Use [source localization](docs/localize.md) to compare a free position with cata
 
 Use [signal classification](docs/classification.md) to train on independent systems, calibrate scores and compare shape, location and reliability at a fixed review budget. Run `missing-light classify --help` for the local commands.
 
+For [portable training](docs/training.md), freeze the split at home, resume a fit on a second computer and verify its predictions before opening private test labels. See `missing-light training --help`.
+
 Use the [stellar recovery map](docs/recovery.md) to inject eclipses into a blended field, follow a missed signal through the search and estimate the alert burden from grouped null surveys. Run `missing-light recovery --help` to begin.
 
 Use [host predictions](docs/challenge.md) to freeze rival eclipse scenarios, test a later independent visit and inspect how the conclusion changes with calibration or a missing background source. Run `missing-light challenge --help` for the local workflow.

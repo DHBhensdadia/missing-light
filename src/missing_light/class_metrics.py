@@ -86,13 +86,14 @@ def calibration(entries: list[Document], classes: list[str]) -> Document:
     )
 
 
-def evaluate(model: Document, arm: str, sample: list[Document], plan: Document) -> Document:
+def predict_rows(
+    model: Document, arm: str, sample: list[Document], threshold: float
+) -> list[Document]:
+    """Score ordered measurements before consulting any reference labels."""
     task = model["task"]
     classes = TASKS[task]
-    n = len(classes)
     indices = [i for i, r in enumerate(sample) if usable(r, task) and model["arms"]]
     scored: dict[int, Document] = {}
-    threshold = plan["threshold"]
     if indices:
         raw, cal, p = predict(model, arm, [sample[i] for i in indices])
         for j, i in enumerate(indices):
@@ -105,16 +106,27 @@ def evaluate(model: Document, arm: str, sample: list[Document], plan: Document) 
             scored[i] = dict(
                 raw=raw[j].tolist(), calibrated=cal[j].tolist(), p=p[j].tolist(), decision=decision
             )
-    decisions = []
+    return [
+        scored.get(i, dict(decision="missed" if r["features"] is None else "unavailable"))
+        for i, r in enumerate(sample)
+    ]
+
+
+def evaluate(model: Document, arm: str, sample: list[Document], plan: Document) -> Document:
+    task = model["task"]
+    classes = TASKS[task]
+    n = len(classes)
+    threshold = plan["threshold"]
+    decisions = predict_rows(model, arm, sample, threshold)
+    scored = {i: row for i, row in enumerate(decisions) if "p" in row}
     confusion = np.zeros((n, n + 3), dtype=int)
     columns = [*classes, "abstain", "unavailable", "missed"]
     for i, r in enumerate(sample):
-        row = scored.get(i, dict(decision="missed" if r["features"] is None else "unavailable"))
+        row = decisions[i]
         label = r["labels"].get(task)
         row.update(index=i, truth=label, group=r["group"], segment=r["segment"])
         if label is not None:
             confusion[classes.index(label), columns.index(row["decision"])] += 1
-        decisions.append(row)
     labelled = [row for row in scored.values() if row["truth"] is not None]
     counts = Counter(row["truth"] for row in labelled)
     weights = {}
