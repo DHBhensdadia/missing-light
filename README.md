@@ -59,6 +59,10 @@ Use [sparse transit evidence](docs/sparse.md) to check a partial event against d
 
 Use the [measurement walkthrough](docs/contacts.md) to refit individual contacts, compare possible explanations for large residuals, check dilution and propagate timing uncertainties. Run `missing-light measure --help` for a supplied or search-selected clock.
 
+## Interpret a transit under different stellar assumptions
+
+Use the [physical transit walkthrough](docs/physical.md) to compare full and grazing crossings, trace a residual back to its exposure and see how host choice affects companion size, orbital speed and irradiation. Run `missing-light physical --help` for the offline fit.
+
 ## Compare transit searches on matched controls
 
 Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal, compare equally deep alternatives and measure recovery under a shared review cap. Start with `missing-light trials --help`. The example generates two artificial noise backgrounds.

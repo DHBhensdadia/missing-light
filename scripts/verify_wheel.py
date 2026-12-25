@@ -379,6 +379,45 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed measurement missed the simulated transits")
 
+    physical = directory / "physical transit"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/physical_trial.py"), str(physical)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    fitted = subprocess.run(
+        [
+            command,
+            "physical",
+            "train.json",
+            "--clock",
+            "2457001",
+            "3.2",
+            "2.7",
+            "--assumptions",
+            "hosts.json",
+            "--json",
+            "--html",
+            "geometry.html",
+        ],
+        env=env,
+        cwd=physical,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    cases = json.loads(fitted.stdout)["assumptions"]["hosts"]
+    page = (physical / "geometry.html").read_text(encoding="utf-8")
+    if (
+        len(cases) != 2
+        or abs(cases[0]["fits"][1]["intervals"]["k"][1] - 0.09) > 0.0045
+        or "physical/1" not in page
+        or "@JS@" in page
+        or "@CSS@" in page
+    ):
+        raise RuntimeError("The installed transit fit failed to recover the injected radius")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

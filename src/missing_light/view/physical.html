@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Transit geometry</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >Enable JavaScript to read the offline geometry report.</noscript
+      >
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="target"></p>
+          <h1>Transit geometry</h1>
+          <p class="meta" id="clock"></p>
+        </div>
+        <div class="outcome">
+          <p class="eyebrow" id="basis"></p>
+          <p id="measure"></p>
+          <p class="meta" id="signal"></p>
+        </div>
+      </div>
+      <div class="choices">
+        <label>Host scenario<select id="host"></select></label>
+        <label>Limb prior<select id="law"></select></label>
+        <label>Path · Δχ² from best<select id="path"></select></label>
+        <label>Visit<select id="cycle"></select></label>
+      </div>
+      <p role="status" id="notice"></p>
+      <div id="fit" hidden>
+        <div class="workspace">
+          <section class="field" aria-labelledby="curve">
+            <div class="toolbar">
+              <h2 id="curve">Across the disk</h2>
+              <div id="legend"><span>• Samples</span><span>— Model</span></div>
+            </div>
+            <svg
+              id="chart"
+              role="img"
+              aria-label="Relative flux and residual in parts per million by hours from mid-transit"
+            ></svg>
+            <label class="stepper"
+              >Exposure<input id="cursor" type="range" min="0" step="1"
+            /></label>
+            <p id="stamp"></p>
+            <p id="readout" class="meta"></p>
+          </section>
+          <section class="probe" aria-labelledby="chord">
+            <h2 id="chord">Selected path</h2>
+            <svg
+              id="disk"
+              viewBox="-150 -128 300 256"
+              role="img"
+              aria-label="Projected chord in stellar radii"
+            ></svg>
+            <p id="position" class="meta"></p>
+            <dl id="parameters"></dl>
+          </section>
+        </div>
+        <nav aria-label="Inspect this solution">
+          <button id="openOrbit">Radius &amp; orbit</button>
+          <button id="openSpeed">Eccentricity map</button
+          ><button id="openDepth">Depth prediction</button>
+        </nav>
+        <section id="compare">
+          <h2>What changes with the assumptions?</h2>
+          <p class="meta">
+            All retained geometries · median and central 68% of conditional
+            draws
+          </p>
+          <div id="ranges"></div>
+        </section>
+      </div>
+      <details>
+        <summary>Coverage by cycle</summary>
+        <div id="coverage"></div>
+      </details>
+      <p class="meta foot">
+        Conditional on the supplied clock, host fraction and circular orbit. The
+        fit alone cannot confirm a planet.
+      </p>
+      <dialog id="method" aria-labelledby="sourceTitle">
+        <h2 id="sourceTitle">Method &amp; source</h2>
+        <p>
+          We compare exposure-averaged profiles on a finite grid. Each visit has
+          a local linear trend, a noise scale and a time shift when supported.
+          Partial visits stay out of the fit.
+        </p>
+        <p>
+          Choose a path to trace its chord. Click a sample or move the exposure
+          slider with the arrow keys. The disk uses the chosen quadratic law.
+          The point marks the exposure midpoint. Vertical position shows the
+          impact parameter at conjunction.
+        </p>
+        <p>
+          Δχ² compares the best descriptions within each path family. Central
+          paths are a subset of full crossings. Differences up to nine prompt
+          closer inspection. Intervals combine paths, conditional on timing and
+          fixed dilution. Grid resolution can limit precision.
+        </p>
+        <div id="source"></div>
+        <button>Close</button>
+      </dialog>
+      <dialog id="orbit" aria-labelledby="orbitTitle">
+        <h2 id="orbitTitle">Radius &amp; orbit</h2>
+        <p class="meta">
+          All paths · conditional 16th, 50th and 84th percentiles. Companion
+          mass neglected.
+        </p>
+        <dl id="sizes"></dl>
+        <div id="energy"></div>
+        <button>Close</button>
+      </dialog>
+      <dialog id="speed" aria-labelledby="speedTitle">
+        <h2 id="speedTitle">Eccentricity map</h2>
+        <p class="meta">Experimental · all paths</p>
+        <div id="region"></div>
+        <button>Close</button>
+      </dialog>
+      <dialog id="depth" aria-labelledby="depthTitle">
+        <h2 id="depthTitle">Depth prediction</h2>
+        <div id="result"></div>
+        <button>Close</button>
+      </dialog>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
