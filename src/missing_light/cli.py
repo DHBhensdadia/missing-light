@@ -24,6 +24,7 @@ from . import (
     transit_cli,
     trial_cli,
     variability_cli,
+    vet_cli,
 )
 from .diagnostics import run_checks
 
@@ -33,6 +34,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    vet_cli.configure(
+        commands.add_parser(
+            "vet", help="compare eclipses, activity and repeated dips", allow_abbrev=False
+        )
+    )
     reliability_cli.configure(
         commands.add_parser(
             "reliability",
@@ -132,6 +138,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "vet":
+        return vet_cli.run(args)
     if args.command == "reliability":
         return reliability_cli.run(args)
     if args.command == "physical":

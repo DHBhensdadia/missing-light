@@ -457,6 +457,45 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed search replay lost a branch or report asset")
 
+    controls = directory / "vetting controls"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/vetting_trial.py"), str(controls)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    comparison = subprocess.run(
+        [
+            command,
+            "vet",
+            "spec.json",
+            "--clock",
+            "2457005",
+            "2",
+            "3",
+            "--trials",
+            "39",
+            "--html",
+            "vet.html",
+            "--json",
+        ],
+        cwd=controls / "binary",
+        env=env,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    scan = json.loads(comparison.stdout)["scan"]
+    page = (controls / "binary/vet.html").read_text(encoding="utf-8")
+    if (
+        abs(scan["secondary"]["phase"] - 0.67) > 0.02
+        or scan["bright"]["score"] >= 0
+        or "vet/1" not in page
+        or "@JS@" in page
+        or "@CSS@" in page
+    ):
+        raise RuntimeError("The installed comparison lost a signed peak or report asset")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

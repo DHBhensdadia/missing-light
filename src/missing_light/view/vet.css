@@ -1,0 +1,119 @@
+.controls {
+  margin: 0 0 1rem;
+}
+.controls button {
+  min-height: 2.65rem;
+}
+#chart {
+  height: clamp(16rem, 32vh, 25rem);
+  margin: 0.5rem 0;
+}
+#units {
+  margin-top: 1rem;
+}
+#stamp,
+.reason h2 {
+  font: 1.65rem/1.18 var(--title);
+}
+.reason h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+  margin: 0.75rem 0 1.6rem;
+  max-width: 20ch;
+}
+#readout {
+  margin: 0;
+}
+#readout div:first-child {
+  padding-top: 0;
+}
+#notice {
+  margin-top: auto;
+}
+.reason {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin: clamp(2rem, 5vw, 4rem) 0;
+}
+.reason label {
+  color: var(--dim);
+  font-size: 0.92rem;
+}
+#story {
+  display: block;
+  color: var(--ink);
+  margin-top: 0.35rem;
+  width: min(100%, 21rem);
+}
+#account h3 {
+  color: var(--data);
+  margin-bottom: 0.2rem;
+}
+#account p + h3 {
+  margin-top: 1rem;
+}
+.reason > div {
+  min-width: 0;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+summary {
+  font-weight: 550;
+  cursor: pointer;
+  padding: 1.1rem 0;
+}
+details p {
+  max-width: 85ch;
+  margin-bottom: 1rem;
+}
+details > div {
+  padding-bottom: 1rem;
+}
+details h3 {
+  margin: 0.8rem 0 0.2rem;
+}
+#chart text {
+  font-size: 12px;
+}
+#chart .picked {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+#cursor {
+  width: 4rem;
+}
+@media (max-width: 44rem) {
+  .reason {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls {
+    align-items: stretch;
+  }
+  .controls button {
+    flex: 1;
+  }
+  #jumps {
+    gap: 0.4rem;
+  }
+  #jumps button {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .switch button {
+    padding: 0.45rem;
+  }
+}
+
+#stamp {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 1.42rem;
+}
+@media (max-width: 44rem) {
+  #jumps:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
