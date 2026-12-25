@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Source localization</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to inspect the local evidence.</noscript>
+      <div class="intro">
+        <div>
+          <div id="context" class="eyebrow"></div>
+          <h1>Source localization</h1>
+          <p id="clock" class="meta"></p>
+        </div>
+        <div class="outcome">
+          <span class="eyebrow">Aperture depth</span>
+          <p id="measure"></p>
+          <p id="support" class="meta"></p>
+        </div>
+      </div>
+      <div class="rail">
+        <div>
+          <span class="eyebrow">Event</span><strong id="verdict"></strong>
+        </div>
+        <p id="event"></p>
+      </div>
+      <section class="atlas" aria-label="Detector and host comparison">
+        <div class="detector">
+          <div class="controls">
+            <label>Signal<select id="layer"></select></label>
+            <label
+              >Image<select id="mode">
+                <option value="image">Measured</option>
+                <option value="residual">Fit residual</option>
+                <option value="error">Noise scale</option>
+                <option value="reference">Control field</option>
+              </select></label
+            >
+          </div>
+          <p id="reading" aria-live="polite"></p>
+          <div id="frame">
+            <canvas
+              id="map"
+              role="img"
+              aria-label="Detector image. Use the column and row controls to sample a pixel."
+            ></canvas>
+          </div>
+          <div class="ruler">
+            <span id="low"></span><canvas id="ramp" aria-hidden="true"></canvas
+            ><span id="high"></span>
+          </div>
+          <p class="meta" id="unitsNote"></p>
+          <div class="controls" id="probe">
+            <label>Column<select id="x"></select></label
+            ><label>Row<select id="y"></select></label
+            ><output id="value" for="x y"></output>
+          </div>
+          <p class="meta">
+            Tap a pixel to inspect it. The square marks the selected star,
+            circles mark neighbours and the cross marks a supported fit. The
+            ring shows its approximate radius.
+          </p>
+        </div>
+        <div class="comparison">
+          <label class="choose">Compare host<select id="host"></select></label>
+          <div aria-live="polite">
+            <h2 id="title"></h2>
+            <p class="meta" id="note"></p>
+          </div>
+          <dl id="location"></dl>
+          <h2>Light centre</h2>
+          <p class="meta">Event minus control · column, row in millipixels</p>
+          <dl id="centroid"></dl>
+          <h2>Host consequences</h2>
+          <p class="meta" id="assume"></p>
+          <dl id="consequence"></dl>
+          <p id="caveat"></p>
+        </div>
+      </section>
+      <section class="traces" aria-label="Independent comparisons">
+        <div>
+          <span class="eyebrow">Detector</span>
+          <h2 id="joint"></h2>
+          <p id="quality" class="meta"></p>
+          <canvas
+            id="curve"
+            role="img"
+            aria-label="Simultaneous extraction in electrons per second against hours from mid-event"
+          ></canvas>
+          <p id="leak"></p>
+        </div>
+        <div>
+          <span class="eyebrow">Ground photometry</span>
+          <h2 id="check"></h2>
+          <label id="survey">Series<select id="band"></select></label>
+          <p class="meta" id="coverage"></p>
+          <canvas
+            id="phase"
+            role="img"
+            aria-label="Resolved flux near predicted mid-event in folded hours"
+          ></canvas>
+          <canvas
+            id="orbit"
+            role="img"
+            aria-label="Observation counts across one orbit, with the predicted event at centre"
+          ></canvas>
+          <p id="sampling" class="meta"></p>
+          <p id="match"></p>
+        </div>
+      </section>
+      <footer>
+        Local study · Keep the report private.<button id="reset">
+          Restore initial view
+        </button>
+      </footer>
+    </main>
+    <dialog id="method" aria-labelledby="methodTitle">
+      <div class="toolbar">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <button id="close">Close</button>
+      </div>
+      <div id="details">
+        <p>
+          The signed event image subtracts the measured flux from a prediction
+          learned outside the dip. A positive value means missing light. The
+          profile fit allows a sloping background. Positions are zero-based
+          stamp coordinates at the reference pointing.
+        </p>
+        <p>
+          Fundamental and harmonic maps show amplitude at a supplied period and
+          half that period. They locate periodic variability independently of
+          the event fit. The noise scale for these maps combines the two
+          coefficient errors.
+        </p>
+        <p>
+          Centre shifts, joint extraction and the free position reuse the same
+          photons. Neither a small residual nor an overlap identifies the
+          source. Missing stars, response error and common motion can mimic
+          agreement. Radius and density ranges show the central 95% of feasible
+          draws, conditional on uniform brightness, a dark disc and a circular
+          orbit.
+        </p>
+        <p>
+          Shading marks the expected duration. Ground points use folded
+          midpoints. A compatible box needs position, coverage, phase, duration
+          and a passband depth estimate. A quiet series does not rule out an
+          eclipse.
+        </p>
+        <dl id="provenance"></dl>
+        <label><input type="checkbox" id="still" /> Reduce transitions</label>
+      </div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

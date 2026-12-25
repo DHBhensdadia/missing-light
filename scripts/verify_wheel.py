@@ -496,6 +496,31 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed comparison lost a signed peak or report asset")
 
+    local = directory / "localization"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/localization.py"), str(local)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    comparison = subprocess.run(
+        [command, "localize", "periodic.json", "--json", "--html", "periodic.html"],
+        cwd=local,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    layers = json.loads(comparison.stdout)["layers"]
+    page = (local / "periodic.html").read_text(encoding="utf-8")
+    if (
+        [a["near"] for a in layers] != [["Companion"], ["Target"], ["Target"]]
+        or "localize/1" not in page
+        or "@JS@" in page
+        or "@CSS@" in page
+    ):
+        raise RuntimeError("The installed localization lost signal separation or a report asset")
+
     stamp = directory / "aperture study"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/pixel_study.py"), str(stamp)],

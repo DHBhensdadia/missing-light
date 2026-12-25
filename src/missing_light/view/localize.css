@@ -1,0 +1,204 @@
+.shell {
+  max-width: 78rem;
+}
+.rail,
+.rail > div,
+.controls,
+.choose,
+#survey,
+.ruler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+.rail {
+  border-block: 1px solid var(--line);
+  padding: 1.15rem 0;
+  justify-content: space-between;
+}
+.rail strong {
+  font: 1.48rem var(--title);
+}
+.rail strong::first-letter,
+#check::first-letter,
+#title::first-letter {
+  text-transform: uppercase;
+}
+.rail p,
+.detector p,
+.comparison p,
+.traces p {
+  font-size: 0.92rem;
+}
+.atlas,
+.traces {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.atlas > div,
+.traces > div {
+  padding: clamp(1rem, 2.1vw, 2rem);
+  min-width: 0;
+}
+.comparison,
+.traces > div + div {
+  border-left: 1px solid var(--line);
+}
+.detector {
+  background: var(--surface);
+}
+.traces {
+  border-block: 1px solid var(--line);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.controls,
+.choose,
+#survey {
+  justify-content: space-between;
+}
+label,
+output {
+  font-size: 0.91rem;
+}
+select {
+  max-width: 100%;
+}
+.controls label,
+#survey {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.controls label,
+.choose select,
+#survey select {
+  min-width: 0;
+}
+#host {
+  font-size: 1rem;
+  flex: 1;
+}
+h2 {
+  font: 1.5rem/1.3 var(--title);
+  margin: 0.8rem 0 0.28rem;
+}
+dl {
+  margin: 0.4rem 0 1.25rem;
+}
+dl > div {
+  padding: 0.45rem 0;
+}
+#frame {
+  max-width: 35rem;
+  margin: auto;
+}
+canvas {
+  display: block;
+  width: 100%;
+}
+#map {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#reading {
+  min-height: 3rem;
+  padding-top: 1rem;
+}
+.ruler {
+  font: 0.8rem var(--mono);
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  margin: 0.55rem auto;
+  max-width: 24rem;
+}
+#ramp {
+  width: auto;
+  flex: 1;
+  min-width: 2.1rem;
+  height: 0.5rem;
+}
+#unitsNote {
+  text-align: center;
+}
+#probe {
+  margin: 1.1rem 0 0.65rem;
+  justify-content: flex-start;
+}
+#value {
+  color: var(--data);
+  font-family: var(--mono);
+}
+#curve,
+#phase {
+  height: 11rem;
+  margin: 0.7rem 0;
+}
+#survey {
+  margin: 0.75rem 0;
+}
+#match,
+#leak {
+  margin-top: 0.85rem;
+}
+#caveat {
+  color: var(--accent);
+}
+#method label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+@media (max-width: 56rem) {
+  .atlas,
+  .traces {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .comparison,
+  .traces > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 40rem) {
+  .actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+  }
+  #reading {
+    min-height: auto;
+    padding-bottom: 0.5rem;
+  }
+  #probe select,
+  .actions select {
+    padding: 0.4rem;
+  }
+  .controls {
+    gap: 0.5rem;
+  }
+  .controls label {
+    font-size: 0.88rem;
+  }
+  .controls:not(#probe) label {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .controls:not(#probe) select {
+    width: 66%;
+  }
+  dd {
+    text-align: left;
+    margin-left: 0;
+  }
+  dl > div {
+    justify-content: space-between;
+    gap: 0.25em 0.45em;
+  }
+}
+#orbit {
+  height: 2rem;
+  margin: 0.6rem 0 0.3rem;
+}

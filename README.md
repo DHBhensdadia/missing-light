@@ -71,6 +71,10 @@ Use the [reliability walkthrough](docs/reliability.md) to replay a periodic sear
 
 Follow the [aperture study](docs/pixels.md) to locate a dip in a sequence of TESS images, change the extraction mask and inspect which stars could supply the missing flux. Try `missing-light pixels --help` for the local study options.
 
+## Locate an eclipse in a crowded field
+
+Use [source localization](docs/localize.md) to compare a free position with catalogue stars, separate periodic variations from an eclipse, and test resolved ground observations. Run `missing-light localize --help` for options.
+
 ## Check a field for shared signals
 
 Use the [shared signal walkthrough](docs/signals.md) to compare exposure warnings across detectors, check possible clock aliases against a dated catalogue and see whether repeated dips might be copies. Run `missing-light signals --help` for the offline study options.

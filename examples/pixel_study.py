@@ -19,7 +19,9 @@ def profile(x: float, y: float, width: float = 0.7) -> np.ndarray:
     return np.outer(axis(y), axis(x))
 
 
-def generate(root: Path, seed: int = 2051, loss: float = 0.63) -> None:
+def generate(
+    root: Path, seed: int = 2051, loss: float = 0.63, variable_hours: float | None = None
+) -> None:
     root.mkdir()
     w = WCS(naxis=2)
     w.wcs.ctype = ["RA---TAN", "DEC--TAN"]
@@ -75,6 +77,9 @@ def generate(root: Path, seed: int = 2051, loss: float = 0.63) -> None:
             for i, (_, x, y, rate) in enumerate(sources):
                 if kind == "blend" and i == 1 and abs(k) <= 14:
                     rate *= 1 - loss
+                if i == 0 and variable_hours is not None:
+                    angle = 2 * math.pi * k * 0.05 / variable_hours
+                    rate += 550 * math.sin(angle) + 165 * math.sin(2 * angle)
                 frame += rate * profile(x + dx[j], y + dy[j])
             # Common throughput term from a pointing-dependent gain.
             frame *= 1 + 0.32 * dx[j]
