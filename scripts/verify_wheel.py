@@ -496,6 +496,32 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed comparison lost a signed peak or report asset")
 
+    field = directory / "field"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/shared_signals.py"), str(field)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    field_result = subprocess.run(
+        [command, "signals", "field.json", "--trials", "39", "--html", "field.html", "--json"],
+        cwd=field,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    signals = json.loads(field_result.stdout)
+    page = (field / "field.html").read_text(encoding="utf-8")
+    if (
+        signals["links"]["groups"] != [["copy", "primary"]]
+        or signals["detectors"][0]["maximum"] != 6
+        or "signals/1" not in page
+        or "@JS@" in page
+        or "@CSS@" in page
+    ):
+        raise RuntimeError("The installed field review lost a shared signal or report asset")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

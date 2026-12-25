@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Shared signals</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >Enable JavaScript to inspect this offline field study.</noscript
+      >
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="scope"></p>
+          <h1>Shared signals</h1>
+          <p class="meta" id="clock"></p>
+        </div>
+        <div class="outcome">
+          <p class="eyebrow">Provisional families</p>
+          <p id="measure"></p>
+          <p class="meta">No stars assigned or candidates removed</p>
+        </div>
+      </div>
+      <div class="toolbar controls">
+        <div class="switch">
+          <button id="time">Exposure time</button
+          ><button id="period">Period</button><button id="pairs">Clocks</button>
+        </div>
+        <label id="detLabel"
+          >Detector
+          <select aria-label="Sector, camera and CCD" id="det"></select
+        ></label>
+        <label id="pairLabel"
+          >Signal pair
+          <select id="pair"></select
+        ></label>
+      </div>
+      <section class="workspace" aria-label="Field explorer">
+        <div class="field">
+          <div class="toolbar">
+            <h2 id="title"></h2>
+            <button id="peak">Strongest bin</button>
+          </div>
+          <p id="units"></p>
+          <svg id="chart" role="img" aria-labelledby="title units"></svg>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous position">−</button
+            ><input
+              type="range"
+              min="0"
+              id="cursor"
+              aria-label="Selected position"
+            /><button id="next" aria-label="Next position">+</button>
+          </div>
+          <p id="summary"></p>
+        </div>
+        <div class="probe">
+          <p class="eyebrow" id="label"></p>
+          <h2 id="stamp" aria-live="polite"></h2>
+          <dl id="readout"></dl>
+          <p id="notice" class="meta"></p>
+        </div>
+      </section>
+      <div id="selection"></div>
+      <section class="visit" aria-label="Individual visit" id="window">
+        <div>
+          <p class="eyebrow">Visit comparison</p>
+          <h2>What happened at the target?</h2>
+          <label>Signal and cycle<select id="visit"></select></label>
+          <button id="locate">Show on detector</button>
+        </div>
+        <div>
+          <h3 id="state"></h3>
+          <p id="depth"></p>
+          <p id="warning"></p>
+          <p id="controls"></p>
+          <details>
+            <summary>Other apertures and peak cadences</summary>
+            <div id="near"></div>
+          </details>
+        </div>
+      </section>
+      <section id="related" aria-label="Association audit">
+        <p class="eyebrow">Source families</p>
+        <h2 id="association"></h2>
+        <p id="chance"></p>
+        <div class="links" id="links"></div>
+        <details>
+          <summary>Epoch shifts and incomplete chains</summary>
+          <div id="null"></div>
+        </details>
+      </section>
+      <footer>
+        <p>Local evidence · Keep this file private</p>
+        <button id="top">Back to explorer ↑</button>
+      </footer>
+    </main>
+    <dialog id="method" aria-labelledby="methodTitle">
+      <div class="toolbar">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="details">
+        <label><input type="checkbox" id="still" /> Reduce motion</label>
+        <p id="config"></p>
+        <h3>Detector comparisons</h3>
+        <p>
+          Near apertures share one vote. Time ranks compare the largest
+          simultaneous count with rotations over covered bins. A jump may itself
+          be astrophysical. Period ranks compare the largest excess across
+          supplied periods and detectors in this sector after reassigning whole
+          sky groups.
+        </p>
+        <h3>Clock comparisons</h3>
+        <p>
+          Compare integer multiples up to six over the study interval. Timing
+          limits include three propagated errors and 5% of the shorter duration.
+          A possible family requires proximity and at least two clean common dip
+          measurements on every direct link. Ambiguous chains stay separate. No
+          source direction is inferred.
+        </p>
+        <h3>Observation record</h3>
+      </div>
+    </dialog>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

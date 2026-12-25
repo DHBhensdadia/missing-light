@@ -1,0 +1,123 @@
+.controls {
+  margin: 0 0 1rem;
+}
+.controls label,
+.visit label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.controls button {
+  min-height: 2.65rem;
+}
+select {
+  max-width: 100%;
+}
+#chart {
+  height: 18rem;
+  margin: 0.65rem 0;
+  font-size: 0.76rem;
+}
+#units {
+  margin-top: 0.8rem;
+}
+#stamp {
+  font: 1.6rem/1.25 var(--title);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#readout {
+  margin: 0;
+}
+#readout div:first-child {
+  padding-top: 0;
+}
+#notice {
+  margin-top: auto;
+}
+#cursor {
+  width: 4rem;
+}
+#selection {
+  margin: 0.9rem 0;
+  font-size: 0.92rem;
+  color: var(--dim);
+}
+.visit {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.visit,
+#related {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+.visit h2,
+#related h2 {
+  font: clamp(1.6rem, 2.6vw, 2.3rem)/1.2 var(--title);
+  margin: 0.6rem 0 1.2rem;
+}
+.visit label {
+  display: block;
+  font-size: 0.91rem;
+  color: var(--dim);
+}
+#visit {
+  color: var(--ink);
+  width: 100%;
+  margin: 0.3rem 0 0.8rem;
+}
+h3 {
+  color: var(--data);
+}
+.visit p:not(.eyebrow),
+#related p:not(.eyebrow),
+details p {
+  margin: 0.5rem 0;
+  max-width: 82ch;
+}
+.links {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.links button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 1.3rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 550;
+  padding: 1rem 0;
+}
+#near,
+#null {
+  font-size: 0.91rem;
+  color: var(--dim);
+}
+@media (max-width: 44rem) {
+  .visit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .switch {
+    width: 100%;
+  }
+  .switch button {
+    padding: 0.45rem 0.6rem;
+    flex: auto;
+  }
+  .controls .switch {
+    gap: 0.28rem;
+  }
+  #chart {
+    font-size: 0.72rem;
+  }
+}
