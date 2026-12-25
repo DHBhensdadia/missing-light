@@ -10,6 +10,7 @@ from importlib.metadata import version
 from . import (
     baseline_cli,
     case_cli,
+    contact_cli,
     import_cli,
     inspection,
     job_cli,
@@ -30,6 +31,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    contact_cli.configure(
+        commands.add_parser(
+            "measure", help="measure transit contacts, depth and timing", allow_abbrev=False
+        )
+    )
     sparse_cli.configure(
         commands.add_parser(
             "sparse",
@@ -112,6 +118,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "measure":
+        return contact_cli.run(args)
     if args.command == "sparse":
         return sparse_cli.run(args)
     if args.command == "templates":

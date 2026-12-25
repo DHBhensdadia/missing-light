@@ -55,6 +55,10 @@ Follow the [transit template walkthrough](docs/templates.md) to compare finite e
 
 Use [sparse transit evidence](docs/sparse.md) to check a partial event against detector artifacts, inspect missing transits for each possible cycle count, or test timing offsets against a regular clock. Run `missing-light sparse --help` for options.
 
+## Measure the transit
+
+Use the [measurement walkthrough](docs/contacts.md) to refit individual contacts, compare possible explanations for large residuals, check dilution and propagate timing uncertainties. Run `missing-light measure --help` for a supplied or search-selected clock.
+
 ## Compare transit searches on matched controls
 
 Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal, compare equally deep alternatives and measure recovery under a shared review cap. Start with `missing-light trials --help`. The example generates two artificial noise backgrounds.

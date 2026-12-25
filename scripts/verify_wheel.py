@@ -340,6 +340,45 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed search missed a covered prediction")
 
+    contacts = directory / "transit measurements"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/contact_trial.py"), str(contacts)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    measured = subprocess.run(
+        [
+            command,
+            "measure",
+            "train.json",
+            "--clock",
+            "2457001",
+            "2.004",
+            "2.633",
+            "--host-fraction",
+            "0.80",
+            "0.01",
+            "--json",
+            "--html",
+            "contacts.html",
+        ],
+        env=env,
+        cwd=contacts,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    summary = json.loads(measured.stdout)
+    page = (contacts / "contacts.html").read_text(encoding="utf-8")
+    if (
+        summary["aggregate"]["count"] != 5
+        or abs(summary["clock"]["primary"]["period_days"] - 2.004) > 0.0002
+        or "contacts/1" not in page
+        or "@JS@" in page
+    ):
+        raise RuntimeError("The installed measurement missed the simulated transits")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

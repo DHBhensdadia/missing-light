@@ -1,0 +1,159 @@
+#pool {
+  border-top: 1px solid var(--line);
+  padding: 0.95rem 0 1.1rem;
+}
+#scenario,
+#periodValue,
+#status,
+#orbit {
+  font: 1.55rem/1.26 var(--title);
+  letter-spacing: -0.02em;
+}
+#scenario {
+  font-size: 1.18rem;
+}
+#orbit {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+#profile,
+#oc {
+  display: block;
+  width: 100%;
+  height: clamp(21rem, 42vh, 30rem);
+  font: 0.79rem var(--mono);
+  cursor: crosshair;
+  forced-color-adjust: none;
+}
+#oc {
+  height: 14rem;
+  margin-block: 1rem;
+}
+#comparison,
+#empty,
+#tools,
+#rank {
+  margin-top: 0.9rem;
+}
+#value,
+#comparison {
+  color: var(--dim);
+}
+#stamp,
+#middle,
+#value,
+#timing,
+#forecast {
+  font: 0.9rem/1.65 var(--mono);
+}
+#cursor {
+  margin: 0.4rem 0;
+}
+#middle,
+#periodValue {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#status,
+#reference,
+#origin,
+#timing {
+  margin-top: 0.45rem;
+}
+#facts {
+  margin: 0;
+}
+#facts > div:first-child {
+  padding-top: 0;
+}
+.field label,
+.intro label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  max-width: 100%;
+}
+.field select,
+.intro select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+#times {
+  margin-top: auto;
+}
+#forecast {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#forecast li {
+  border-top: 1px solid var(--line);
+  padding-block: 0.75rem;
+}
+dialog p,
+dialog h3,
+dialog button {
+  margin-top: 0.9rem;
+}
+dialog h3 {
+  color: var(--accent);
+}
+dialog button {
+  min-width: 6rem;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 1.3rem;
+}
+@media (max-width: 38rem) {
+  .field label,
+  .intro label {
+    width: 100%;
+    font-size: 0.91rem;
+  }
+  .field select,
+  .intro select {
+    flex: 1;
+  }
+  #rank label {
+    flex-wrap: wrap;
+  }
+  #rank select {
+    flex: 1 1 10rem;
+  }
+  #stamp,
+  #value,
+  #middle,
+  #forecast {
+    font-size: 0.83rem;
+  }
+  #pool {
+    padding-top: 0.65rem;
+  }
+  #tools button,
+  #rank button {
+    width: 100%;
+  }
+  #profile {
+    height: 19rem;
+  }
+  .actions {
+    gap: 0.2rem;
+  }
+  #guide {
+    padding-inline: 0.2rem;
+  }
+}
+
+#back {
+  margin-top: 0.7rem;
+}
+#periodValue {
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+}
+#trace {
+  max-width: 100%;
+}
+@media (max-width: 38rem) {
+  #trace {
+    width: 100%;
+  }
+}
