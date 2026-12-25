@@ -18,6 +18,7 @@ from . import (
     job_cli,
     linked,
     localize_cli,
+    orbital_cli,
     periodic_cli,
     physical_cli,
     pixels_cli,
@@ -41,6 +42,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    orbital_cli.configure(
+        commands.add_parser(
+            "views", help="compare orbital views and mission transfer", allow_abbrev=False
+        )
+    )
     training_cli.configure(
         commands.add_parser(
             "training", help="resume and verify portable classifier fits", allow_abbrev=False
@@ -180,6 +186,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "views":
+        return orbital_cli.run(args)
     if args.command == "training":
         return training_cli.run(args)
     if args.command == "classify":
