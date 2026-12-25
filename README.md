@@ -77,6 +77,8 @@ Use [source localization](docs/localize.md) to compare a free position with cata
 
 ## Predict what another aperture should see
 
+Use the [stellar recovery map](docs/recovery.md) to inject eclipses into a blended field, follow a missed signal through the search and estimate the alert burden from grouped null surveys. Run `missing-light recovery --help` to begin.
+
 Use [host predictions](docs/challenge.md) to freeze rival eclipse scenarios, test a later independent visit and inspect how the conclusion changes with calibration or a missing background source. Run `missing-light challenge --help` for the local workflow.
 
 ## Check a field for shared signals

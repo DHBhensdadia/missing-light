@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Stellar recovery</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="budget">Survey alerts</button
+          ><button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <noscript
+        >Enable JavaScript to inspect this recovery experiment.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div class="eyebrow" id="context"></div>
+          <h1>Recovery limits</h1>
+          <p id="description" class="meta"></p>
+        </div>
+        <div class="options">
+          <label>Star and impact<select id="slice"></select></label>
+          <label
+            >Count<select id="metric">
+              <option value="total">Reviewed / all</option>
+              <option value="detection">Detected / all</option>
+              <option value="eligible">Reviewed / eligible</option>
+            </select></label
+          >
+        </div>
+      </div>
+      <p id="missing" hidden></p>
+      <div class="spread">
+        <section aria-labelledby="mapHeading">
+          <div class="row">
+            <h2 id="mapHeading">Period in days</h2>
+            <span class="meta">Rows · radius ratio</span>
+          </div>
+          <div
+            class="pan"
+            tabindex="0"
+            role="region"
+            aria-label="Scrollable recovery map"
+          >
+            <table
+              id="map"
+              aria-label="Successes over draws at each tested radius ratio and period"
+            ></table>
+          </div>
+          <div class="row key">
+            <span><i></i>0 to 100%</span><span>· blank &nbsp; Untested</span
+            ><span>⁎ &nbsp; Sparse</span>
+          </div>
+          <div id="cell" aria-live="polite">
+            <div class="row">
+              <h3 id="coordinate"></h3>
+              <strong id="fraction"></strong>
+            </div>
+            <div class="range" aria-hidden="true"><span></span><i></i></div>
+            <p class="meta" id="interval"></p>
+          </div>
+          <div class="row">
+            <label for="draw">Follow a phase</label
+            ><select id="draw"></select>
+          </div>
+          <div id="rail" role="group" aria-label="Draws in phase order"></div>
+          <p class="meta">
+            Long marks reached review. Short marks stopped earlier. Select a
+            mark to trace its path.
+          </p>
+        </section>
+        <section id="trace" aria-labelledby="result">
+          <div class="row">
+            <p class="eyebrow" id="marker"></p>
+            <button id="back" hidden>Return to miss</button>
+          </div>
+          <h2 id="result" aria-live="polite"></h2>
+          <p id="reason"></p>
+          <div class="row meta">
+            <span>Cell path</span><span>Lost &nbsp; / &nbsp; entered</span>
+          </div>
+          <ol id="path"></ol>
+          <div id="explain"></div>
+          <div class="row">
+            <button id="compare">Find a recovery</button>
+            <button id="inspect">Inspect measurements</button>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span
+          >Conditional on this field, grid and noise. A missed injection cannot
+          exclude a planet.</span
+        ><button id="reset">Reset view</button>
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button id="close" autofocus>Close</button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

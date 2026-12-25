@@ -1,0 +1,358 @@
+:root {
+  --low: #192932;
+  --high: #83d7c6;
+  --mark: #82decc;
+}
+:root[data-theme="paper"] {
+  --low: #eef3ec;
+  --high: #155957;
+  --mark: #15615c;
+}
+:root[data-theme="mono"] {
+  --low: #ffffff;
+  --high: #121212;
+  --mark: #101010;
+}
+.actions,
+.options,
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.actions label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.options label {
+  display: grid;
+  font-size: 0.86rem;
+  color: var(--dim);
+  gap: 0.28rem;
+  min-width: 0;
+}
+select {
+  max-width: 100%;
+  color: var(--ink);
+}
+.row {
+  justify-content: space-between;
+}
+#missing {
+  padding: 0 0 1.2rem;
+  color: var(--accent);
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.53fr) minmax(22rem, 1fr);
+  border-block: 1px solid var(--border);
+}
+.spread section {
+  padding: 1.5rem 1.8rem 1.65rem 0;
+  min-width: 0;
+}
+.spread #trace {
+  padding-inline: 1.8rem;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+}
+.pan {
+  overflow: auto;
+  max-height: 28.5rem;
+  padding: 0.4rem;
+  margin: 0.4rem -0.4rem;
+}
+#map {
+  border-collapse: separate;
+  border-spacing: 0.28rem;
+  table-layout: fixed;
+}
+#map th,
+#map td {
+  padding: 0;
+  text-align: center;
+  border: 0;
+}
+#map th {
+  position: sticky;
+  background: var(--base);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  z-index: 1;
+}
+#map thead th {
+  top: 0;
+  padding-bottom: 0.35rem;
+}
+#map tr th:first-child {
+  width: 4rem;
+  left: 0;
+  text-align: left;
+}
+#map thead th:first-child {
+  z-index: 2;
+}
+#map .active {
+  color: var(--accent);
+  font-weight: 700;
+}
+#map button {
+  width: 100%;
+  min-height: 3.25rem;
+  font: 600 0.9rem var(--mono);
+  background: var(--surface);
+  border-radius: 0.18rem;
+  border: 1px solid transparent;
+  padding: 0.3rem 0.1rem;
+}
+#map button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow:
+    inset 0 0 0 2px var(--base),
+    0 0 0 1px var(--ink);
+}
+#map button:hover,
+#map button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 3;
+}
+#map .sparse {
+  border: 1px dashed var(--border);
+}
+#map .blank {
+  font-size: 1.25rem;
+  color: var(--dim);
+}
+.key {
+  color: var(--dim);
+  font-size: 0.85rem;
+  justify-content: start;
+  gap: 1.1rem;
+}
+.key i {
+  display: inline-block;
+  background: linear-gradient(to right, var(--low), var(--high));
+  height: 0.55rem;
+  width: 4rem;
+  margin-right: 0.6rem;
+}
+#cell {
+  padding: 1rem 0;
+  margin: 1rem 0;
+  border-block: 1px solid var(--line);
+}
+#fraction {
+  font: 1rem var(--mono);
+  color: var(--mark);
+}
+.range {
+  position: relative;
+  height: 3px;
+  margin: 1rem 0.45rem;
+  background: var(--line);
+}
+.range span,
+.range i {
+  position: absolute;
+  inset-block: -1px;
+  background: var(--mark);
+}
+.range i {
+  inset-block: -0.3rem;
+  width: 0.28rem;
+  transform: translateX(-50%);
+  background: var(--ink);
+  outline: 2px solid var(--base);
+}
+#rail {
+  display: flex;
+  gap: 2px;
+  overflow: auto;
+  padding: 0.4rem 0.25rem;
+  margin: 0.4rem -0.25rem;
+}
+#rail button {
+  flex: 1 0 2rem;
+  border-color: transparent;
+  min-height: 3rem;
+  padding: 0;
+  background: var(--plane);
+  align-items: end;
+  border-radius: 0.13rem;
+}
+#rail button:before {
+  content: "";
+  width: 3px;
+  height: 0.9rem;
+  background: var(--dim);
+  margin-bottom: 0.5rem;
+}
+#rail .kept:before {
+  height: 2rem;
+  background: var(--mark);
+}
+#rail button[aria-pressed="true"],
+#rail button:hover {
+  border-color: var(--accent);
+}
+#rail button[aria-pressed="true"]:before {
+  background: var(--accent);
+}
+#result {
+  font: 2.05rem/1.12 var(--title);
+  letter-spacing: -0.03em;
+  margin: 0.9rem 0 0.55rem;
+}
+#reason {
+  min-height: 3.5rem;
+  margin-bottom: 1.15rem;
+}
+#path {
+  list-style: none;
+  margin: 0.5rem 0 1.1rem;
+  padding: 0;
+}
+#path li {
+  display: grid;
+  grid-template-columns: 7rem 1fr 5.65rem;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0;
+  font-size: 0.9rem;
+}
+#path .stop {
+  font-weight: 650;
+  color: var(--accent);
+}
+#path .later {
+  color: var(--dim);
+}
+#path li span:last-child {
+  text-align: right;
+  font: 0.88rem var(--mono);
+}
+#path i {
+  background: var(--line);
+  height: 0.28rem;
+}
+#path b {
+  display: block;
+  background: var(--mark);
+  height: 100%;
+}
+#path .stop b {
+  background: var(--accent);
+}
+#explain {
+  font-size: 0.93rem;
+  min-height: 4rem;
+  margin-bottom: 1rem;
+}
+#details dd {
+  max-width: 100%;
+}
+#details select {
+  max-width: 100%;
+}
+#trace .row button {
+  flex: auto;
+}
+#trace #back {
+  flex: 0 0 auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #map button,
+  #rail button {
+    transition:
+      box-shadow 0.16s,
+      border-color 0.16s;
+  }
+  #path b {
+    transition: width 0.2s;
+  }
+}
+:root[data-still="true"] * {
+  transition: none !important;
+  animation: none !important;
+}
+@media (max-width: 56rem) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spread section,
+  .spread #trace {
+    padding: 1.2rem 0;
+    border: 0;
+    background: none;
+  }
+  .spread #trace {
+    border-top: 1px solid var(--line);
+  }
+  .options {
+    max-width: 100%;
+  }
+  #reason,
+  #explain {
+    min-height: 0;
+  }
+}
+@media (max-width: 32rem) {
+  .options,
+  .options label {
+    width: 100%;
+  }
+  #path li {
+    grid-template-columns: 7rem 1fr 4.6rem;
+    gap: 0.4rem;
+  }
+  .actions {
+    max-width: 100%;
+  }
+  #map tr th:first-child {
+    width: 3.6rem;
+  }
+  dialog {
+    padding: 1rem;
+  }
+}
+#map {
+  min-width: calc(4.4rem + var(--columns) * 5.5rem);
+}
+#map th {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (max-width: 38rem) {
+  .options {
+    margin-top: 1rem;
+  }
+  #map.compact {
+    min-width: calc(3rem + var(--columns) * 3.04rem);
+    border-spacing: 0.12rem 0.25rem;
+  }
+  #map.compact tr th:first-child {
+    width: 2.75rem;
+  }
+  #map.compact button,
+  #map.compact th {
+    font-size: 0.735rem;
+  }
+}
+@media (forced-colors: active) {
+  #map button[aria-pressed="true"],
+  #rail button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  #path b,
+  #rail button:before,
+  .range span,
+  .range i {
+    background: CanvasText;
+  }
+}
