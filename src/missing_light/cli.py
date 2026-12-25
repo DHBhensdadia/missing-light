@@ -18,6 +18,7 @@ from . import (
     periodic_cli,
     physical_cli,
     reference_cli,
+    reliability_cli,
     sparse_cli,
     survey_cli,
     transit_cli,
@@ -32,6 +33,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    reliability_cli.configure(
+        commands.add_parser(
+            "reliability",
+            help="test noise triggers, fit assumptions and blind recovery",
+            allow_abbrev=False,
+        )
+    )
     physical_cli.configure(
         commands.add_parser(
             "physical", help="compare physical transit fits and host stars", allow_abbrev=False
@@ -124,6 +132,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "reliability":
+        return reliability_cli.run(args)
     if args.command == "physical":
         return physical_cli.run(args)
     if args.command == "measure":

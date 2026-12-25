@@ -418,6 +418,45 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed transit fit failed to recover the injected radius")
 
+    audit = directory / "noise trials"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/reliability_trial.py"), str(audit)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    replay = subprocess.run(
+        [
+            command,
+            "reliability",
+            "search",
+            "search.json",
+            "--branches",
+            "raw",
+            "linear",
+            "--trials",
+            "2",
+            "--json",
+            "--html",
+            "noise.html",
+        ],
+        env=env,
+        cwd=audit,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    nulls = json.loads(replay.stdout)["nulls"]
+    page = (audit / "noise.html").read_text(encoding="utf-8")
+    if (
+        len(nulls) != 3
+        or any(n["tail"]["trials"] != 2 for n in nulls)
+        or "reliability/1" not in page
+        or "@JS@" in page
+        or "@CSS@" in page
+    ):
+        raise RuntimeError("The installed search replay lost a branch or report asset")
+
     trial = directory / "reference trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/reference_trial.py"), str(trial)],

@@ -41,10 +41,10 @@ def _scores(
         gram = np.zeros((len(part), 3, 3))
         for event in events:
             basis = track.mean(event.t, event.exp) * event.root[None, :, None]
-            x = basis.transpose(0, 2, 1)
+            x = event.innovations(basis.transpose(0, 2, 1))
             proj = x @ event.basis
-            gram += x @ basis - proj @ proj.transpose(0, 2, 1)
-            cross += x @ event.project(event.y * event.root)
+            gram += x @ x.transpose(0, 2, 1) - proj @ proj.transpose(0, 2, 1)
+            cross += x @ event.project(event.innovations(event.y * event.root))
         # Difference from a line. Lower is better.
         result[start : start + len(part)] = (
             2 * cross @ laws.T + gram.reshape(len(part), 9) @ quadratic.T
@@ -94,12 +94,15 @@ def search(
     width: float,
     fraction: float,
     levels: int = 7,
+    checkpoint: list[Grid] | None = None,
 ) -> Grid:
     base = np.indices((20, 16, 8)).reshape(3, -1).T
     points = np.array([math.log(0.003), 0, 0.7]) + (base + 0.5) * _STEP
     volumes = np.ones(len(points))
     scores = _scores(events, nodes, period_h, width, fraction, points)
     for depth in range(levels):
+        if checkpoint is not None and depth == levels - 2:
+            checkpoint.append(Grid(points, scores, volumes, width, period_h, fraction, nodes))
         k, b, _ = _geometry(points, width)
         chosen = set()
         for start in range(0, len(nodes), 25):
