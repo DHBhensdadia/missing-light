@@ -19,6 +19,7 @@ from . import (
     physical_cli,
     reference_cli,
     reliability_cli,
+    signals_cli,
     sparse_cli,
     survey_cli,
     transit_cli,
@@ -34,6 +35,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    signals_cli.configure(
+        commands.add_parser(
+            "signals", help="review shared events and detector artifacts", allow_abbrev=False
+        )
+    )
     vet_cli.configure(
         commands.add_parser(
             "vet", help="compare eclipses, activity and repeated dips", allow_abbrev=False
@@ -138,6 +144,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "signals":
+        return signals_cli.run(args)
     if args.command == "vet":
         return vet_cli.run(args)
     if args.command == "reliability":

@@ -67,6 +67,10 @@ Use the [physical transit walkthrough](docs/physical.md) to compare full and gra
 
 Use the [reliability walkthrough](docs/reliability.md) to replay a periodic search on noise, examine competing geometries and score frozen predictions against a separate answer file. Start with `missing-light reliability --help`.
 
+## Check a field for shared signals
+
+Use the [shared signal walkthrough](docs/signals.md) to compare exposure warnings across detectors, check possible clock aliases against a dated catalogue and see whether repeated dips might be copies. Run `missing-light signals --help` for the offline study options.
+
 ## Test competing explanations
 
 Open the [transit vetting guide](docs/vetting.md) to compare eclipses, rotation, a planet crossing active regions and an isolated disturbance. Run `missing-light vet --help` for options. The offline report shows which observations could change the interpretation.
