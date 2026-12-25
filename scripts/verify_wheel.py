@@ -556,6 +556,46 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("Resumed worker disagrees with the direct classifier")
 
+    direct = directory / "event study"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/event_trial.py"), str(direct)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+
+    def events(*args: str) -> dict[str, object]:
+        process = subprocess.run(
+            [command, "events", *args, "--json"],
+            cwd=direct,
+            env=env,
+            check=True,
+            capture_output=True,
+        )
+        receipt: dict[str, object] = json.loads(process.stdout)
+        return receipt
+
+    events("fit", "--save", "model.json")
+    events(
+        "find",
+        "model.json",
+        "visits.json",
+        "--save",
+        "proposals.json",
+        "--html",
+        "events.html",
+        "--refit",
+    )
+    compared = events("audit", "proposals.json", "visits.truth.json")
+    methods = compared["methods"]
+    if (
+        not isinstance(methods, dict)
+        or len(methods["sequence"]["matches"]) != 2
+        or len(methods["box"]["matches"]) != 2
+        or "Individual events" not in (direct / "events.html").read_text(encoding="utf-8")
+    ):
+        raise RuntimeError("Check direct event detection and independent scoring")
+
     trial = directory / "orbit trial"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/orbital_trial.py"), str(trial)],
