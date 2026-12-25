@@ -11,6 +11,7 @@ from . import (
     baseline_cli,
     case_cli,
     challenge_cli,
+    classify_cli,
     contact_cli,
     import_cli,
     inspection,
@@ -39,6 +40,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    classify_cli.configure(
+        commands.add_parser(
+            "classify", help="compare calibrated signal classifiers", allow_abbrev=False
+        )
+    )
     recovery_cli.configure(
         commands.add_parser(
             "recovery", help="map injected pixel signals and trace losses", allow_abbrev=False
@@ -168,6 +174,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "classify":
+        return classify_cli.run(args)
     if args.command == "recovery":
         return recovery_cli.run(args)
     if args.command == "challenge":

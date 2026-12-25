@@ -496,6 +496,38 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed comparison lost a signed peak or report asset")
 
+    signals = directory / "signal classes"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/signal_classes.py"), str(signals)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [command, "classify", "fit", "development.json", "--save", "model.json"],
+        cwd=signals,
+        env=env,
+        check=True,
+        capture_output=True,
+    )
+    scored = subprocess.run(
+        [command, "classify", "score", "model.json", "test.json", "--json", "--html", "audit.html"],
+        cwd=signals,
+        env=env,
+        check=True,
+        capture_output=True,
+    )
+    audit_page = (signals / "audit.html").read_text(encoding="utf-8")
+    natural = json.loads(scored.stdout)["tasks"]["cause"]["methods"]["natural"]
+    if (
+        natural["missed"] != 12
+        or natural["scored"] != 400
+        or "classification/1" not in audit_page
+        or "@JS@" in audit_page
+        or "@CSS@" in audit_page
+    ):
+        raise RuntimeError("The installed classification audit lost scores or report assets")
+
     recover = directory / "stellar recovery"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/stellar_recovery.py"), str(recover)],

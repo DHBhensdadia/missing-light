@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Classification audit</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="review">Review budget</button
+          ><button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <noscript
+        >Enable JavaScript to explore the classification evidence.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div id="origin" class="eyebrow"></div>
+          <h1>Signal classification</h1>
+          <p class="meta" id="subtitle"></p>
+        </div>
+        <div class="controls">
+          <label
+            >Question<select id="task">
+              <option value="cause">Cause</option>
+              <option value="location">Location</option>
+              <option value="reliability">Reliability</option>
+            </select></label
+          >
+          <label>Method<select id="arm"></select></label>
+          <label>Class<select id="category"></select></label>
+        </div>
+      </div>
+      <div class="atlas">
+        <section aria-labelledby="question">
+          <div class="row">
+            <h2 id="question">Do the scores agree with the labels?</h2>
+            <label
+              >Population
+              <select id="segment"></select
+            ></label>
+          </div>
+          <div class="key">
+            <span><i></i>Mean prediction</span
+            ><span><b></b>Observed fraction</span>
+          </div>
+          <p id="notice" hidden></p>
+          <div id="scale" class="band">
+            <span>Score</span
+            ><span class="axis"
+              ><span>0%</span><span>50%</span><span>100%</span></span
+            ><span>Hits / n</span>
+          </div>
+          <div id="bands" role="group" aria-label="Inspect a score band"></div>
+          <div class="note" id="bin" aria-live="polite"></div>
+          <div class="row">
+            <div>
+              <p class="meta">Brier score · all classes</p>
+              <p id="brier"></p>
+            </div>
+            <button id="matrix">Decision errors</button>
+          </div>
+        </section>
+        <section class="signal" aria-labelledby="signalTitle">
+          <div class="row">
+            <h2 id="signalTitle">Signal evidence</h2>
+            <button id="all">All signals</button>
+          </div>
+          <label for="signal" id="scope"></label
+          ><select id="signal"></select>
+          <div id="case" aria-live="polite">
+            <h3 id="name"></h3>
+            <p class="meta" id="family"></p>
+            <p id="decision"></p>
+            <p id="truth"></p>
+            <div id="ranking"></div>
+            <div id="related"></div>
+          </div>
+          <button id="measurements">Inspect measurements</button>
+        </section>
+      </div>
+      <footer>
+        <span
+          >Scores depend on the sample and class mix. A classification cannot
+          confirm a planet.</span
+        >
+        <button id="reset">Reset view</button>
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button id="close" autofocus>Close</button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
