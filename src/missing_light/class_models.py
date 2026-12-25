@@ -1,5 +1,7 @@
 """Small multiclass histogram trees and independent temperature calibration."""
 
+from collections.abc import Callable
+
 import numpy as np
 
 from .class_inputs import ARMS, LIMITS, TASKS, usable
@@ -122,7 +124,12 @@ def increment(tree: Document, x: Array, n: int, depth: int = 0) -> Array:
     )
 
 
-def train(x: Array, y: Array, n: int, arm: str, seed: int) -> Document:
+type Checkpoint = Callable[[str, str, int, Callable[[], Document]], Document]
+
+
+def train(
+    x: Array, y: Array, n: int, arm: str, seed: int, task: str, checkpoint: Checkpoint | None
+) -> Document:
     indicator = np.eye(n)[y.astype(int)]
     weights = np.ones(len(y))
     counts = indicator.sum(axis=0)
@@ -139,10 +146,10 @@ def train(x: Array, y: Array, n: int, arm: str, seed: int) -> Document:
     z = np.tile(np.log(prior), (len(x), 1))
     cuts = [np.unique(np.quantile(col, np.arange(1, 16) / 16)) for col in x.T]
     bins = [np.searchsorted(edges, col, side="left") for edges, col in zip(cuts, x.T, strict=True)]
-    forest = []
-    for _ in range(ROUNDS):
+
+    def grow() -> Document:
         p = probabilities(z)
-        tree = _tree(
+        return _tree(
             x,
             bins,
             cuts,
@@ -151,6 +158,10 @@ def train(x: Array, y: Array, n: int, arm: str, seed: int) -> Document:
             np.ones(len(x), dtype=bool),
             0,
         )
+
+    forest = []
+    for step in range(1, ROUNDS + 1):
+        tree = grow() if checkpoint is None else checkpoint(task, arm, step, grow)
         z += increment(tree, x, n)
         forest.append(tree)
     return dict(prior=prior.tolist(), trees=forest)
@@ -180,9 +191,9 @@ def predict(model: Document, arm: str, data: list[Document]) -> tuple[Array, Arr
     return probabilities(raw), probabilities(scaled), probabilities(shifted)
 
 
-def fit_task(
-    task: str, training: list[Document], calibration: list[Document], plan: Document
-) -> Document:
+def task_samples(
+    task: str, training: list[Document], calibration: list[Document]
+) -> tuple[Document, list[Document], Array, list[Document], Array]:
     classes = TASKS[task]
     n = len(classes)
 
@@ -200,7 +211,21 @@ def fit_task(
     )
     if min(counts["groups"]) < 5 or min(support["groups"]) < 3:
         model["reason"] = "Insufficient independent labels for training or calibration."
+    return model, data, y, cal, truth
+
+
+def fit_task(
+    task: str,
+    training: list[Document],
+    calibration: list[Document],
+    plan: Document,
+    checkpoint: Checkpoint | None = None,
+) -> Document:
+    model, data, y, cal, truth = task_samples(task, training, calibration)
+    if "reason" in model:
         return model
+    classes = TASKS[task]
+    n = len(classes)
     fields = (
         ["offset_sigma", "snr"]
         if task == "location"
@@ -211,7 +236,7 @@ def fit_task(
         values = [r["features"][k] for r in data if k in r["features"]]
         if values:
             defaults[k] = float(np.median(values))
-    base = np.array(support["rows"]) / len(cal)
+    base = np.array(model["calibration"]["rows"]) / len(cal)
     priors = plan["priors"].get(task)
     target = [priors[k] for k in classes] if priors else base.tolist()
     model.update(
@@ -222,7 +247,11 @@ def fit_task(
     )
     x = matrix(data, defaults)
     for arm in ARMS:
-        fit = dict(prior=base.tolist()) if arm == "rules" else train(x, y, n, arm, plan["seed"])
+        fit = (
+            dict(prior=base.tolist())
+            if arm == "rules"
+            else train(x, y, n, arm, plan["seed"], task, checkpoint)
+        )
         model["arms"][arm] = fit
         z = logits(model, arm, cal) + np.log(base / fit["prior"])
         fit["temperature"] = temperature(z, truth)

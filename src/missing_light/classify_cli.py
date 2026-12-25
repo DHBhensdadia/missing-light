@@ -3,6 +3,10 @@
 import argparse
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .class_models import Checkpoint
 
 from .evidence import CaseError, Document, decode, digest, encode, fields, read_input, text
 from .inspection import render_view
@@ -23,36 +27,48 @@ def configure(parser: argparse.ArgumentParser) -> None:
     test.add_argument("--json", action="store_true")
 
 
-def fit(path: Path) -> Document:
-    from .class_inputs import TASKS, identities, records, settings
-    from .class_models import fit_task
+def development(raw: bytes) -> tuple[Document, set[str]]:
+    from .class_inputs import identities, records, settings
 
-    raw = read_input(path)
     data = fields(
         decode(raw), {"train", "calibrate", "seed", "capacity", "threshold", "priors", "source"}
     )
     settings(data)
-    source = text(data["source"], "training source")
+    text(data["source"], "training source")
     train = records(data["train"])
     cal = records(data["calibrate"])
     trained = identities(train)
     calibrated = identities(cal)
     if trained & calibrated:
         raise CaseError("Training and calibration share a signal, system or measurement.")
-    methods = {task: fit_task(task, train, cal, data) for task in TASKS}
+    data.update(train=train, calibrate=cal)
+    return data, trained | calibrated
+
+
+def fit(path: Path) -> Document:
+    return fit_bytes(read_input(path))
+
+
+def fit_bytes(raw: bytes, checkpoint: "Checkpoint | None" = None) -> Document:
+    from .class_inputs import TASKS
+    from .class_models import fit_task
+
+    data, excluded = development(raw)
+    train, cal = data["train"], data["calibrate"]
+    methods = {task: fit_task(task, train, cal, data, checkpoint) for task in TASKS}
     if not any(m["arms"] for m in methods.values()):
         raise CaseError("Insufficient independent training and calibration labels for every task.")
     payload = dict(
         version="classifier/1",
         development=digest(raw),
-        source=source,
+        source=data["source"],
         seed=data["seed"],
         capacity=data["capacity"],
         threshold=data["threshold"],
         priors=data["priors"],
         trained=len(train),
         calibrated=len(cal),
-        exclusions=sorted(trained | calibrated),
+        exclusions=sorted(excluded),
         tasks=methods,
     )
     if len(encode(payload)) > 8_000_000:
@@ -61,10 +77,14 @@ def fit(path: Path) -> Document:
 
 
 def score(path: Path, model_path: Path) -> Document:
+    return score_bytes(read_input(path), read_input(model_path))
+
+
+def score_bytes(raw: bytes, model_raw: bytes) -> Document:
     from .class_inputs import ARMS, TASKS, identities, records, settings
     from .class_metrics import evaluate
 
-    wrapper = fields(decode(read_input(model_path)), {"model", "checksum"})
+    wrapper = fields(decode(model_raw), {"model", "checksum"})
     model = wrapper["model"]
     if (
         not isinstance(model, dict)
@@ -73,7 +93,6 @@ def score(path: Path, model_path: Path) -> Document:
     ):
         raise CaseError("The saved model failed its version or checksum check.")
     settings(model)
-    raw = read_input(path)
     sample = fields(decode(raw), {"source", "records"})
     source = text(sample["source"], "sample source")
     signals = records(sample["records"])
