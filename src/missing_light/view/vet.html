@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Transit vetting</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to explore this offline comparison.</noscript>
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="target"></p>
+          <h1>Transit vetting</h1>
+          <p class="meta" id="clock"></p>
+        </div>
+        <div class="outcome">
+          <p class="eyebrow" id="basis"></p>
+          <p id="measure"></p>
+          <p class="meta" id="signal"></p>
+        </div>
+      </div>
+      <div class="toolbar controls">
+        <div class="switch">
+          <button id="orbit">Orbital phase</button
+          ><button id="events">Individual visits</button>
+        </div>
+        <div class="toolbar" id="jumps">
+          <button id="dip">Strongest dip</button
+          ><button id="other">Next dip</button
+          ><button id="rise">Brightening</button
+          ><button id="half">Half orbit</button>
+        </div>
+      </div>
+      <section aria-label="Evidence explorer" class="workspace">
+        <div class="field">
+          <div class="toolbar">
+            <h2 id="title"></h2>
+            <label id="widthLabel"
+              >Window
+              <select id="width">
+                <option value="0.5">½ duration</option>
+                <option value="1">1 duration</option>
+                <option value="1.5">1½ durations</option>
+              </select></label
+            >
+          </div>
+          <p id="units"></p>
+          <svg id="chart" role="img" aria-labelledby="title units"></svg>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous position">−</button
+            ><input
+              type="range"
+              min="0"
+              id="cursor"
+              aria-label="Position"
+            /><button id="next" aria-label="Next position">+</button>
+          </div>
+          <p id="summary"></p>
+        </div>
+        <div class="probe">
+          <p class="eyebrow" id="label"></p>
+          <h2 id="stamp" aria-live="polite"></h2>
+          <dl id="readout"></dl>
+          <p class="meta" id="notice"></p>
+        </div>
+      </section>
+      <section class="reason">
+        <div>
+          <p class="eyebrow">Competing explanations</p>
+          <h2>What would change the interpretation?</h2>
+          <label>Explore a hypothesis<select id="story"></select></label>
+        </div>
+        <div aria-live="polite" id="account">
+          <h3>Evidence to weigh</h3>
+          <p id="support"></p>
+          <h3>Countercheck</h3>
+          <p id="tension"></p>
+          <h3>Next observation</h3>
+          <p id="test"></p>
+        </div>
+      </section>
+      <details>
+        <summary>Phase coverage and noise trials</summary>
+        <div id="noise"></div>
+      </details>
+      <details>
+        <summary>Alternation and sector influence</summary>
+        <div id="parity"></div>
+      </details>
+      <details>
+        <summary>Stellar modulation and held-out visits</summary>
+        <div id="waves"></div>
+      </details>
+      <details>
+        <summary>Companion sizes and host choices</summary>
+        <div id="hosts"></div>
+      </details>
+      <footer>
+        <p>Conditional evidence only · Keep this report private</p>
+        <button id="top">Back to explorer ↑</button>
+      </footer>
+    </main>
+    <dialog id="method" aria-labelledby="methodTitle">
+      <div class="toolbar">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="details">
+        <p>
+          Compare repeated dimmings with stellar eclipses, activity and isolated
+          disturbances at the supplied clock. These tests cannot validate a
+          planet or identify a host.
+        </p>
+        <h3>Orbital phase</h3>
+        <p>
+          Outside the primary, fit boxes at three widths with sector offsets and
+          two harmonics. The dashed lines mark the largest 95th percentile of
+          the maximum absolute score over all widths and both signs in each
+          noise family. Peaks can include ringing from nearby signals. Compare
+          the sector-only depth.
+        </p>
+        <h3>Individual visits</h3>
+        <p>
+          Fit one shared exposure-averaged shape with local linear baselines.
+          Read a cycle to see what happens if it is removed. Formal errors
+          depend on local noise and the chosen shape. Missing visits retain
+          their cycle number.
+        </p>
+        <p id="source"></p>
+        <label><input type="checkbox" id="still" /> Reduce motion</label>
+      </div>
+    </dialog>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

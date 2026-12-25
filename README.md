@@ -67,6 +67,10 @@ Use the [physical transit walkthrough](docs/physical.md) to compare full and gra
 
 Use the [reliability walkthrough](docs/reliability.md) to replay a periodic search on noise, examine competing geometries and score frozen predictions against a separate answer file. Start with `missing-light reliability --help`.
 
+## Test competing explanations
+
+Open the [transit vetting guide](docs/vetting.md) to compare eclipses, rotation, a planet crossing active regions and an isolated disturbance. Run `missing-light vet --help` for options. The offline report shows which observations could change the interpretation.
+
 ## Compare transit searches on matched controls
 
 Use [controlled trials](docs/trials.md) to inject an exposure-integrated signal, compare equally deep alternatives and measure recovery under a shared review cap. Start with `missing-light trials --help`. The example generates two artificial noise backgrounds.
