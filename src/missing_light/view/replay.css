@@ -1,0 +1,281 @@
+.shell {
+  max-width: 76rem;
+}
+nav,
+.pair,
+.tools,
+.turn {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+nav {
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 0;
+}
+nav button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding-inline: 0.45rem;
+}
+nav button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+#clock,
+#call {
+  margin-left: auto;
+}
+#call,
+#point,
+#delta,
+#verdict {
+  color: var(--accent);
+  font-size: 1.04rem;
+}
+.pair {
+  justify-content: space-between;
+}
+.tools {
+  margin: 1.35rem 0 0.65rem;
+  gap: 1rem;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  font-size: 0.88rem;
+  color: var(--dim);
+}
+select {
+  color: var(--ink);
+  max-width: 100%;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1.14fr 1fr;
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.spread > div {
+  min-width: 0;
+  padding: 1.5rem 2rem 0 0;
+}
+.spread > div + div {
+  padding: 1.5rem 0 0 2rem;
+  border-left: 1px solid var(--line);
+}
+.spread p,
+#notes p {
+  margin-top: 0.75rem;
+}
+#verdict,
+#gaps:not(:empty) {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+}
+.track {
+  display: grid;
+  grid-template-columns: 8rem 1fr 4rem;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  min-height: 2rem;
+}
+.track b {
+  font: 0.91rem var(--mono);
+  text-align: right;
+}
+.track i {
+  position: relative;
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 49.6%,
+    var(--border) 49.6% 50.4%,
+    transparent 50.4%
+  );
+}
+.track i:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line);
+}
+.track em {
+  position: absolute;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--data);
+}
+.track .high {
+  border-radius: 0;
+  background: var(--accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+#scores,
+#positions,
+#alerts {
+  margin: 0.9rem 0;
+}
+#positions .track {
+  min-height: 1.5rem;
+  grid-template-columns: 5.5rem 1fr 3.6rem;
+}
+.track.chosen {
+  background: var(--shade);
+  color: var(--accent);
+}
+#profile svg,
+#plot svg {
+  display: block;
+  width: 100%;
+  margin: 0.7rem 0;
+}
+svg .guide {
+  stroke: var(--line);
+  fill: none;
+}
+svg .trace {
+  stroke: var(--data);
+  stroke-width: 2;
+  fill: none;
+}
+svg .cursor {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 3;
+}
+svg text {
+  fill: var(--dim);
+  font: 14px var(--mono);
+}
+input[type="range"] {
+  width: 100%;
+  margin: 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+.stretch,
+#cohort label:has(input) {
+  display: block;
+  flex: 1;
+  margin-top: 0.8rem;
+}
+summary {
+  cursor: pointer;
+  padding: 0.7rem 0;
+  color: var(--data);
+  font-size: 0.92rem;
+}
+#alerts button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  gap: 1rem;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding: 0.7rem;
+}
+#alerts button span {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+td,
+th {
+  white-space: normal;
+  text-align: right;
+  padding: 0.45rem 0.25rem;
+}
+tr > *:first-child {
+  text-align: left;
+}
+table {
+  font-size: 0.84rem;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .track em {
+    transition: left 0.15s ease-out;
+  }
+}
+@media (max-width: 55rem) {
+  .spread {
+    display: block;
+    margin-top: 1rem;
+  }
+  .spread > div,
+  .spread > div + div {
+    padding: 1.3rem 0 0;
+    border-left: 0;
+  }
+  .spread > div + div {
+    border-top: 1px solid var(--line);
+    margin-top: 1rem;
+  }
+  #call,
+  #clock {
+    margin-left: 0;
+  }
+}
+@media (max-width: 35rem) {
+  .track {
+    grid-template-columns: 6rem 1fr 3.3rem;
+    font-size: 0.8rem;
+  }
+  .track b {
+    font-size: 0.8rem;
+  }
+  .tools label {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+  }
+  .tools select {
+    width: 100%;
+  }
+  table {
+    font-size: 0.76rem;
+  }
+  th,
+  td {
+    padding: 0.5rem 0.15rem;
+  }
+  .pair label {
+    flex-wrap: wrap;
+  }
+  .bar label {
+    gap: 0.2rem;
+  }
+  .bar select {
+    padding-inline: 0.35rem;
+  }
+  nav {
+    gap: 0.3rem;
+  }
+  .actions button {
+    font-size: 0.82rem;
+  }
+  .turn button {
+    min-height: 44px;
+  }
+  .bar .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

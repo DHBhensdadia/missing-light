@@ -556,6 +556,35 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("Resumed worker disagrees with the direct classifier")
 
+    replay_dir = directory / "dated study"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/replay_trial.py"), str(replay_dir)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+
+    def run_replay(*args: str) -> dict[str, object]:
+        process = subprocess.run(
+            [command, "replay", *args, "--json"],
+            cwd=replay_dir,
+            env=env,
+            check=True,
+            capture_output=True,
+        )
+        receipt: dict[str, object] = json.loads(process.stdout)
+        return receipt
+
+    frozen = run_replay("freeze", "snapshot.json", "--save", "scores.json")
+    receipt = run_replay("verify", "snapshot.json", "scores.json")
+    if not receipt.get("verified") or receipt["checksum"] != frozen["checksum"]:
+        raise RuntimeError("The replay changed when repeated.")
+    revealed = run_replay("reveal", "scores.json", "outcomes.json", "--html", "replay.html")
+    if revealed["record"] != frozen["record"] or "analysis" not in revealed:
+        raise RuntimeError("Revealing outcomes changed the predictions.")
+    if "Matched comparisons" not in (replay_dir / "replay.html").read_text(encoding="utf-8"):
+        raise RuntimeError("Missing evidence report.")
+
     direct = directory / "event study"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/event_trial.py"), str(direct)],

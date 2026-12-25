@@ -83,6 +83,8 @@ Use [signal classification](docs/classification.md) to train on independent syst
 
 For [portable training](docs/training.md), freeze the split at home, resume a fit on a second computer and verify its predictions before opening private test labels. See `missing-light training --help`.
 
+[Replay dated evidence](docs/replay.md) with `missing-light replay`. Freeze model calls before opening later outcomes, inspect comparable transits and test whether extra observations improve decisions on the same systems.
+
 Compare [transit windows and full orbits](docs/orbital.md) on the same held-out stars. Run `missing-light views --help` for diagnostic ablations, Kepler transfer and masked pretraining.
 
 Use the [stellar recovery map](docs/recovery.md) to inject eclipses into a blended field, follow a missed signal through the search and estimate the alert burden from grouped null surveys. Run `missing-light recovery --help` to begin.

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Evidence replay</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <noscript
+        >Use the saved JSON for a text record. Interactive selection requires
+        JavaScript.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div id="epoch" class="eyebrow"></div>
+          <h1>Evidence replay</h1>
+          <p id="question"></p>
+        </div>
+        <button id="reset">Reset selection</button>
+      </div>
+      <div id="gaps"></div>
+      <nav aria-label="Study views">
+        <button id="single" aria-pressed="true">System</button>
+        <button id="population" aria-pressed="false">Cohort &amp; risk</button>
+        <span id="clock" class="meta"></span>
+      </nav>
+      <section id="system" aria-label="One system">
+        <div class="tools">
+          <label>Inspect system<select id="case"></select></label>
+          <div class="turn">
+            <button id="prev">Previous</button><button id="next">Next</button>
+          </div>
+          <p id="call" aria-live="polite"></p>
+        </div>
+        <p id="context" class="meta"></p>
+        <div class="spread">
+          <div>
+            <div class="pair">
+              <h2>Method agreement</h2>
+              <span class="meta">Positive score · cut 0.5</span>
+            </div>
+            <div id="scores"></div>
+            <p id="lineage" class="meta"></p>
+            <details>
+              <summary>Acquisitions &amp; fits</summary>
+              <dl id="roots"></dl>
+            </details>
+          </div>
+          <div>
+            <h2>Evidence at the cutoff</h2>
+            <div id="profile"></div>
+            <p id="distance"></p>
+            <p id="drivers" class="meta"></p>
+            <div id="verdict"></div>
+            <div id="matched"></div>
+          </div>
+        </div>
+        <div class="spread">
+          <div>
+            <div class="pair">
+              <h2>Closest known shapes</h2>
+              <label>Reference<select id="label"></select></label>
+            </div>
+            <p id="match"></p>
+            <div id="compare"></div>
+          </div>
+          <div>
+            <h2>Correlated pixel offsets</h2>
+            <p class="meta" id="sensitivity"></p>
+            <div id="experiment">
+              <div class="pair">
+                <label
+                  >Coordinate<select id="axis">
+                    <option>x</option>
+                    <option>y</option>
+                  </select></label
+                >
+                <label class="stretch"
+                  >Displacement in σ<input
+                    id="offset"
+                    type="range"
+                    min="-2"
+                    max="2"
+                    value="0"
+                /></label>
+              </div>
+              <div id="positions"></div>
+              <p id="delta" aria-live="polite"></p>
+              <p class="meta">
+                Fixed flux and covariance. This local sensitivity test cannot
+                establish cause.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="cohort" aria-label="Population analysis" hidden>
+        <div class="tools">
+          <label
+            >Adjudication<select id="basis">
+              <option value="independent">Independent</option>
+              <option value="proxy">Proxy only</option>
+            </select></label
+          >
+          <label>Observing domain<select id="domain"></select></label>
+        </div>
+        <p id="follow" class="meta"></p>
+        <div class="spread">
+          <div>
+            <div class="pair">
+              <h2>Error risk vs coverage</h2>
+              <label
+                >Admit by<select id="order">
+                  <option value="support">Familiarity</option>
+                  <option value="confidence">Confidence</option>
+                </select></label
+              >
+            </div>
+            <div id="plot"></div>
+            <label
+              >Accepted fraction · tied scores enter together<input
+                id="step"
+                type="range"
+                min="0"
+            /></label>
+            <p aria-live="polite" id="point"></p>
+            <p class="meta" id="range"></p>
+          </div>
+          <div>
+            <h2>Frozen decision rule</h2>
+            <p id="policy"></p>
+            <dl id="actions"></dl>
+            <p class="meta" id="algorithm"></p>
+          </div>
+        </div>
+        <div class="spread">
+          <div>
+            <h2>Where pooled gains reverse</h2>
+            <p class="meta">
+              Accuracy rose overall and fell in these subsets. Select a row to
+              inspect it. These are exploratory comparisons across overlapping
+              groups.
+            </p>
+            <div id="alerts"></div>
+          </div>
+          <div>
+            <div class="pair">
+              <h2>Matched comparisons</h2>
+              <label
+                >Added evidence<select id="source">
+                  <option value="pixels">Pixels</option>
+                  <option value="repeat">Repeat visit</option>
+                  <option value="resolved">Resolved follow-up</option>
+                </select></label
+              >
+            </div>
+            <p id="sample"></p>
+            <div id="changes"></div>
+            <p class="meta" id="cost"></p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        Experimental scores · correlated methods share observations. No
+        planetary validation or calibrated probabilities.
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="dialogTitle">
+      <div class="pair">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" autofocus>Close</button>
+      </div>
+      <div id="notes"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
