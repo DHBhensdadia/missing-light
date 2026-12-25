@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Reliability</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to inspect this offline report.</noscript>
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="target"></p>
+          <h1 id="title">Reliability</h1>
+          <p class="meta" id="scope"></p>
+        </div>
+        <div class="outcome">
+          <p class="eyebrow" id="metric"></p>
+          <p id="measure"></p>
+          <p class="meta" id="denom"></p>
+        </div>
+      </div>
+      <div id="analysis" hidden>
+        <div class="toolbar choices">
+          <label
+            ><span id="lens"></span
+            ><select id="choice"></select
+          ></label>
+          <p class="meta" id="note"></p>
+        </div>
+        <div class="workspace">
+          <section class="field" aria-labelledby="panel">
+            <h2 id="panel"></h2>
+            <p id="scale" class="meta"></p>
+            <svg id="chart" role="img"></svg>
+            <label id="step"
+              ><span id="stepName"></span
+              ><input id="cursor" type="range" min="0" step="1"
+            /></label>
+            <p id="stamp" aria-live="polite"></p>
+          </section>
+          <section class="probe" aria-labelledby="subtitle">
+            <h2 id="subtitle"></h2>
+            <dl id="facts"></dl>
+            <p class="meta" id="caution"></p>
+          </section>
+        </div>
+        <div id="review"></div>
+      </div>
+      <p role="status" id="status"></p>
+      <dialog id="method" aria-labelledby="methodTitle">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <div id="source"></div>
+        <button>Close</button>
+      </dialog>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

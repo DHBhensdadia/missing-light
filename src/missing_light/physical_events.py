@@ -20,11 +20,22 @@ class Event:
     y: Vector
     root: Vector
     basis: Vector
+    rho: Vector | None = None
+
+    def innovations(self, weighted: Vector) -> Vector:
+        if self.rho is None:
+            return weighted
+        # Conditional innovations of an exponential covariance, along the time axis.
+        z = weighted.copy()
+        z[..., 1:] = (weighted[..., 1:] - self.rho * weighted[..., :-1]) / np.sqrt(1 - self.rho**2)
+        return z
 
     def project(self, x: Vector) -> Vector:
         return x - self.basis @ (self.basis.T @ x)
 
     def evaluate(self, model: Document, trace: bool = False) -> Document:
+        if self.rho is not None:
+            raise CaseError("Use covariance-aware diagnostics for correlated fits.")
         loss = profile(model, self.t, self.exp)
         a = self.project(loss * self.root)
         f = self.project(self.y * self.root)
