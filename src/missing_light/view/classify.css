@@ -1,0 +1,391 @@
+:root {
+  --measured: #8fe0c4;
+}
+:root[data-theme="paper"] {
+  --measured: #056052;
+}
+:root[data-theme="mono"] {
+  --measured: #111;
+}
+.actions,
+.controls,
+.row,
+.key,
+.axis {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.actions label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.controls label,
+.atlas label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--dim);
+  font-size: 0.89rem;
+  min-width: 0;
+}
+.controls,
+.actions,
+select {
+  max-width: 100%;
+}
+select {
+  color: var(--ink);
+}
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(22rem, 1fr);
+  border-block: 1px solid var(--border);
+}
+.atlas section {
+  min-width: 0;
+  padding: 1.6rem 2rem 1.65rem 0;
+}
+.atlas .signal {
+  padding-inline: 1.65rem;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+}
+.row,
+.axis {
+  justify-content: space-between;
+}
+.key {
+  margin: 1.15rem 0;
+  gap: 1.1rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+.key span {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.key i,
+.key b,
+.track i,
+.track b {
+  display: block;
+  background: var(--data);
+  height: 0.65rem;
+  width: 0.65rem;
+  border-radius: 50%;
+}
+.key b,
+.track b {
+  background: var(--measured);
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+#scale {
+  color: var(--dim);
+  font-size: 0.8rem;
+  padding-block: 0.5rem;
+  border: 0;
+}
+.band {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 5.4rem minmax(0, 1fr) 5.7rem;
+  align-items: center;
+  gap: 1.6rem;
+  min-height: 2.65rem;
+  text-align: left;
+  padding: 0 0.6rem;
+  font: 0.85rem var(--mono);
+  border: 1px solid transparent;
+  border-bottom-color: var(--line);
+  background: transparent;
+  border-radius: 0;
+}
+.band > span:last-child {
+  text-align: right;
+}
+.band:disabled {
+  border-color: transparent;
+  border-bottom-color: var(--line);
+  color: var(--dim);
+}
+.band[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  border-radius: 0.3rem;
+}
+.track {
+  position: relative;
+  display: block;
+  height: 2.45rem;
+  background: linear-gradient(to right, var(--line) 1px, transparent 1px) left /
+    25% 100%;
+  border-right: 1px solid var(--line);
+}
+.track i,
+.track b,
+.track em {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.track b {
+  transform: translate(-50%, 0) rotate(45deg);
+  width: 0.52rem;
+  height: 0.52rem;
+}
+.track i {
+  transform: translate(-50%, -100%);
+}
+.track em {
+  background: var(--border);
+  height: 1px;
+  transform: none;
+}
+.axis {
+  flex-wrap: nowrap;
+  font: 0.78rem var(--mono);
+  margin: 0 -1rem;
+}
+.note {
+  color: var(--dim);
+  font-size: 0.94rem;
+  padding: 1.1rem 0;
+  min-height: 5.1rem;
+}
+#notice {
+  padding: 1rem 0 1.7rem;
+  color: var(--accent);
+}
+#brier {
+  font: 1rem/1.6 var(--mono);
+}
+#scope {
+  margin: 1.05rem 0 0.35rem;
+}
+#signal {
+  width: 100%;
+  margin-bottom: 1.3rem;
+}
+#name {
+  font: clamp(1.8rem, 3vw, 2.35rem)/1.12 var(--title);
+  letter-spacing: -0.025em;
+}
+#family {
+  margin-top: 0.3rem;
+}
+#decision {
+  margin-top: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+#truth {
+  font-size: 0.93rem;
+  color: var(--dim);
+}
+#ranking {
+  margin: 1.1rem 0 1.4rem;
+}
+.score {
+  margin: 0.9rem 0;
+}
+.score span:last-child {
+  font-family: var(--mono);
+}
+.score i,
+.score b {
+  display: block;
+  background: var(--line);
+  height: 0.28rem;
+}
+.score b {
+  background: var(--data);
+}
+.score:first-child b {
+  background: var(--measured);
+}
+.score i {
+  margin-top: 0.4rem;
+}
+#related button {
+  margin: 0.6rem 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+#related button:hover {
+  border-color: var(--accent);
+}
+#measurements {
+  width: 100%;
+  margin-top: 1rem;
+}
+#details dd {
+  max-width: 100%;
+}
+#details svg {
+  color: var(--data);
+  width: 100%;
+  height: auto;
+}
+#details input[type="range"] {
+  width: 100%;
+}
+#details .matrix {
+  overflow: auto;
+}
+#details table {
+  font-size: 0.8rem;
+}
+#details td {
+  text-align: right;
+}
+#details .diag {
+  background: var(--shade);
+}
+#details caption {
+  margin-bottom: 0.4rem;
+}
+#details .ledger {
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .band,
+  .score b {
+    transition:
+      background-color 0.16s,
+      border-color 0.16s;
+  }
+  #case.swap {
+    animation: ink 0.16s ease-out;
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0.78;
+    transform: translateY(2px);
+  }
+}
+:root[data-still="true"] * {
+  transition: none !important;
+  animation: none !important;
+}
+@media (max-width: 58rem) {
+  .atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas section,
+  .atlas .signal {
+    padding: 1.25rem 0;
+    border: 0;
+    background: none;
+  }
+  .atlas .signal {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 38rem) {
+  .controls {
+    margin-top: 1rem;
+  }
+  .controls label {
+    flex: 1 1 8rem;
+  }
+  .band {
+    grid-template-columns: 4.1rem minmax(0, 1fr) 5.4rem;
+    font-size: 0.765rem;
+    gap: 0.7rem;
+    padding-inline: 0.15rem;
+    min-height: 2.8rem;
+  }
+  .axis {
+    font-size: 0.7rem;
+    gap: 0.2rem;
+    margin-inline: -0.25rem;
+  }
+  .key {
+    gap: 0.5rem;
+  }
+  .note {
+    min-height: 0;
+  }
+  dialog {
+    padding: 1rem;
+  }
+}
+@media (forced-colors: active) {
+  .key i,
+  .key b,
+  .track i,
+  .track b,
+  .score b {
+    background: CanvasText;
+  }
+  .band[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+#scale {
+  border: 1px solid transparent;
+}
+#scale .axis {
+  position: relative;
+  display: block;
+  height: 1.1rem;
+  margin: 0;
+}
+.axis span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.axis span:first-child {
+  left: 0;
+}
+.axis span:last-child {
+  left: 100%;
+}
+.atlas .row label {
+  max-width: 100%;
+}
+#bands .band > span:last-child {
+  overflow-wrap: anywhere;
+}
+#scale[hidden] {
+  display: none;
+}
+
+#panel #close {
+  font-size: 0.92rem;
+  width: auto;
+  min-width: 4.6rem;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+}
+#panel > .row {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  padding-bottom: 0.6rem;
+  z-index: 2;
+}
+#panel {
+  padding-top: 0;
+  scroll-padding-top: 5.6rem;
+}
+#panel > .row {
+  padding-top: 0.95rem;
+}
+#panel #heading {
+  flex: 1 1 8rem;
+}
+@media (max-width: 38rem) {
+  #panel #heading {
+    font-size: 1.3rem;
+  }
+}
