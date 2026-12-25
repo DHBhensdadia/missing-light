@@ -75,6 +75,10 @@ Follow the [aperture study](docs/pixels.md) to locate a dip in a sequence of TES
 
 Use [source localization](docs/localize.md) to compare a free position with catalogue stars, separate periodic variations from an eclipse, and test resolved ground observations. Run `missing-light localize --help` for options.
 
+## Predict what another aperture should see
+
+Use [host predictions](docs/challenge.md) to freeze rival eclipse scenarios, test a later independent visit and inspect how the conclusion changes with calibration or a missing background source. Run `missing-light challenge --help` for the local workflow.
+
 ## Check a field for shared signals
 
 Use the [shared signal walkthrough](docs/signals.md) to compare exposure warnings across detectors, check possible clock aliases against a dated catalogue and see whether repeated dips might be copies. Run `missing-light signals --help` for the offline study options.

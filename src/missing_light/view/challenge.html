@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Host predictions</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to inspect these predictions.</noscript>
+      <div class="intro">
+        <div>
+          <div id="context" class="eyebrow"></div>
+          <h1>Host predictions</h1>
+          <p id="anchor" class="meta"></p>
+        </div>
+        <div class="outcome">
+          <span class="eyebrow">Training depth</span>
+          <p id="measure"></p>
+          <p id="training" class="meta"></p>
+        </div>
+      </div>
+      <section class="strip" aria-label="Aperture selection">
+        <label>Plan<select id="plan"></select></label>
+        <label
+          >Compare<select id="axis">
+            <option value="0">Depth · ppm</option>
+            <option value="1">Column shift · mpx</option>
+            <option value="2">Row shift · mpx</option>
+          </select></label
+        >
+        <button id="best">Largest separation</button
+        ><button id="visit">Return to observation</button>
+      </section>
+      <section class="spread" aria-label="Forecast and competing simulations">
+        <div class="plot">
+          <div class="toolbar">
+            <div class="eyebrow" id="phase"></div>
+            <button id="toggle">Hide observation</button>
+          </div>
+          <h2 id="aperture"></h2>
+          <p id="observation" aria-live="polite"></p>
+          <div
+            id="profiles"
+            role="group"
+            aria-label="Select a scenario to inspect its prediction"
+          ></div>
+          <div id="scale" aria-hidden="true"></div>
+          <p id="key" class="meta"></p>
+          <div class="summary">
+            <h3 id="leverage"></h3>
+            <p id="gap"></p>
+          </div>
+        </div>
+        <div class="explain">
+          <span class="eyebrow">Selected scenario</span>
+          <h2 id="title" aria-live="polite"></h2>
+          <p id="host"></p>
+          <dl id="physics"></dl>
+          <h3>Frozen prediction</h3>
+          <dl id="prediction"></dl>
+          <p id="score" class="meta"></p>
+        </div>
+      </section>
+      <section class="finding" aria-label="Conditional result">
+        <div>
+          <div class="eyebrow" id="decision"></div>
+          <h2 id="status" aria-live="polite"></h2>
+        </div>
+        <p id="warning"></p>
+      </section>
+      <div class="pair">
+        <section>
+          <h2>Competing explanations</h2>
+          <p id="weights" class="meta"></p>
+          <dl id="odds"></dl>
+          <p id="omissions"></p>
+          <details>
+            <summary>Noise and detector controls</summary>
+            <dl id="noise"></dl>
+            <p class="meta">
+              The noise tail describes one fixed clock. It cannot establish
+              catalogue reliability or reject systematic errors.
+            </p>
+          </details>
+        </section>
+        <section>
+          <h2>Calibration sensitivity</h2>
+          <p id="path" class="meta"></p>
+          <canvas
+            id="sweep"
+            role="img"
+            aria-label="Log support margin against brightness calibration shift"
+          ></canvas>
+          <p id="reversal"></p>
+          <p id="limit" class="meta"></p>
+        </section>
+      </div>
+      <footer>
+        Conditional model comparison · Keep this study private.<button
+          id="reset"
+        >
+          Restore initial view
+        </button>
+      </footer>
+    </main>
+    <dialog id="method" aria-labelledby="methodTitle">
+      <div class="toolbar">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <button id="close">Close</button>
+      </div>
+      <div id="details">
+        <p>
+          The training visit fixes a distribution of radius ratios for each
+          proposed eclipse. The planned apertures change captured light
+          fractions and the expected movement of the light centre. Each forecast
+          combines model spread with the declared observation noise.
+        </p>
+        <p>
+          Depth and both shifts use one covariance matrix. The motion-only
+          comparison drops depth. We score a later visit under a common
+          intrinsic loss and compare that with allowing a fresh loss. A better
+          variable fit can also indicate poor calibration.
+        </p>
+        <p>
+          Weights use the specified priors, independent constraints and
+          uniform-disc model. The astrophysical false positive fraction includes
+          binary, hierarchical and background eclipses among the active
+          scenarios. Any omitted population can change the result. A precise fit
+          cannot validate a planet.
+        </p>
+        <p>
+          Calibration sensitivity changes one stellar magnitude across all
+          visits, then recomputes each light fraction and centre. A crossing
+          changes the highest-weight scenario. The host and the cause are
+          separate questions.
+        </p>
+        <dl id="provenance"></dl>
+        <label><input type="checkbox" id="still" /> Reduce transitions</label>
+      </div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

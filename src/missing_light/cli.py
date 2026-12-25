@@ -10,6 +10,7 @@ from importlib.metadata import version
 from . import (
     baseline_cli,
     case_cli,
+    challenge_cli,
     contact_cli,
     import_cli,
     inspection,
@@ -37,6 +38,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    challenge_cli.configure(
+        commands.add_parser(
+            "challenge", help="forecast rival hosts and test a withheld visit", allow_abbrev=False
+        )
+    )
     localize_cli.configure(
         commands.add_parser(
             "localize", help="locate missing light in a blended field", allow_abbrev=False
@@ -156,6 +162,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "challenge":
+        return challenge_cli.run(args)
     if args.command == "localize":
         return localize_cli.run(args)
     if args.command == "pixels":

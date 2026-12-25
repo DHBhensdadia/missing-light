@@ -496,6 +496,44 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed comparison lost a signed peak or report asset")
 
+    future = directory / "host predictions"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/host_challenge.py"), str(future)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    for action in (["--save", "prior.json"], ["--reveal", "prior.json", "rotated.json"]):
+        host_run = subprocess.run(
+            [
+                command,
+                "challenge",
+                "study.json",
+                *action,
+                "--json",
+                "--html",
+                action[0][2:] + ".html",
+            ],
+            cwd=future,
+            env=env,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        comparison_data = json.loads(host_run.stdout)
+        page = (future / (action[0][2:] + ".html")).read_text(encoding="utf-8")
+        if (
+            "challenge/1" not in page
+            or "@JS@" in page
+            or "@CSS@" in page
+            or comparison_data["forecast"] != json.loads((future / "prior.json").read_bytes())
+            or (
+                action[0] == "--reveal"
+                and comparison_data["result"]["ranking"]["assignment"] != "Faint"
+            )
+        ):
+            raise RuntimeError("The installed host comparison lost a forecast or a report asset")
+
     local = directory / "localization"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/localization.py"), str(local)],
