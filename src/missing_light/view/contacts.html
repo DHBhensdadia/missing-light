@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Transit measurements</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Enable JavaScript to read this offline report.</noscript>
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="target"></p>
+          <h1>Transit measurements</h1>
+          <p class="meta" id="domain"></p>
+        </div>
+        <div class="outcome">
+          <p class="eyebrow" id="basis"></p>
+          <p id="measure"></p>
+          <p class="meta" id="signal"></p>
+        </div>
+      </div>
+      <div id="pool" class="toolbar">
+        <p id="scenario"></p>
+        <button id="weights">Depth &amp; influence</button>
+      </div>
+
+      <section class="workspace" aria-labelledby="localTitle" id="local" hidden>
+        <div class="field">
+          <div class="toolbar">
+            <h2 id="localTitle">Exposure profile</h2>
+            <label
+              >Cycle
+              <select id="event"></select
+            ></label>
+          </div>
+          <button id="back" hidden>Return to timing residual</button>
+          <p class="meta" id="empty" hidden></p>
+          <div id="review">
+            <div class="toolbar" id="tools">
+              <label
+                >Compare
+                <select id="alternative"></select
+              ></label>
+              <button id="largest">Largest residual</button>
+            </div>
+            <p class="meta" id="comparison" aria-live="polite"></p>
+            <svg
+              id="profile"
+              role="img"
+              aria-label="Exposure averages and fitted profile above signed residuals on the same time axis"
+            ></svg>
+            <div id="legend">
+              <span>● Exposure</span><span>┄ Instantaneous dip</span
+              ><span>━ Selected fit</span>
+            </div>
+            <div class="stepper">
+              <input
+                type="range"
+                min="0"
+                step="1"
+                id="cursor"
+                aria-label="Exposure in this visit"
+              />
+            </div>
+            <p id="stamp" aria-live="polite"></p>
+            <p id="value"></p>
+            <div class="toolbar" id="rank">
+              <label
+                >Transit residuals
+                <select id="worst"></select></label
+              ><button id="shape">Compare symmetry</button>
+            </div>
+          </div>
+        </div>
+        <div class="probe" aria-live="polite">
+          <div>
+            <p class="eyebrow" id="eventLabel"></p>
+            <h2 id="status"></h2>
+          </div>
+          <p id="middle"></p>
+          <dl id="facts"></dl>
+          <p class="meta" id="caution"></p>
+          <button id="times">Contact times</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="orbit">
+        <div class="intro">
+          <div>
+            <h2 id="orbit">Linear ephemeris</h2>
+            <p class="meta" id="origin"></p>
+          </div>
+          <label id="aliases" hidden
+            >Cycle count
+            <select id="mode"></select
+          ></label>
+        </div>
+        <div class="workspace" id="period" hidden>
+          <div class="field">
+            <p id="periodValue"></p>
+            <p class="meta" id="reference"></p>
+            <svg
+              id="oc"
+              role="img"
+              aria-label="Observed minus calculated transit times in minutes with one standard error bars"
+            ></svg>
+            <div class="toolbar">
+              <label
+                >Timing residual
+                <select id="residual"></select
+              ></label>
+              <button id="trace">Inspect this cycle</button>
+            </div>
+            <p id="timing" aria-live="polite"></p>
+          </div>
+          <div class="probe">
+            <p class="eyebrow" id="outlook">Next midpoints</p>
+            <p class="meta" id="interval">
+              JD TDB · ±2 propagated errors, assuming a constant period
+            </p>
+            <ol id="forecast"></ol>
+            <p id="warning" class="meta"></p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        Conditional fits · JD TDB throughout<span
+          >Private observation · Offline</span
+        >
+      </footer>
+
+      <dialog id="method" aria-labelledby="methodTitle">
+        <h2 id="methodTitle">Method &amp; source</h2>
+        <div id="details">
+          <p>
+            The trial clock identifies which visits to examine. A local baseline
+            and slope are fitted with a trapezoidal dip, averaged across each
+            exposure. The dotted profile shows the underlying ideal shape. I and
+            IV bound the event. II and III bound a resolved flat portion. The
+            midpoint is halfway between I and IV.
+          </p>
+          <p>
+            Horizontal bars on the flux trace show exposure lengths. Contact
+            bands show one local standard error. Signed residuals use the
+            supplied measurement errors. The largest residual shortcut follows
+            the original transit fit across all visits, including rejected fits.
+            Alternative fits are descriptive and can use more parameters.
+          </p>
+          <p>
+            Errors combine local fit covariance with a residual scale and a
+            short correlation adjustment. They exclude model selection and
+            stellar assumptions. A search-selected clock can inflate the
+            apparent signal. Crowding correction is conditional on a shared host
+            fraction and its uncertainty.
+          </p>
+          <p>
+            Alternative clocks assign integer cycles to the same measured
+            events. They do not test for absent transits. Compare observing gaps
+            separately before using a clock. Timing tension can invalidate
+            predictions.
+          </p>
+          <h3>Input record</h3>
+          <p id="metadata"></p>
+        </div>
+        <button>Close</button>
+      </dialog>
+      <dialog id="influence" aria-labelledby="influenceTitle">
+        <h2 id="influenceTitle">Depth &amp; influence</h2>
+        <div id="shares"></div>
+        <button>Close</button>
+      </dialog>
+      <dialog id="contacts" aria-labelledby="contactsTitle">
+        <h2 id="contactsTitle">Contact times</h2>
+        <div id="positions"></div>
+        <button>Close</button>
+      </dialog>
+      <dialog id="mirror" aria-labelledby="mirrorTitle">
+        <h2 id="mirrorTitle">Compare symmetry</h2>
+        <div id="trials"></div>
+        <button>Close</button>
+      </dialog>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
