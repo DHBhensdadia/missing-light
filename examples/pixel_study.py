@@ -20,7 +20,11 @@ def profile(x: float, y: float, width: float = 0.7) -> np.ndarray:
 
 
 def generate(
-    root: Path, seed: int = 2051, loss: float = 0.63, variable_hours: float | None = None
+    root: Path,
+    seed: int = 2051,
+    loss: float = 0.63,
+    variable_hours: float | None = None,
+    companion_rate: float = 590.0,
 ) -> None:
     root.mkdir()
     w = WCS(naxis=2)
@@ -46,7 +50,7 @@ def generate(
 
     sources = [
         ("Target", 4.0, 4.0, 11000.0),
-        ("Companion", 5.85, 4.18, 590.0),
+        ("Companion", 5.85, 4.18, companion_rate),
         ("Faint", 3.2, 2.55, 85.0),
     ]
     stars = []

@@ -496,6 +496,32 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed comparison lost a signed peak or report asset")
 
+    recover = directory / "stellar recovery"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/stellar_recovery.py"), str(recover)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    recovery_run = subprocess.run(
+        [command, "recovery", "plan.json", "--json", "--html", "map.html"],
+        cwd=recover,
+        env=env,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    recovery_data = json.loads(recovery_run.stdout)
+    page = (recover / "map.html").read_text(encoding="utf-8")
+    if (
+        "recovery/1" not in page
+        or "@JS@" in page
+        or "@CSS@" in page
+        or recovery_data["draws"] != 411
+        or not any(c["total"]["hits"] for c in recovery_data["slices"][1]["cells"])
+    ):
+        raise RuntimeError("The installed recovery map lost a phase trial or report asset")
+
     future = directory / "host predictions"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/host_challenge.py"), str(future)],

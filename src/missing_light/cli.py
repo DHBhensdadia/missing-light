@@ -20,6 +20,7 @@ from . import (
     periodic_cli,
     physical_cli,
     pixels_cli,
+    recovery_cli,
     reference_cli,
     reliability_cli,
     signals_cli,
@@ -38,6 +39,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    recovery_cli.configure(
+        commands.add_parser(
+            "recovery", help="map injected pixel signals and trace losses", allow_abbrev=False
+        )
+    )
     challenge_cli.configure(
         commands.add_parser(
             "challenge", help="forecast rival hosts and test a withheld visit", allow_abbrev=False
@@ -162,6 +168,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "recovery":
+        return recovery_cli.run(args)
     if args.command == "challenge":
         return challenge_cli.run(args)
     if args.command == "localize":
