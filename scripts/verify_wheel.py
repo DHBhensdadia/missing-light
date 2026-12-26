@@ -537,6 +537,33 @@ def verify(directory: Path) -> None:
         ):
             raise RuntimeError("Moving binary recovery failed.")
 
+    survey = directory / "population study"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/population_trial.py"), str(survey)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    run_population = subprocess.run(
+        [command, "population", "study.json", "result", "--json"],
+        cwd=survey,
+        env=env,
+        check=True,
+        capture_output=True,
+    )
+    survey_page = (survey / "result" / "report.html").read_text(encoding="utf-8")
+    study_result = json.loads((survey / "result" / "result.json").read_bytes())
+    if (
+        json.loads(run_population.stdout)["supported"] != 10
+        or study_result["forecast"]["extensions"][2]["gain"] != [0, 0, 0]
+        or study_result["strata"][1]["profiles"][0]["contrast"][0] <= 0
+        or "population-result/1" not in survey_page
+        or "function split(" not in survey_page
+        or "Observing calendar" not in survey_page
+        or "@SERIES@" in survey_page
+    ):
+        raise RuntimeError("The installed survey lost its calibration, controls or report.")
+
     light_folder = directory / "orbital light"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/light_trial.py"), str(light_folder)],
