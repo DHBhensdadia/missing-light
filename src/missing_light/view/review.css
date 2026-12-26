@@ -204,6 +204,15 @@ input[type="radio"] {
 #message {
   font-size: 0.92rem;
 }
+#panel .pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+#dismiss {
+  min-height: 44px;
+  white-space: nowrap;
+}
 #notesList article {
   border-top: 1px solid var(--line);
   padding: 1.25rem 0;

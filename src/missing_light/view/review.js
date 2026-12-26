@@ -521,7 +521,9 @@ function preview() {
     return;
   }
   showDialog(
-    "Confirm " + answers.length + " answers",
+    answers.length === 1
+      ? "Confirm 1 answer"
+      : "Confirm " + answers.length + " answers",
     [
       "Only the listed answers go to the coordinator. Once imported they cannot be replaced. Save your private draft separately.",
       ...answers.map(
@@ -800,7 +802,7 @@ $("theme").onchange = () => {
   );
 };
 listen("guide", () => showDialog("Method & source", method));
-listen("close", () => $("panel").close());
+listen("dismiss", () => $("panel").close());
 $("case").onchange = inspect;
 for (const [id, step] of [
   ["prev", -1],
