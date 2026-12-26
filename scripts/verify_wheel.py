@@ -502,6 +502,41 @@ def verify(directory: Path) -> None:
         ):
             raise RuntimeError("Installed orbit analysis lost a solution or a mass safeguard.")
 
+    transit_folder = directory / "transit changes"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/dynamics_trial.py"), str(transit_folder)],
+        env=env,
+        cwd=directory,
+        check=True,
+    )
+    for trial_name in ("timing", "binary"):
+        run_study = subprocess.run(
+            [command, "dynamics", trial_name + ".json", trial_name, "--json"],
+            env=env,
+            cwd=transit_folder,
+            check=True,
+            capture_output=True,
+        )
+        receipt = json.loads(run_study.stdout)
+        study_path = transit_folder / trial_name
+        study_page = (study_path / "report.html").read_text(encoding="utf-8")
+        evidence = json.loads((study_path / "result.json").read_bytes())
+        if (
+            "dynamics-result/1" not in study_page
+            or "function plot(" not in study_page
+            or "Passages" not in study_page
+            or "@SERIES@" in study_page
+        ):
+            raise RuntimeError("Transit study is missing its interactive evidence.")
+        if trial_name == "timing":
+            if evidence["comparison"]["fits"][0]["name"] != "Circular":
+                raise RuntimeError("Paired timing recovery failed.")
+        elif (
+            receipt["moving_matches"] != 1
+            or evidence["tests"]["Moving"]["grid"][0]["period"] != 19.3
+        ):
+            raise RuntimeError("Moving binary recovery failed.")
+
     physical = directory / "physical transit"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/physical_trial.py"), str(physical)],

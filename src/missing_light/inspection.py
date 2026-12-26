@@ -117,8 +117,12 @@ def render_view(data: Document, view: str) -> str:
     assets = files("missing_light").joinpath("view")
     script = assets.joinpath(f"{view}.js").read_text(encoding="utf-8")
     style = assets.joinpath("inspect.css").read_text(encoding="utf-8")
-    if view == "joint":
+    if view in ("joint", "dynamics"):
+        shared = assets.joinpath("series.js").read_text(encoding="utf-8").rstrip()
+        script = script.replace("/* @SERIES@ */", shared)
         style += assets.joinpath("follow.css").read_text(encoding="utf-8")
+        if view == "dynamics":
+            style += assets.joinpath("joint.css").read_text(encoding="utf-8")
     if view != "inspect":
         style += assets.joinpath(f"{view}.css").read_text(encoding="utf-8")
     template = assets.joinpath(f"{view}.html").read_text(encoding="utf-8")
