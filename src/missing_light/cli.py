@@ -20,6 +20,7 @@ from . import (
     job_cli,
     linked,
     localize_cli,
+    night_cli,
     orbital_cli,
     periodic_cli,
     physical_cli,
@@ -46,6 +47,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    night_cli.configure(
+        commands.add_parser(
+            "night", help="plan a transit visit from one or more sites", allow_abbrev=False
+        )
+    )
     folio_cli.configure(
         commands.add_parser(
             "folio", help="prepare reports, tables and practice", allow_abbrev=False
@@ -206,6 +212,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "night":
+        return night_cli.run(args)
     if args.command == "folio":
         return folio_cli.run(args)
     if args.command == "review":

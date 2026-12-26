@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Missing Light · Transit visits</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="tools">
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+          <label><input type="checkbox" id="still" /> Still sky</label>
+          <button id="reset">Reset view</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >Enable JavaScript to inspect this offline plan, or use the command line
+        JSON output.</noscript
+      >
+      <div class="intro">
+        <div>
+          <p id="kind" class="eyebrow"></p>
+          <h1 id="title"></h1>
+          <p class="meta" id="caption"></p>
+        </div>
+        <div class="outcome">
+          <p id="status" aria-live="polite"></p>
+          <p id="summary"></p>
+        </div>
+      </div>
+      <div class="strip">
+        <nav class="tools" aria-label="Observation details">
+          <button id="night">Night</button><button id="clock">Timing</button
+          ><button id="noise">Precision</button
+          ><button id="all">Compare visits</button>
+        </nav>
+        <div class="tools choose">
+          <label for="visit">Visit</label
+          ><select id="visit"></select
+          ><button id="prev" aria-label="Previous visit">‹</button
+          ><button id="next" aria-label="Next visit">›</button>
+        </div>
+      </div>
+      <section id="scene" aria-label="Visit">
+        <div id="visual">
+          <div class="caption">
+            <h2 id="zone"></h2>
+            <span class="meta">Geometric sky · Preview</span>
+          </div>
+          <div id="dome"></div>
+          <label class="sr" for="probeTime"
+            >Preview minute at the observatory</label
+          >
+          <input type="range" id="probeTime" step="1" min="0" />
+          <div class="line">
+            <output for="probeTime" id="instant"></output
+            ><span id="access"></span>
+          </div>
+          <p id="angle" class="meta"></p>
+          <div id="jumps" class="tools"></div>
+          <p class="meta" id="key">
+            Altitude follows the target. Shading follows the Sun. The dashed
+            line marks the altitude floor. The striped track shows unavailable
+            time.
+          </p>
+        </div>
+        <aside id="ledger"></aside>
+      </section>
+      <section id="detailsNight" hidden></section>
+      <footer>
+        <span
+          >Private scenario · No weather, booking confirmation or telescope
+          connection</span
+        ><span id="source"></span>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
