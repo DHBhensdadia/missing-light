@@ -27,6 +27,7 @@ from . import (
     reference_cli,
     reliability_cli,
     replay_cli,
+    review_cli,
     signals_cli,
     sparse_cli,
     survey_cli,
@@ -44,6 +45,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    review_cli.configure(
+        commands.add_parser("review", help="collect independent judgements", allow_abbrev=False)
+    )
     replay_cli.configure(
         commands.add_parser("replay", help="compare models with dated evidence", allow_abbrev=False)
     )
@@ -196,6 +200,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "review":
+        return review_cli.run(args)
     if args.command == "replay":
         return replay_cli.run(args)
     if args.command == "events":

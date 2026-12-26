@@ -599,6 +599,48 @@ def verify(directory: Path) -> None:
         if status["cursor"] != expected_cursor:
             raise RuntimeError("Incorrect survey cursor after backfill.")
 
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/review_trial.py"), "current.json", "plan.json"],
+        cwd=edition_dir,
+        env=env,
+        check=True,
+    )
+
+    def review_result(*args: str) -> dict[str, object]:
+        process = subprocess.run(
+            [command, "review", *args, "--json"],
+            cwd=edition_dir,
+            env=env,
+            check=True,
+            capture_output=True,
+        )
+        result: dict[str, object] = json.loads(process.stdout)
+        return result
+
+    db_name = "independent.db"
+    review_result("plan", db_name, "current.json", "plan.json")
+    for i, name in enumerate(("North", "South")):
+        review_result("packet", db_name, name, "--html", name + ".html", "--save", name + ".json")
+        packet = json.loads((edition_dir / (name + ".json")).read_bytes())
+        answers = [
+            dict(
+                ticket=c["ticket"],
+                verdict="uncertain",
+                confidence="low",
+                access="private",
+                bin=next(j for j, x in enumerate(c["loss_ppm"]) if x is not None),
+                reason="Check the local baseline.",
+            )
+            for c in packet.pop("cards")
+        ]
+        packet.update(mode="return", answers=answers)
+        (edition_dir / "return.json").write_text(json.dumps(packet), encoding="utf-8")
+        review_result("receive", db_name, "return.json")
+        result = review_result("report", db_name, "--html", name + "-progress.html")
+        stats = result["agreement"]
+        if not isinstance(stats, dict) or stats["n"] != i * 24:
+            raise RuntimeError("Expected only completed pairs in the agreement table.")
+
     replay_dir = directory / "dated study"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/replay_trial.py"), str(replay_dir)],

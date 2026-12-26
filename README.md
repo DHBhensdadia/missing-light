@@ -41,6 +41,8 @@ Use the [offline survey walkthrough](docs/survey.md) to reconcile a target list 
 
 [Review a survey release](docs/survey-review.md) with `missing-light survey assess`. Set a review budget, measure the cost of a fast pass and compare changed claims with fixed controls. Use `missing-light survey watch` to reconcile saved sector listings and revised dispositions after an interruption.
 
+[Collect independent signal reviews](docs/review.md) with `missing-light review`. Reserve a random sample alongside priority cases, prepare separate offline forms, compare paired judgements and attach a second fit without replacing anyone’s notes.
+
 ## Resume a survey or run it on a second computer
 
 Use [search jobs](docs/jobs.md) to estimate a seasonal grid, pause between targets and recover a disconnected worker's results. Start with `missing-light jobs --help`. The guide includes a synthetic interruption and return exercise.
