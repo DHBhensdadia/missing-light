@@ -227,7 +227,7 @@ def test_cli_error(
     root: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str], key: str, value: object
 ) -> None:
     file = tmp_path / "input.json"
-    file.write_text(json.dumps(dict(load(root, "phase"), **{key: value})))
+    file.write_text(json.dumps(dict(load(root, "phase"), **{key: value})), encoding="utf-8")
     assert main(["light", str(file), str(tmp_path / "out"), "--json"]) == 2
     assert json.loads(capsys.readouterr().out)["error"]
     assert not (tmp_path / "out").exists()
@@ -237,13 +237,14 @@ def test_export_and_embedding(root: Path, tmp_path: Path) -> None:
     p = load(root, "binary")
     p["table"] = str(root / p["table"])
     file = tmp_path / "plan.json"
-    file.write_text(json.dumps(p))
+    file.write_text(json.dumps(p), encoding="utf-8")
     output = tmp_path / "out"
     result = perform(file, output)
     record = (output / "result.json").read_bytes()
     assert hashlib.sha256(record).hexdigest() == result["result_sha256"]
     assert json.loads(record)["input_sha256"] == hashlib.sha256(file.read_bytes()).hexdigest()
-    page = (output / "report.html").read_text()
+    page = (output / "report.html").read_text(encoding="utf-8")
+    assert "Linear ●" in page and "Quadratic ■" in page
     assert "function plot(" in page and "light-result/1" in page and "@SERIES@" not in page
     with pytest.raises((CaseError, FileExistsError)):
         perform(file, output)
