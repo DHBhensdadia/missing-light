@@ -81,6 +81,8 @@ Use the [measurement walkthrough](docs/contacts.md) to refit individual contacts
 
 [Fit an orbit across instruments](docs/joint.md) with `missing-light joint`. Compare cycle counts over a long gap, check passband differences, test which companions could evade imaging and fit measured stellar velocities. Inspect the reasons for withholding a mass or density.
 
+[Investigate changing transits](docs/dynamics.md) with `missing-light dynamics`. Measure timing, duration and depth changes, compare interacting planets on later events and search for crossings of moving stars in an eclipsing binary.
+
 ## Interpret a transit under different stellar assumptions
 
 Use the [physical transit walkthrough](docs/physical.md) to compare full and grazing crossings, trace a residual back to its exposure and see how host choice affects companion size, orbital speed and irradiation. Run `missing-light physical --help` for the offline fit.
