@@ -445,6 +445,38 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed planner missed a baseline or lost the timing comparison.")
 
+    campaign_folder = directory / "follow up"
+    generate = [python, "-I", str(ROOT / "examples/follow_trial.py"), str(campaign_folder)]
+    subprocess.run(generate, env=env, cwd=directory, check=True)
+
+    def follow(*args: str) -> dict[str, str]:
+        done = subprocess.run(
+            [command, "follow", *args, "--json"],
+            env=env,
+            cwd=campaign_folder,
+            check=True,
+            capture_output=True,
+        )
+        result: dict[str, str] = json.loads(done.stdout)
+        return result
+
+    signature = follow("freeze", "campaign.json", "forecast")["forecast"]
+    subprocess.run(
+        [*generate, str(campaign_folder / "forecast")], env=env, cwd=directory, check=True
+    )
+    follow("record", "forecast", "return-quiet.json", "returned", "--expect", signature)
+    follow("replay", "forecast", "cases-reference.json", "policies", "--expect", signature)
+    returned = json.loads((campaign_folder / "returned/result.json").read_bytes())
+    policies = json.loads((campaign_folder / "policies/result.json").read_bytes())
+    if (
+        returned["history"][0]["status"] != "Informative absence"
+        or returned["history"][0]["after"][0] > 0.02
+        or len(policies["cases"]) != 400
+        or "follow-result/1"
+        not in (campaign_folder / "returned/report.html").read_text(encoding="utf-8")
+    ):
+        raise RuntimeError("The installed follow-up study lost evidence or replay cases.")
+
     physical = directory / "physical transit"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/physical_trial.py"), str(physical)],

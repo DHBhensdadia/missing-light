@@ -73,6 +73,10 @@ Use the [measurement walkthrough](docs/contacts.md) to refit individual contacts
 
 [Compare nights and sites](docs/night.md) with `missing-light night`. Check when the predicted time becomes uncertain, whether both baselines fit and how the planned exposure compares with past noise. Start with a supplied ephemeris or a [verified signal report](docs/folio.md).
 
+## Choose a test and check what came back
+
+[Compare follow-up observations](docs/follow.md) with `missing-light follow`. Rank visits by information per hour, preview a quiet return, revisit archival photometry and check observer clocks. Freeze a prediction before recording evidence. Replay competing diagnostic orders to see which candidates they lose.
+
 ## Interpret a transit under different stellar assumptions
 
 Use the [physical transit walkthrough](docs/physical.md) to compare full and grazing crossings, trace a residual back to its exposure and see how host choice affects companion size, orbital speed and irradiation. Run `missing-light physical --help` for the offline fit.
