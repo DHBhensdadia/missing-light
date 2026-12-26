@@ -537,6 +537,40 @@ def verify(directory: Path) -> None:
         ):
             raise RuntimeError("Moving binary recovery failed.")
 
+    light_folder = directory / "orbital light"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/light_trial.py"), str(light_folder)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+    for light_case in ("phase", "twins", "profiles"):
+        light_run = subprocess.run(
+            [command, "light", light_case + ".json", light_case, "--json"],
+            env=env,
+            cwd=light_folder,
+            check=True,
+            capture_output=True,
+        )
+        light_path = light_folder / light_case
+        light_page = (light_path / "report.html").read_text(encoding="utf-8")
+        light_data = json.loads((light_path / "result.json").read_bytes())
+        if (
+            "light-result/1" not in light_page
+            or "function plot(" not in light_page
+            or "Paired eclipses" not in light_page
+            or "@SERIES@" in light_page
+        ):
+            raise RuntimeError("Orbital light report lacks the shared chart or measurements.")
+        if light_case == "phase" and len(json.loads(light_run.stdout)["stable"]) != 4:
+            raise RuntimeError("The phase curve lost a component.")
+        if light_case == "twins" and light_data["eclipses"]["verdict"] != "Depth order uncertain":
+            raise RuntimeError("Equal eclipses were assigned a primary.")
+        if light_case == "profiles" and [v["name"] for v in light_data["repeated"]] != [
+            "Trailing tail"
+        ]:
+            raise RuntimeError("Failed to recover the repeated asymmetric profile.")
+
     physical = directory / "physical transit"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/physical_trial.py"), str(physical)],
