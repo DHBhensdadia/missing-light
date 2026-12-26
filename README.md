@@ -83,6 +83,8 @@ Use the [measurement walkthrough](docs/contacts.md) to refit individual contacts
 
 [Investigate changing transits](docs/dynamics.md) with `missing-light dynamics`. Measure timing, duration and depth changes, compare interacting planets on later events and search for crossings of moving stars in an eclipsing binary.
 
+[Estimate planet occurrence and compare observing seasons](docs/population.md) with `missing-light population`. Inspect the effective number of stars behind each period and radius bin, test an apparent radius gap against uneven recovery and replay alternative observing calendars on the same simulated stars.
+
 [Study orbital light and unusual dips](docs/light.md) with `missing-light light`. Challenge phase modulation with stellar rotation, compare both eclipses across cycles and check tail, ring or extra-dip shapes against spots, detector effects and changes in the baseline.
 
 ## Interpret a transit under different stellar assumptions

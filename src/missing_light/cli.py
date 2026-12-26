@@ -29,6 +29,7 @@ from . import (
     periodic_cli,
     physical_cli,
     pixels_cli,
+    population_cli,
     recovery_cli,
     reference_cli,
     reliability_cli,
@@ -51,6 +52,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    population_cli.configure(
+        commands.add_parser(
+            "population",
+            help="estimate occurrence, test radius gaps and compare seasons",
+            allow_abbrev=False,
+        )
+    )
     light_cli.configure(
         commands.add_parser(
             "light",
@@ -238,6 +246,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "population":
+        return population_cli.run(args)
     if args.command == "light":
         return light_cli.run(args)
     if args.command == "dynamics":
