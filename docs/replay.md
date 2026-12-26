@@ -19,6 +19,10 @@ The main tree uses all eligible training systems. The matched table on each syst
 
 Use `--json` on any command for the complete result. Files are created exclusively. If writing HTML fails after freezing, the saved record may already exist. Verify it before proceeding. Each input and frozen file is limited to 8 MiB. Reports contain identifiers and measurements. Keep them private.
 
+### Comparing archived scores
+
+New freezes use `model-replay/2`. The background median uses integer bin indices strictly outside ±7 tenths of a duration. Version 1 applied a floating-point comparison that could include the positive boundary alone. This can change feature values, nearest neighbours, scores and abstentions. Verification uses the version in the saved record. To compare methods on corrected measurements, freeze the same snapshot to a new path and reveal the matching outcomes again. Keep the original receipt and report the version alongside comparisons.
+
 ## Prepare an actual study
 
 The [generator](../examples/replay_trial.py) is an executable schema example. Keep the input snapshot and sibling catalogue unchanged. Save the exact software revision and environment. Decide the task, sample, cutoff, measurements, possible domains and acquisition identities before examining later results. Separate custody of outcomes and a dated external copy of the frozen checksum are advisable for a real blind study.

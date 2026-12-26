@@ -14,7 +14,8 @@ from .pixel_inputs import Array
 from .replay_features import MORPH, Archive, domain, extract, features, pixel_path
 from .replay_inputs import SOURCES, snapshot
 
-FORMAT = "model-replay/1"
+LEGACY = "model-replay/1"
+FORMAT = "model-replay/2"
 ARMS = ("box", "disk", "tree", "neural", *SOURCES)
 
 
@@ -181,14 +182,16 @@ def evidence(r: Document) -> Document:
     return dict(ancestry=ancestry, added=added)
 
 
-def freeze(path: Path) -> Document:
+def freeze(path: Path, *, version: str = FORMAT) -> Document:
+    if version not in (LEGACY, FORMAT):
+        raise CaseError("Unknown replay algorithm.")
     study = snapshot(path)
     seed = study["seed"]
     references = []
     queries = []
     used = set()
     for r in sorted(study["records"], key=lambda row: row["id"]):
-        r["fit"] = extract(r)
+        r["fit"] = extract(r, legacy=version == LEGACY)
         for kind in ("flux", *SOURCES):
             if r[kind] is not None:
                 used.update(r[kind]["roots"])
@@ -218,7 +221,7 @@ def freeze(path: Path) -> Document:
             row["support"] = dict(abstain=True, reason="Insufficient shape or exposure support.")
         row["decision"] = None if row["support"]["abstain"] else flags["tree"]
     data = dict(
-        version=FORMAT,
+        version=version,
         **{k: v for k, v in study.items() if k != "records"},
         roots=sorted(fingerprint(x) for x in used),
         cases=queries,
@@ -237,7 +240,7 @@ def restore(path: Path) -> Document:
     record = wrapper["record"]
     if (
         not isinstance(record, dict)
-        or record.get("version") != FORMAT
+        or record.get("version") not in (LEGACY, FORMAT)
         or fingerprint(record) != wrapper["checksum"]
     ):
         raise CaseError("Frozen replay checksum or version mismatch.")

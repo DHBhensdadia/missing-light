@@ -39,7 +39,7 @@ def pixel_path(p: Document) -> list[Document]:
     return readings
 
 
-def extract(row: Document) -> Document | None:
+def extract(row: Document, *, legacy: bool = False) -> Document | None:
     f = row["flux"]
     t = np.linspace(-1.5, 1.5, 31)
     y = np.asarray(f["loss_ppm"], dtype=float)
@@ -90,7 +90,9 @@ def extract(row: Document) -> Document | None:
         (fit(k, w) for k in ("central", "limb") for w in (0.8, 1.0, 1.2)),
         key=lambda x: x["residual"],
     )
-    level = float(np.median(y[abs(z) > 0.7]))
+    # Version one used a floating boundary which can include only the right edge.
+    outer = abs(z) > 0.7 if legacy else abs(np.arange(-15, 16)[mask]) > 7
+    level = float(np.median(y[outer]))
     depth = float(np.median(y[abs(z) < 0.31]) - level)
     if depth <= 0 or box["snr"] <= 0 or disk["snr"] <= 0:
         return None

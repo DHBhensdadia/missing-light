@@ -257,3 +257,22 @@ def test_partial_reconstruction_and_gaps(trial: Path, tmp_path: Path) -> None:
     with pytest.raises(CaseError, match="six"):
         data["records"] = [*data["records"][:5], data["records"][-1]]
         freeze(revised(tmp_path, data))
+
+
+def test_integer_background_and_legacy_verification(trial: Path, tmp_path: Path) -> None:
+    study = snapshot(trial / "snapshot.json")
+    row = study["records"][0]
+    profile = [float(i) for i in range(31)]
+    profile[12:19] = [800.0] * 7
+    profile[8] = profile[22] = 300.0
+    row["flux"]["loss_ppm"] = profile
+    corrected = extract(row)
+    assert corrected and corrected["summary"]["depth_ppm"] == 785.0
+    profile.reverse()
+    reverse = extract(row)
+    assert reverse and reverse["summary"]["depth_ppm"] == 785.0
+    old = freeze(trial / "snapshot.json", version="model-replay/1")
+    path = revised(tmp_path, old)
+    assert restore(path)["version"] == "model-replay/1"
+    assert restore(trial / "frozen")["version"] == "model-replay/2"
+    assert main(["replay", "verify", str(trial / "snapshot.json"), str(path)]) == 0
