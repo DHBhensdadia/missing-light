@@ -21,6 +21,7 @@ from . import (
     inspection,
     job_cli,
     joint_cli,
+    light_cli,
     linked,
     localize_cli,
     night_cli,
@@ -50,6 +51,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    light_cli.configure(
+        commands.add_parser(
+            "light",
+            help="compare phase light, paired eclipses and transit shapes",
+            allow_abbrev=False,
+        )
+    )
     dynamics_cli.configure(
         commands.add_parser(
             "dynamics", help="test transit changes and moving binary hosts", allow_abbrev=False
@@ -230,6 +238,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
     args = parser.parse_args(argv)
 
+    if args.command == "light":
+        return light_cli.run(args)
     if args.command == "dynamics":
         return dynamics_cli.run(args)
     if args.command == "joint":
