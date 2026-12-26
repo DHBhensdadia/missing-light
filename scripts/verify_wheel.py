@@ -379,6 +379,40 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed measurement missed the simulated transits")
 
+    def folio(*args: str) -> dict[str, object]:
+        done = subprocess.run(
+            [command, "folio", *args, "--json"],
+            cwd=contacts,
+            env=env,
+            check=True,
+            capture_output=True,
+        )
+        result: dict[str, object] = json.loads(done.stdout)
+        return result
+
+    receipt = folio(
+        "build",
+        "triangle.json",
+        "example",
+        "--kind",
+        "simulation",
+        "--clock",
+        "2457001",
+        "2.004",
+        "3",
+        "--signal",
+        "demo",
+        "--author",
+        "Observer",
+        "--reason",
+        "Test a single event",
+    )
+    (contacts / "example").rename(contacts / "moved")
+    replay_receipt = folio("verify", "moved", "--expect", str(receipt["sha256"]))
+    html = (contacts / "moved/v01/report.html").read_text(encoding="utf-8")
+    if not replay_receipt["verified"] or "Print three pages" not in html or "@JS@" in html:
+        raise RuntimeError("Installed case replay failed.")
+
     physical = directory / "physical transit"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/physical_trial.py"), str(physical)],

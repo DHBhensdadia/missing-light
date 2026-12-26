@@ -1,0 +1,401 @@
+.shell {
+  max-width: 76rem;
+}
+.tools,
+.spread {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+.spread {
+  justify-content: space-between;
+}
+label {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--dim);
+  font-size: 0.925rem;
+}
+label select,
+label input {
+  color: var(--ink);
+  max-width: 100%;
+}
+.tools button,
+#send,
+select {
+  min-height: 44px;
+}
+#send,
+#print {
+  background: var(--accent);
+  color: var(--on);
+  border-color: transparent;
+}
+#send:hover,
+#print:hover {
+  background: var(--plane);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+#nav {
+  gap: 0;
+  border-block: 1px solid var(--line);
+}
+#nav button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 1rem;
+}
+#nav button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--accent);
+}
+#nav button:hover {
+  background: var(--surface);
+}
+.pick {
+  padding: 1.45rem 0;
+}
+#progress {
+  margin-left: auto;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+aside {
+  padding-left: 1.65rem;
+  border-left: 1px solid var(--line);
+}
+h2,
+.feature {
+  font: 1.65rem/1.2 var(--title);
+  letter-spacing: -0.022em;
+}
+h3 {
+  margin-top: 1.35rem;
+}
+#facts h3:first-child {
+  margin-top: 0;
+}
+#facts p,
+#caption,
+#comparison,
+form p,
+#timing p,
+#detailsPage p {
+  margin: 0.6rem 0;
+}
+#facts .feature {
+  font-size: 1.55rem;
+}
+.stack {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.95rem 0;
+}
+#form input,
+#form select {
+  width: 100%;
+  min-height: 44px;
+}
+#form select {
+  white-space: normal;
+  max-width: 100%;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 0.55rem;
+  color: var(--dim);
+}
+#form .args {
+  display: grid;
+  gap: 0.65rem;
+}
+#form .args label {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+#form .args input {
+  flex: none;
+  min-height: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.18rem 0 0;
+  padding: 0;
+}
+#form .args label:has(:checked) {
+  background: var(--plane);
+  border-color: var(--accent);
+}
+#message,
+.flag {
+  color: var(--accent);
+}
+#point {
+  width: 100%;
+  min-height: 40px;
+  cursor: crosshair;
+  margin: 0;
+}
+#cursorBox label {
+  margin: 0;
+}
+#readout {
+  display: block;
+  min-height: 3.7rem;
+  font: 0.9rem/1.6 var(--mono);
+}
+#trace {
+  margin-top: 1rem;
+}
+#trace svg,
+.sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#trace svg {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#trace text,
+.sheet text {
+  font: 14px var(--mono);
+  fill: var(--dim);
+}
+#trace .empty,
+.empty {
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  padding: 1.35rem;
+}
+dl {
+  display: block;
+  margin: 0.85rem 0;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.75rem;
+  padding: 0.58rem 0;
+  border-bottom: 1px solid var(--line);
+}
+dt,
+dd {
+  font-size: 0.88rem;
+}
+dd {
+  font-family: var(--mono);
+  text-align: right;
+}
+#timing,
+#detailsPage {
+  padding: 1.6rem 0;
+}
+#timing td,
+#timing th {
+  white-space: normal;
+}
+#timing button {
+  font: inherit;
+  min-height: 44px;
+}
+#timing table {
+  margin-top: 1rem;
+}
+#detailsPage h2 + div,
+#timing h2 + div {
+  margin-top: 1rem;
+}
+#detailsPage a {
+  color: var(--data);
+  display: inline-block;
+  padding: 0.4rem 0.6rem 0.4rem 0;
+}
+#detailsPage article {
+  max-width: 43rem;
+}
+footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) main section:not([hidden]) {
+    animation: arrive 0.16s ease-out;
+  }
+}
+@media screen and (max-width: 60rem) {
+  .layout {
+    grid-template-columns: 100%;
+  }
+  aside {
+    padding: 1.2rem 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media screen and (max-width: 39rem) {
+  #nav button {
+    padding: 0.7rem 0.4rem;
+    font-size: 0.83rem;
+  }
+  .tools {
+    gap: 0.55rem;
+  }
+  #progress {
+    margin: 0;
+  }
+  .pick label,
+  #rival label {
+    display: grid;
+    width: 100%;
+    gap: 0.4rem;
+  }
+  .pick select,
+  #rival select {
+    width: 100%;
+  }
+  #timing table,
+  #trace table {
+    font-size: 0.8rem;
+  }
+  td,
+  th {
+    padding: 0.5em 0.24em;
+    white-space: normal;
+  }
+  dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.18rem;
+  }
+  dd {
+    text-align: left;
+  }
+  .eyebrow {
+    letter-spacing: 0.05em;
+  }
+  #note {
+    font-size: 1rem;
+  }
+}
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --ink: #18242d;
+    --base: white;
+    --surface: #f5f6f6;
+    --dim: #455461;
+    --accent: #963e12;
+    --data: #155477;
+    --line: #c0cbd2;
+    --plane: #e9f0f4;
+    --border: #617886;
+  }
+  body {
+    color: var(--ink);
+    background: white;
+    font:
+      10.4pt/1.45 Arial,
+      sans-serif;
+    print-color-adjust: exact;
+  }
+  body:has(#sheets:not(:empty)) header,
+  body:has(#sheets:not(:empty)) main {
+    display: none;
+  }
+  #sheets[hidden] {
+    display: block !important;
+  }
+  .sheet {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 210mm;
+    height: 296mm;
+    padding: 15mm 17mm 13mm;
+    break-after: page;
+  }
+  .sheet:last-child {
+    break-after: auto;
+  }
+  .sheet .spread {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3mm;
+    font: 9pt var(--mono);
+  }
+  .sheet h2 {
+    font-size: 26pt;
+    margin: 8mm 0 3mm;
+  }
+  .sheet h3 {
+    font-size: 11pt;
+    margin: 5mm 0 1.3mm;
+  }
+  .sheet dl {
+    margin: 2.5mm 0;
+  }
+  .sheet dl > div {
+    padding: 1.9mm 0;
+  }
+  .sheet p {
+    margin: 1mm 0;
+  }
+  .sheet dt,
+  .sheet dd {
+    font-size: 10pt;
+  }
+  .sheet small {
+    font: 9pt/1.45 var(--mono);
+    color: var(--dim);
+    display: block;
+  }
+  .sheet footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding: 3mm 0 0;
+    font: 8.4pt/1.45 var(--mono);
+  }
+  .sheet table {
+    font-size: 9pt;
+    margin: 3mm 0;
+  }
+  .sheet th,
+  .sheet td {
+    white-space: normal;
+    padding: 1.4mm;
+  }
+  .sheet .figure {
+    margin: 4mm 0 2mm;
+  }
+  .sheet .eyebrow {
+    font-size: 9pt;
+  }
+  .sheet .flag {
+    color: var(--accent);
+  }
+}

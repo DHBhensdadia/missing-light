@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Missing Light · Signal record</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="tools">
+          <button id="reset">Reset view</button
+          ><label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+          <button id="print" hidden>Print three pages</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >This offline view requires JavaScript. A measurement case also includes
+        static tables and fit.json.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div class="eyebrow" id="stage"></div>
+          <h1 id="title"></h1>
+          <p id="sub" class="meta"></p>
+        </div>
+      </div>
+      <nav class="tools" id="nav" aria-label="Record sections" hidden>
+        <button id="overview">Measurement</button>
+        <button id="history">Clock &amp; coverage</button>
+        <button id="method">Methods &amp; files</button>
+      </nav>
+      <section id="inspect" aria-label="Evidence">
+        <div class="tools pick">
+          <label id="which">Case<select id="pick"></select></label
+          ><button id="prev">Previous</button><button id="next">Next</button>
+          <span class="meta" id="progress"></span>
+        </div>
+        <div class="layout">
+          <div>
+            <h2 id="topic"></h2>
+            <p class="meta" id="caption"></p>
+            <div id="trace"></div>
+            <div id="cursorBox">
+              <label class="stack"
+                >Exposure<input
+                  id="point"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="1"
+                  value="0"
+              /></label>
+              <output id="readout" for="point"></output>
+            </div>
+            <div id="rival" class="stack" hidden>
+              <label>Compare fit<select id="model"></select></label>
+              <p class="meta" id="comparison"></p>
+            </div>
+          </div>
+          <aside id="sidebar" aria-label="Interpretation">
+            <div id="facts"></div>
+            <form id="form" hidden>
+              <label class="stack"
+                >Decision<select id="choice">
+                  <option value="">Select an action</option>
+                  <option value="proceed">Proceed</option>
+                  <option value="defer">Defer</option>
+                </select></label
+              >
+              <fieldset>
+                <legend>Evidence</legend>
+                <div class="args" id="reason"></div>
+              </fieldset>
+              <label class="stack"
+                >Your observation<input
+                  id="note"
+                  maxlength="400"
+                  autocomplete="off"
+                  placeholder="Give a detail from this case"
+              /></label>
+              <button id="send" type="button">Download answers</button>
+              <p id="message" role="status"></p>
+            </form>
+          </aside>
+        </div>
+      </section>
+      <section id="timing" aria-label="Coverage and period" hidden></section>
+      <section
+        id="detailsPage"
+        aria-label="Method and provenance"
+        hidden
+      ></section>
+      <footer id="foot"></footer>
+    </main>
+    <div id="sheets" hidden></div>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

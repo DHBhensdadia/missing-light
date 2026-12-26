@@ -43,6 +43,10 @@ Use the [offline survey walkthrough](docs/survey.md) to reconcile a target list 
 
 [Collect independent signal reviews](docs/review.md) with `missing-light review`. Reserve a random sample alongside priority cases, prepare separate offline forms, compare paired judgements and attach a second fit without replacing anyone’s notes.
 
+## Share a measurement or prepare a lesson
+
+[Build a three-page report](docs/folio.md) with `missing-light folio`. Trace a plotted point to its exposure, move the case and replay every revision. Export VOTables for analysis or teach decisions about missing evidence with previously inspected examples.
+
 ## Resume a survey or run it on a second computer
 
 Use [search jobs](docs/jobs.md) to estimate a seasonal grid, pause between targets and recover a disconnected worker's results. Start with `missing-light jobs --help`. The guide includes a synthetic interruption and return exercise.
