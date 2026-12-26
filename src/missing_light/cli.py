@@ -8,6 +8,7 @@ from dataclasses import asdict
 from importlib.metadata import version
 
 from . import (
+    atlas_cli,
     baseline_cli,
     case_cli,
     challenge_cli,
@@ -47,11 +48,15 @@ from . import (
 from .diagnostics import run_checks
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def command_parser() -> argparse.ArgumentParser:
     release = version("missing-light")
     parser = argparse.ArgumentParser(prog="missing-light", description="Missing Light tools")
     parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     commands = parser.add_subparsers(dest="command", required=True)
+    atlas = commands.add_parser(
+        "atlas", help="create an offline tool atlas and report workspace", allow_abbrev=False
+    )
+    atlas_cli.configure(atlas)
     population_cli.configure(
         commands.add_parser(
             "population",
@@ -244,7 +249,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         allow_abbrev=False,
     )
     doctor.add_argument("--json", action="store_true", help="print a machine-readable report")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = command_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "atlas":
+        return atlas_cli.run(args, parser)
 
     if args.command == "population":
         return population_cli.run(args)
@@ -316,6 +329,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return reference_cli.run(args)
     if args.command == "case":
         return case_cli.run(args)
+    release = version("missing-light")
     checks = run_checks()
     passed = all(check.passed for check in checks)
     python = platform.python_version()

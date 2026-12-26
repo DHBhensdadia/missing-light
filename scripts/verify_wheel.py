@@ -101,6 +101,11 @@ def verify(directory: Path) -> None:
     comparison = case("replay", "3")["comparison"]
     if not isinstance(comparison, dict) or comparison["passed"] is not True:
         raise RuntimeError("Replay failed after restart")
+    atlas = directory / "tool atlas.html"
+    subprocess.run([command, "atlas", str(atlas)], cwd=directory, env=env, check=True)
+    index = atlas.read_text(encoding="utf-8")
+    if 'id="catalog"' not in index or '"N10":' not in index or "@PAYLOAD@" in index:
+        raise RuntimeError("Incomplete installed tool atlas")
     view = directory / "event report.html"
     subprocess.run(
         [
