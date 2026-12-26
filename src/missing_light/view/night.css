@@ -1,0 +1,317 @@
+body {
+  min-height: 100vh;
+}
+.shell {
+  width: min(92%, 82rem);
+}
+.tools,
+.strip,
+.caption,
+.line,
+.shift {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.strip,
+.caption,
+.line {
+  justify-content: space-between;
+}
+.strip {
+  border-block: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+nav button,
+#jumps button {
+  border: 0;
+  background: none;
+  padding: 0.5rem 0.8rem;
+}
+nav button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--accent);
+}
+#all {
+  color: var(--accent);
+}
+#status {
+  font: clamp(1.7rem, 3vw, 2.5rem)/1.2 var(--title);
+  letter-spacing: -0.03em;
+}
+#summary {
+  margin-top: 0.45rem;
+  color: var(--accent);
+}
+.tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+#visit {
+  max-width: min(25rem, 47vw);
+  text-overflow: ellipsis;
+}
+#prev,
+#next {
+  width: 2.65rem;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+#scene {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(18rem, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: 1.7rem 0;
+}
+#visual {
+  min-width: 0;
+}
+#visual[hidden] + aside {
+  grid-column: 1/-1;
+}
+#ledger {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(1rem, 2vw, 2rem);
+}
+#dome {
+  margin-top: 1rem;
+  cursor: crosshair;
+}
+#dome svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
+#dome text {
+  font: 13px var(--mono);
+  fill: var(--dim);
+}
+#probeTime {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 2.3rem;
+  cursor: ew-resize;
+}
+#instant,
+.reading,
+.number,
+#access {
+  font: 0.91rem/1.6 var(--mono);
+}
+#access,
+.highlight {
+  color: var(--accent);
+}
+#angle {
+  padding: 0.22rem 0 0.7rem;
+}
+#jumps {
+  gap: 0.28rem;
+}
+#jumps button {
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+#jumps button:hover {
+  border-color: var(--border);
+}
+#key {
+  margin-top: 0.8rem;
+  max-width: 74ch;
+}
+#ledger p,
+#detailsNight p {
+  margin: 0.7rem 0;
+}
+#ledger h2,
+#detailsNight h2 {
+  font: 1.7rem/1.25 var(--title);
+  letter-spacing: -0.025em;
+}
+#ledger h3,
+#detailsNight h3 {
+  margin: 1.3rem 0 0.45rem;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 0.52rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts dd {
+  text-align: right;
+  font: 0.86rem/1.55 var(--mono);
+}
+.facts dt,
+.facts dd {
+  min-width: 0;
+}
+#detailsNight {
+  margin: 1.65rem 0;
+  min-height: 26rem;
+}
+.spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.3rem, 5vw, 6rem);
+}
+.subnote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+details {
+  padding: 0.65rem 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--data);
+  padding: 0.5rem 0;
+}
+#ledger .stamp {
+  font: 0.8rem/1.55 var(--mono);
+}
+.stamp time {
+  display: block;
+}
+.shift {
+  gap: 1rem;
+}
+.choice {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.9rem 0;
+  background: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  font-weight: 400;
+}
+.choice strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.03rem;
+}
+.choice .meta {
+  display: block;
+  margin-top: 0.18rem;
+}
+.choice svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.choice[aria-current="true"] {
+  background: var(--plane);
+  box-shadow: inset 3px 0 var(--accent);
+  padding-inline: 0.8rem;
+}
+#source {
+  font-family: var(--mono);
+}
+#detailsNight .small {
+  font: 0.82rem/1.5 var(--mono);
+}
+:root[data-theme="mono"] .ambient {
+  display: none;
+}
+:root[data-theme="paper"] .ambient {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) #glow {
+    transition: opacity 0.19s ease;
+  }
+  :root:not(.still) #scene,
+  :root:not(.still) #detailsNight {
+    animation: reveal 0.16s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.75;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 60rem) {
+  #scene,
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ledger {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 1.3rem 0 0;
+  }
+  #visit {
+    max-width: 50vw;
+  }
+}
+@media (max-width: 38rem) {
+  .shell {
+    width: 92%;
+  }
+  .tools {
+    gap: 0.35rem;
+  }
+  .strip nav {
+    gap: 0.1rem;
+  }
+  nav button {
+    padding: 0.6rem 0.5rem;
+  }
+  .choose {
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+  #visit {
+    max-width: 100%;
+    width: 100%;
+  }
+  #prev,
+  #next {
+    width: 2.4rem;
+  }
+  .caption,
+  .line {
+    gap: 0.25rem;
+  }
+  #status {
+    font-size: 1.55rem;
+  }
+  #scene {
+    padding: 1.25rem 0;
+  }
+  .choice {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+  #dome text {
+    font-size: 12px;
+  }
+  .facts > div {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
+  }
+  .facts dd {
+    text-align: left;
+  }
+  #jumps button {
+    padding: 0.45rem 0.6rem;
+  }
+  #instant {
+    font-size: 0.84rem;
+  }
+}

@@ -413,6 +413,38 @@ def verify(directory: Path) -> None:
     if not replay_receipt["verified"] or "Print three pages" not in html or "@JS@" in html:
         raise RuntimeError("Installed case replay failed.")
 
+    night = directory / "observing visit"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/night_trial.py"), str(night)],
+        env=env,
+        cwd=directory,
+        check=True,
+    )
+    report_file = night / "visits.html"
+    planning = subprocess.run(
+        [
+            command,
+            "night",
+            str(night / "plan.json"),
+            "--later",
+            str(night / "later.json"),
+            "--html",
+            str(report_file),
+            "--json",
+        ],
+        env=env,
+        cwd=night,
+        check=True,
+        capture_output=True,
+    )
+    visits = json.loads(planning.stdout)
+    if (
+        [v["status"] for v in visits["visits"][:2]] != ["Baseline cut short", "Full envelope"]
+        or len(visits["later"]) != 2
+        or "Compare visits" not in report_file.read_text(encoding="utf-8")
+    ):
+        raise RuntimeError("The installed planner missed a baseline or lost the timing comparison.")
+
     physical = directory / "physical transit"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/physical_trial.py"), str(physical)],
