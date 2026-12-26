@@ -1,0 +1,2279 @@
+{
+  "A01": {
+    "name": "Survey a TESS sector",
+    "level": "Standard",
+    "command": "survey.inventory",
+    "action": "Separate unique targets from multiple reductions of the same exposure.",
+    "keywords": "spoc inventory camera ccd sector",
+    "related": [
+      "A13",
+      "A11"
+    ]
+  },
+  "A02": {
+    "name": "Resolve a target",
+    "level": "Standard",
+    "command": "ingest.resolve",
+    "action": "Compare sky separation at the observing epoch before selecting an identity.",
+    "keywords": "tic alias coordinates proper motion",
+    "related": [
+      "A10",
+      "F01"
+    ]
+  },
+  "A03": {
+    "name": "Import personal observations",
+    "level": "Standard",
+    "command": "ingest.read",
+    "action": "Map your columns and preserve the native flux units and clock.",
+    "keywords": "csv fits upload magnitude photometry",
+    "related": [
+      "A04",
+      "A09"
+    ]
+  },
+  "A04": {
+    "name": "Audit the time axis",
+    "level": "Standard",
+    "command": "ingest.read",
+    "action": "Check time scale, origin and exposure midpoint before combining visits.",
+    "keywords": "btjd jd utc tdb barycentric timing bjd",
+    "related": [
+      "A08",
+      "D01"
+    ]
+  },
+  "A05": {
+    "name": "Compare flux products",
+    "level": "Standard",
+    "command": "survey.flux",
+    "action": "Compare corrected and aperture flux on their shared samples. Both use the same photons.",
+    "keywords": "sap pdcsap comparison",
+    "related": [
+      "B12",
+      "E07"
+    ],
+    "view": "flux",
+    "anchor": "both"
+  },
+  "A06": {
+    "name": "Retrieve a pixel sequence",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Read the supplied pixel sequence and check its cadence against the light curve.",
+    "keywords": "tpf cutout stamp fits",
+    "related": [
+      "F02",
+      "F05"
+    ],
+    "view": "pixels",
+    "anchor": "sample"
+  },
+  "A07": {
+    "name": "Read pipeline validation evidence",
+    "level": "Conditional",
+    "command": "survey.validation",
+    "action": "Match the pipeline event to this clock. Keep validation labels outside blind searches.",
+    "keywords": "dv tce pipeline validation",
+    "related": [
+      "E11",
+      "E13"
+    ]
+  },
+  "A08": {
+    "name": "Explain data gaps",
+    "level": "Standard",
+    "command": "ingest.read",
+    "action": "Use --timeline to locate lost slots and distinguish excluded rows from missing exposures.",
+    "keywords": "gaps missing observations coverage downlink cadence holes timeline",
+    "related": [
+      "A09",
+      "A12"
+    ]
+  },
+  "A09": {
+    "name": "Audit observation integrity",
+    "level": "Standard",
+    "command": "ingest.check",
+    "action": "Audit the input before interpreting gaps. Preserve conflicting flags and clock evidence.",
+    "keywords": "corrupt checksum duplicates integrity",
+    "related": [
+      "A03",
+      "A04"
+    ]
+  },
+  "A10": {
+    "name": "Build a stellar profile",
+    "level": "Conditional",
+    "command": "survey.profile",
+    "action": "Compare stellar solutions and retain their provenance when selecting a host.",
+    "keywords": "stellar temperature mass radius star",
+    "related": [
+      "D07",
+      "D09"
+    ]
+  },
+  "A11": {
+    "name": "Combine observing seasons",
+    "level": "Conditional",
+    "command": "survey.seasons",
+    "action": "Check for incompatible clocks before extending the baseline.",
+    "keywords": "multiple visits stitch sectors",
+    "related": [
+      "C12",
+      "K02"
+    ]
+  },
+  "A12": {
+    "name": "Show which transits were observable",
+    "level": "Standard",
+    "command": "periodic",
+    "action": "Check predicted contacts against usable data before counting an absent transit.",
+    "keywords": "missed windows observability gaps",
+    "related": [
+      "C05",
+      "E01"
+    ],
+    "view": "periodic",
+    "anchor": "coverage"
+  },
+  "A13": {
+    "name": "Audit target selection",
+    "level": "Conditional",
+    "command": "survey.inventory",
+    "action": "Compare the target list to the parent population before estimating completeness.",
+    "keywords": "selection bias target list",
+    "related": [
+      "I08",
+      "L12"
+    ]
+  },
+  "B01": {
+    "name": "Inspect the removed trend",
+    "level": "Standard",
+    "command": "baseline.inspect",
+    "action": "Compare each measured point with the estimated trend and the corrected series.",
+    "keywords": "detrend raw cleaned residual",
+    "related": [
+      "B03",
+      "B12"
+    ],
+    "view": "baseline",
+    "anchor": "tracks"
+  },
+  "B02": {
+    "name": "Protect gap boundaries",
+    "level": "Standard",
+    "command": "baseline.inspect",
+    "action": "Inspect the segment break. A trend fitted across a long gap can create a dip.",
+    "keywords": "gap edges boundary",
+    "related": [
+      "A08",
+      "C10"
+    ],
+    "view": "baseline",
+    "anchor": "segment"
+  },
+  "B03": {
+    "name": "Compare robust smoothers",
+    "level": "Standard",
+    "command": "baseline.inspect",
+    "action": "Compare methods with a common window and gap rule.",
+    "keywords": "detrending spline median filters",
+    "related": [
+      "B01",
+      "B04"
+    ],
+    "view": "baseline",
+    "anchor": "stage"
+  },
+  "B04": {
+    "name": "Refit around a possible transit",
+    "level": "Standard",
+    "command": "baseline.inspect",
+    "action": "Refit with a protected time window and inspect changes to depth.",
+    "keywords": "mask transit protect exclude",
+    "related": [
+      "C02",
+      "D02"
+    ],
+    "view": "baseline",
+    "anchor": "event"
+  },
+  "B05": {
+    "name": "Remove shared instrument modes",
+    "level": "Conditional",
+    "command": "variability.inspect",
+    "action": "Inspect the comparison stars for contamination by the same eclipse.",
+    "keywords": "common modes cbv cotrending",
+    "related": [
+      "E07",
+      "B11"
+    ],
+    "view": "variability",
+    "anchor": "references"
+  },
+  "B06": {
+    "name": "Correct pointing-dependent changes",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Compare the motion correction with the original dip and centroid shift.",
+    "keywords": "jitter roll motion pointing",
+    "related": [
+      "E07",
+      "F07"
+    ],
+    "view": "pixels",
+    "anchor": "motion"
+  },
+  "B07": {
+    "name": "Model correlated variation",
+    "level": "Standard",
+    "command": "variability.inspect",
+    "action": "Compare a correlated model with simpler corrections at the event.",
+    "keywords": "gp gaussian process red noise",
+    "related": [
+      "H02",
+      "B08"
+    ],
+    "view": "variability",
+    "anchor": "methods"
+  },
+  "B08": {
+    "name": "Measure noise by timescale",
+    "level": "Standard",
+    "command": "variability.inspect",
+    "action": "Choose Noise by timescale. Check the number of independent bins near the transit duration.",
+    "keywords": "rms cdpp noise bins",
+    "related": [
+      "H01",
+      "H03"
+    ],
+    "view": "variability",
+    "anchor": "view"
+  },
+  "B09": {
+    "name": "Identify flares and outliers",
+    "level": "Standard",
+    "command": "baseline.inspect",
+    "action": "Inspect flags beside the dip before excluding a bright point or its tail.",
+    "keywords": "spikes outliers flare clipping",
+    "related": [
+      "B10",
+      "L09"
+    ],
+    "view": "baseline",
+    "anchor": "flag"
+  },
+  "B10": {
+    "name": "Estimate stellar rotation",
+    "level": "Standard",
+    "command": "variability.inspect",
+    "action": "Choose Rotation & flares. Compare segment peaks and rival harmonics before adopting a rotation period.",
+    "keywords": "spots period rotation",
+    "related": [
+      "E06",
+      "L09"
+    ],
+    "view": "variability",
+    "anchor": "view"
+  },
+  "B11": {
+    "name": "Learn a baseline while searching",
+    "level": "Experimental",
+    "command": "variability.inspect",
+    "action": "Fit the candidate with the trend and compare the sequential reduction.",
+    "keywords": "simultaneous joint trend",
+    "related": [
+      "C01",
+      "B07"
+    ],
+    "view": "variability",
+    "anchor": "fit"
+  },
+  "B12": {
+    "name": "Show where processing changes the answer",
+    "level": "Standard",
+    "command": "baseline.audit",
+    "action": "Track recovery across reductions of the same injected systems.",
+    "keywords": "pipeline sensitivity lost signals",
+    "related": [
+      "I09",
+      "B04"
+    ],
+    "view": "baseline",
+    "anchor": "change"
+  },
+  "B13": {
+    "name": "Review all plausible reductions",
+    "level": "Standard",
+    "command": "variability.audit",
+    "action": "Include every tried reduction when measuring the cost of selection.",
+    "keywords": "branches preprocessing sensitivity",
+    "related": [
+      "H03",
+      "I15"
+    ],
+    "view": "variability",
+    "anchor": "verdict"
+  },
+  "C01": {
+    "name": "Find periodic box-shaped dips",
+    "level": "Standard",
+    "command": "periodic",
+    "action": "Inspect the strongest box peak against competing periods and coverage.",
+    "keywords": "bls box least squares periodogram",
+    "related": [
+      "C03",
+      "C04"
+    ],
+    "view": "periodic",
+    "anchor": "spectrum"
+  },
+  "C02": {
+    "name": "Search with transit templates",
+    "level": "Standard",
+    "command": "templates",
+    "action": "Compare exposure-integrated shapes across the template grid.",
+    "keywords": "tls template transit least squares",
+    "related": [
+      "C06",
+      "D06"
+    ],
+    "view": "transit",
+    "anchor": "pick"
+  },
+  "C03": {
+    "name": "Choose a defensible search grid",
+    "level": "Standard",
+    "command": "periodic",
+    "action": "Check accumulated timing drift over the full observing baseline.",
+    "keywords": "frequency spacing grid drift",
+    "related": [
+      "C01",
+      "H03"
+    ],
+    "view": "periodic",
+    "anchor": "openGrid"
+  },
+  "C04": {
+    "name": "Fold and inspect a signal",
+    "level": "Standard",
+    "command": "periodic",
+    "action": "Trace a phase bin back to its original timestamps and exposures.",
+    "keywords": "phase folded curve",
+    "related": [
+      "J01",
+      "J03"
+    ],
+    "view": "periodic",
+    "anchor": "fold"
+  },
+  "C05": {
+    "name": "Resolve harmonics",
+    "level": "Standard",
+    "command": "periodic",
+    "action": "Inspect predicted events at half and twice the period against actual coverage.",
+    "keywords": "half double harmonic alias",
+    "related": [
+      "A12",
+      "H10"
+    ],
+    "view": "periodic",
+    "anchor": "aliases"
+  },
+  "C06": {
+    "name": "Find additional planets",
+    "level": "Standard",
+    "command": "templates",
+    "action": "Compare overlapping candidates with a joint model and independent later data.",
+    "keywords": "multiple planets second transit subtraction",
+    "related": [
+      "C12",
+      "E08"
+    ],
+    "view": "transit",
+    "anchor": "overlap"
+  },
+  "C07": {
+    "name": "Detect isolated events",
+    "level": "Standard",
+    "command": "sparse",
+    "action": "Inspect a single event locally without imposing a repeating clock.",
+    "keywords": "single transit monotransit lone dip",
+    "related": [
+      "C08",
+      "C14"
+    ],
+    "view": "sparse",
+    "anchor": "event"
+  },
+  "C08": {
+    "name": "Connect two distant events",
+    "level": "Conditional",
+    "command": "sparse",
+    "action": "Enumerate possible cycle counts and inspect intervening gaps.",
+    "keywords": "duotransit pair aliases cycles",
+    "related": [
+      "H10",
+      "A12"
+    ],
+    "view": "sparse",
+    "anchor": "connection"
+  },
+  "C09": {
+    "name": "Allow transit timing variations",
+    "level": "Standard",
+    "command": "sparse",
+    "action": "Compare a regular clock with constrained shifts and inspect control fits.",
+    "keywords": "ttv timing offsets",
+    "related": [
+      "L01",
+      "E08"
+    ],
+    "view": "sparse",
+    "anchor": "timing"
+  },
+  "C10": {
+    "name": "Rescue long or truncated dips",
+    "level": "Standard",
+    "command": "sparse",
+    "action": "Check the observed edges against a ramp or segment boundary.",
+    "keywords": "partial ingress long event ramp",
+    "related": [
+      "B02",
+      "D03"
+    ],
+    "view": "sparse",
+    "anchor": "extent"
+  },
+  "C11": {
+    "name": "Recover ultra-short orbits",
+    "level": "Standard",
+    "command": "templates",
+    "action": "Inspect the exposure response for a transit shorter than a cadence.",
+    "keywords": "usp ultra short period",
+    "related": [
+      "D06",
+      "C05"
+    ],
+    "view": "transit",
+    "anchor": "sample"
+  },
+  "C12": {
+    "name": "Link weak evidence across seasons",
+    "level": "Conditional",
+    "command": "templates",
+    "action": "Freeze an early fit before testing a later visit. Missing data cannot validate it.",
+    "keywords": "stack weak visits coherently",
+    "related": [
+      "A11",
+      "K02"
+    ],
+    "view": "transit",
+    "anchor": "prediction"
+  },
+  "C13": {
+    "name": "Map recurrent nuisance peaks",
+    "level": "Conditional",
+    "command": "signals",
+    "action": "Locate recurring peaks across independent detector groups.",
+    "keywords": "systematics detector nuisance periods",
+    "related": [
+      "E07",
+      "M04"
+    ],
+    "view": "signals",
+    "anchor": "peak"
+  },
+  "C14": {
+    "name": "Propose events without folding",
+    "level": "Experimental",
+    "command": "events.find",
+    "action": "Compare proposed individual events and box controls before fitting a clock.",
+    "keywords": "unfolded detection neural single event",
+    "related": [
+      "C07",
+      "G13"
+    ],
+    "view": "events",
+    "anchor": "lanes"
+  },
+  "D01": {
+    "name": "Measure the repeating orbit",
+    "level": "Conditional",
+    "command": "measure",
+    "action": "Check cycle assignments and timing residuals before extrapolating.",
+    "keywords": "ephemeris t0 epoch period",
+    "related": [
+      "D03",
+      "K01"
+    ],
+    "view": "contacts",
+    "anchor": "period"
+  },
+  "D02": {
+    "name": "Measure transit depth",
+    "level": "Standard",
+    "command": "measure",
+    "action": "Compare individual losses and pooled depth. A search amplitude can differ from physical depth.",
+    "keywords": "depth ppm dilution",
+    "related": [
+      "F03",
+      "H05"
+    ],
+    "view": "contacts",
+    "anchor": "pool"
+  },
+  "D03": {
+    "name": "Measure contact times",
+    "level": "Standard",
+    "command": "measure",
+    "action": "Inspect fitted contact locations and unresolved edges.",
+    "keywords": "duration ingress egress contacts",
+    "related": [
+      "D06",
+      "D12"
+    ],
+    "view": "contacts",
+    "anchor": "review"
+  },
+  "D04": {
+    "name": "Fit a physical transit",
+    "level": "Standard",
+    "command": "physical",
+    "action": "Compare integrated transit geometry with measured flux under the chosen host.",
+    "keywords": "transit model impact parameter",
+    "related": [
+      "D05",
+      "D09"
+    ],
+    "view": "physical",
+    "anchor": "fit"
+  },
+  "D05": {
+    "name": "Compare limb-darkening assumptions",
+    "level": "Conditional",
+    "command": "physical",
+    "action": "Change the stellar brightness law and inspect the radius trade-off.",
+    "keywords": "limb darkening coefficients",
+    "related": [
+      "D04",
+      "D07"
+    ],
+    "view": "physical",
+    "anchor": "law"
+  },
+  "D06": {
+    "name": "Integrate across exposures",
+    "level": "Standard",
+    "command": "measure",
+    "action": "Compare the fitted edge to the measurement averaged over the exposure.",
+    "keywords": "finite exposure smearing cadence",
+    "related": [
+      "C11",
+      "D03"
+    ],
+    "view": "contacts",
+    "anchor": "profile"
+  },
+  "D07": {
+    "name": "Estimate absolute radius",
+    "level": "Conditional",
+    "command": "physical",
+    "action": "Propagate stellar radius and dilution uncertainty through the radius ratio.",
+    "keywords": "earth radii planet size",
+    "related": [
+      "A10",
+      "F12"
+    ],
+    "view": "physical",
+    "anchor": "openOrbit"
+  },
+  "D08": {
+    "name": "Infer orbital scale",
+    "level": "Conditional",
+    "command": "physical",
+    "action": "Inspect the physical scale and the assumptions needed for a detached orbit.",
+    "keywords": "semi major axis distance kepler",
+    "related": [
+      "D09",
+      "D13"
+    ],
+    "view": "physical",
+    "anchor": "openOrbit"
+  },
+  "D09": {
+    "name": "Check stellar density",
+    "level": "Conditional",
+    "command": "physical",
+    "action": "Compare transit and external stellar density under the adopted orbit.",
+    "keywords": "density rho stellar consistency",
+    "related": [
+      "A10",
+      "D10"
+    ],
+    "view": "physical",
+    "anchor": "openSpeed"
+  },
+  "D10": {
+    "name": "Constrain eccentric motion",
+    "level": "Experimental",
+    "command": "physical",
+    "action": "Inspect the allowed speed and eccentricity region. Multiple orientations may fit.",
+    "keywords": "photoeccentric eccentricity",
+    "related": [
+      "D09",
+      "K11"
+    ],
+    "view": "physical",
+    "anchor": "openSpeed"
+  },
+  "D11": {
+    "name": "Fit multiple events together",
+    "level": "Conditional",
+    "command": "physical",
+    "action": "Compare a shared fit with the event withheld from estimation.",
+    "keywords": "joint fit multiple transits",
+    "related": [
+      "L03",
+      "E08"
+    ],
+    "view": "physical",
+    "anchor": "cycle"
+  },
+  "D12": {
+    "name": "Measure shape asymmetry",
+    "level": "Standard",
+    "command": "measure",
+    "action": "Compare reflected profiles and check whether cadence alone produces the skew.",
+    "keywords": "asymmetry mirror skew",
+    "related": [
+      "B09",
+      "L06"
+    ],
+    "view": "contacts",
+    "anchor": "shape"
+  },
+  "D13": {
+    "name": "Compare incident energy",
+    "level": "Conditional",
+    "command": "physical",
+    "action": "Inspect incident energy under different stellar and orbital assumptions.",
+    "keywords": "temperature insolation energy",
+    "related": [
+      "D08",
+      "A10"
+    ],
+    "view": "physical",
+    "anchor": "openOrbit"
+  },
+  "D14": {
+    "name": "Estimate transit geometry bias",
+    "level": "Conditional",
+    "command": "physical",
+    "action": "Account for orientation before interpreting the number of observed transits.",
+    "keywords": "inclination transit probability bias",
+    "related": [
+      "L12",
+      "I08"
+    ],
+    "view": "physical",
+    "anchor": "openDepth"
+  },
+  "E01": {
+    "name": "Distinguish no event from no answer",
+    "level": "Standard",
+    "command": "periodic",
+    "action": "Separate a negative search from a failed run or missing coverage.",
+    "keywords": "null inconclusive no answer failed search",
+    "related": [
+      "A12",
+      "M01"
+    ],
+    "view": "periodic",
+    "anchor": "state"
+  },
+  "E02": {
+    "name": "Assess a stellar eclipse",
+    "level": "Standard",
+    "command": "vet",
+    "action": "Compare a diluted stellar eclipse with the observed contacts.",
+    "keywords": "eclipsing binary grazing eb",
+    "related": [
+      "F04",
+      "D09"
+    ],
+    "view": "vet",
+    "anchor": "hosts"
+  },
+  "E03": {
+    "name": "Compare odd and even events",
+    "level": "Conditional",
+    "command": "vet",
+    "action": "Check alternating losses without renumbering missing cycles.",
+    "keywords": "odd even alternating depths",
+    "related": [
+      "C05",
+      "L08"
+    ],
+    "view": "vet",
+    "anchor": "parity"
+  },
+  "E04": {
+    "name": "Look for the secondary eclipse",
+    "level": "Standard",
+    "command": "vet",
+    "action": "Search away from the main dip, including phases displaced from one half.",
+    "keywords": "occultation secondary eclipse",
+    "related": [
+      "L05",
+      "L08"
+    ],
+    "view": "vet",
+    "anchor": "other"
+  },
+  "E05": {
+    "name": "Test variability against a transit",
+    "level": "Standard",
+    "command": "vet",
+    "action": "Compare held-out predictions from a transit and a variability model.",
+    "keywords": "variable star rotational variability",
+    "related": [
+      "B10",
+      "E06"
+    ],
+    "view": "vet",
+    "anchor": "waves"
+  },
+  "E06": {
+    "name": "Flag spot-driven signals",
+    "level": "Standard",
+    "command": "vet",
+    "action": "Inspect a spot-like alternative against independent cycles.",
+    "keywords": "spots activity modulation",
+    "related": [
+      "L09",
+      "B10"
+    ],
+    "view": "vet",
+    "anchor": "test"
+  },
+  "E07": {
+    "name": "Flag instrument effects",
+    "level": "Standard",
+    "command": "signals",
+    "action": "Compare timing with detector warnings and exact quality bits.",
+    "keywords": "instrument artifacts systematic quality flags",
+    "related": [
+      "B05",
+      "C13"
+    ],
+    "view": "signals",
+    "anchor": "det"
+  },
+  "E08": {
+    "name": "Check event independence",
+    "level": "Conditional",
+    "command": "vet",
+    "action": "Omit one event and compare the lost support with its expected contribution.",
+    "keywords": "leave one out independent events",
+    "related": [
+      "D11",
+      "C09"
+    ],
+    "view": "vet",
+    "anchor": "events"
+  },
+  "E09": {
+    "name": "Check phase uniqueness",
+    "level": "Standard",
+    "command": "vet",
+    "action": "Inspect other phases under the same search and width assumptions.",
+    "keywords": "phase uniqueness other peaks",
+    "related": [
+      "E04",
+      "H03"
+    ],
+    "view": "vet",
+    "anchor": "width"
+  },
+  "E10": {
+    "name": "Compare possible companion classes",
+    "level": "Conditional",
+    "command": "vet",
+    "action": "Keep overlapping physical classes visible when the data cannot separate them.",
+    "keywords": "companion brown dwarf planet classes",
+    "related": [
+      "F12",
+      "K10"
+    ],
+    "view": "vet",
+    "anchor": "hosts"
+  },
+  "E11": {
+    "name": "Match known events",
+    "level": "Conditional",
+    "command": "signals",
+    "action": "Choose Clocks. Check nearby catalogue clocks including aliases and spatial separation.",
+    "keywords": "ephemeris match known toi neighbours",
+    "related": [
+      "M04",
+      "A07"
+    ],
+    "view": "signals",
+    "anchor": "pairs"
+  },
+  "E12": {
+    "name": "Test moving objects",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Compare a moving track with the timing and position of the dip.",
+    "keywords": "asteroid moving object comet",
+    "related": [
+      "F06",
+      "E07"
+    ],
+    "view": "pixels",
+    "anchor": "trail"
+  },
+  "E13": {
+    "name": "List disconfirming evidence",
+    "level": "Standard",
+    "command": "vet",
+    "action": "Inspect contradictions and checks with insufficient data before accepting a candidate.",
+    "keywords": "counterevidence veto warnings",
+    "related": [
+      "M08",
+      "K07"
+    ],
+    "view": "vet",
+    "anchor": "story"
+  },
+  "F01": {
+    "name": "Screen for blending",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Inspect nearby sources inside the aperture and account for unlisted light.",
+    "keywords": "blend crowding contaminant",
+    "related": [
+      "F03",
+      "F04"
+    ],
+    "view": "pixels",
+    "anchor": "star"
+  },
+  "F02": {
+    "name": "Overlay the star field",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Check sky registration and pointing shifts across frames.",
+    "keywords": "wcs overlay coordinates aperture",
+    "related": [
+      "F05",
+      "F06"
+    ],
+    "view": "pixels",
+    "anchor": "sky"
+  },
+  "F03": {
+    "name": "Estimate light fractions",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Relate each star’s aperture contribution to the observed loss.",
+    "keywords": "dilution light fractions",
+    "related": [
+      "F04",
+      "D02"
+    ],
+    "view": "pixels",
+    "anchor": "fraction"
+  },
+  "F04": {
+    "name": "Bound the required eclipse",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Test whether the proposed source could supply enough light even in a total eclipse.",
+    "keywords": "minimum eclipse depth flux budget",
+    "related": [
+      "F10",
+      "E02"
+    ],
+    "view": "pixels",
+    "anchor": "claim"
+  },
+  "F05": {
+    "name": "Compare aperture choices",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Compare the same event through alternative pixel masks.",
+    "keywords": "aperture mask photometry",
+    "related": [
+      "F11",
+      "B06"
+    ],
+    "view": "pixels",
+    "anchor": "mask"
+  },
+  "F06": {
+    "name": "Image the missing light",
+    "level": "Conditional",
+    "command": "localize",
+    "action": "Inspect the difference image and its position relative to candidate hosts.",
+    "keywords": "difference image centroid subtraction",
+    "related": [
+      "F07",
+      "F10"
+    ],
+    "view": "localize",
+    "anchor": "layer"
+  },
+  "F07": {
+    "name": "Track motion of the light centre",
+    "level": "Conditional",
+    "command": "localize",
+    "action": "Compare measured movement with the pointing control.",
+    "keywords": "centroid shift photocentre",
+    "related": [
+      "B06",
+      "F06"
+    ],
+    "view": "localize",
+    "anchor": "centroid"
+  },
+  "F08": {
+    "name": "Extract blended stars together",
+    "level": "Conditional",
+    "command": "localize",
+    "action": "Inspect joint light curves and leakage between nearby stars.",
+    "keywords": "deblend prf extraction",
+    "related": [
+      "F09",
+      "F03"
+    ],
+    "view": "localize",
+    "anchor": "joint"
+  },
+  "F09": {
+    "name": "Locate periodic variability",
+    "level": "Conditional",
+    "command": "localize",
+    "action": "Compare the position of periodic variability with the eclipse.",
+    "keywords": "variable source modulation",
+    "related": [
+      "F08",
+      "E05"
+    ],
+    "view": "localize",
+    "anchor": "quality"
+  },
+  "F10": {
+    "name": "Keep an unseen-host option",
+    "level": "Conditional",
+    "command": "localize",
+    "action": "Retain an unlisted source when the measured position cannot identify a star.",
+    "keywords": "missing unknown unresolved host",
+    "related": [
+      "H08",
+      "M08"
+    ],
+    "view": "localize",
+    "anchor": "verdict"
+  },
+  "F11": {
+    "name": "Use changing sectors as a test",
+    "level": "Experimental",
+    "command": "challenge",
+    "action": "Compare predicted losses across apertures before opening the later visit.",
+    "keywords": "changed aperture sectors different masks",
+    "related": [
+      "M02",
+      "F05"
+    ],
+    "view": "challenge",
+    "anchor": "plan"
+  },
+  "F12": {
+    "name": "Compare the consequences of host choice",
+    "level": "Conditional",
+    "command": "localize",
+    "action": "Recompute the companion interpretation for a different host.",
+    "keywords": "host ambiguity radius",
+    "related": [
+      "D07",
+      "E10"
+    ],
+    "view": "localize",
+    "anchor": "host"
+  },
+  "F13": {
+    "name": "Use resolved ground surveys",
+    "level": "Conditional",
+    "command": "localize",
+    "action": "Check temporal coverage and band before excluding a resolved neighbour.",
+    "keywords": "ground based resolved photometry",
+    "related": [
+      "K08",
+      "F02"
+    ],
+    "view": "localize",
+    "anchor": "survey"
+  },
+  "G01": {
+    "name": "Train a morphology classifier",
+    "level": "Conditional",
+    "command": "classify.fit",
+    "action": "Fit only on the training partition. For portable training start with missing-light training prepare.",
+    "keywords": "train classifier morphology",
+    "related": [
+      "G02",
+      "I03"
+    ]
+  },
+  "G02": {
+    "name": "Classify unseen signals",
+    "level": "Conditional",
+    "command": "classify.score",
+    "action": "Score held-out signals without providing their labels to the fit.",
+    "keywords": "inference predict unseen",
+    "related": [
+      "H07",
+      "G10"
+    ],
+    "view": "classify",
+    "anchor": "signal"
+  },
+  "G03": {
+    "name": "Separate cause from location",
+    "level": "Conditional",
+    "command": "classify.score",
+    "action": "Compare cause and location separately. A planet-like shape can originate off target.",
+    "keywords": "cause location neighbour class",
+    "related": [
+      "F06",
+      "E10"
+    ],
+    "view": "classify",
+    "anchor": "task"
+  },
+  "G04": {
+    "name": "Compare local and full-orbit views",
+    "level": "Conditional",
+    "command": "views.score",
+    "action": "Compare local event shapes with full-orbit context under the same split.",
+    "keywords": "local global phase views",
+    "related": [
+      "G05",
+      "I15"
+    ],
+    "view": "orbital",
+    "anchor": "product"
+  },
+  "G05": {
+    "name": "Combine physical diagnostics",
+    "level": "Conditional",
+    "command": "views.score",
+    "action": "Inspect how physical diagnostics and their absence affect model scores.",
+    "keywords": "features missing diagnostics fusion",
+    "related": [
+      "G04",
+      "G08"
+    ],
+    "view": "orbital",
+    "anchor": "condition"
+  },
+  "G06": {
+    "name": "Transfer between missions",
+    "level": "Conditional",
+    "command": "views.score",
+    "action": "Compare a frozen encoder on disjoint mission groups.",
+    "keywords": "kepler tess transfer learning",
+    "related": [
+      "I13",
+      "G07"
+    ],
+    "view": "orbital",
+    "anchor": "contrast"
+  },
+  "G07": {
+    "name": "Learn from unlabelled stars",
+    "level": "Experimental",
+    "command": "views.fit",
+    "action": "Learn from masked samples. Evaluate the resulting model separately with views score.",
+    "keywords": "self supervised pretraining unlabeled",
+    "related": [
+      "G06",
+      "G04"
+    ],
+    "view": "orbital",
+    "anchor": "method"
+  },
+  "G08": {
+    "name": "Retrieve comparable cases",
+    "level": "Conditional",
+    "command": "replay.freeze",
+    "action": "Check whether the comparison cases were eligible at the decision date.",
+    "keywords": "nearest analogue similar cases",
+    "related": [
+      "G09",
+      "G10"
+    ],
+    "view": "replay",
+    "anchor": "matched"
+  },
+  "G09": {
+    "name": "Explain a score change",
+    "level": "Conditional",
+    "command": "replay.freeze",
+    "action": "Inspect score drivers and their covariance before assigning a cause.",
+    "keywords": "explainability attribution",
+    "related": [
+      "G14",
+      "G08"
+    ],
+    "view": "replay",
+    "anchor": "drivers"
+  },
+  "G10": {
+    "name": "Detect unfamiliar inputs",
+    "level": "Conditional",
+    "command": "replay.freeze",
+    "action": "Inspect reconstruction errors and missing context for unfamiliar inputs.",
+    "keywords": "out of distribution ood novelty",
+    "related": [
+      "I13",
+      "G14"
+    ],
+    "view": "replay",
+    "anchor": "gaps"
+  },
+  "G11": {
+    "name": "Ask for expert labels efficiently",
+    "level": "Conditional",
+    "command": "review.plan",
+    "action": "In the coordinator report, choose Sample & response. Reserve an independent random sample before targeting uncertain cases.",
+    "keywords": "active learning expert random labels",
+    "related": [
+      "J06",
+      "I03"
+    ],
+    "view": "review",
+    "anchor": "bias"
+  },
+  "G12": {
+    "name": "Control rare-class mistakes",
+    "level": "Conditional",
+    "command": "classify.score",
+    "action": "Compare class mix at a fixed review capacity.",
+    "keywords": "imbalanced rare classes precision recall",
+    "related": [
+      "H12",
+      "I11"
+    ],
+    "view": "classify",
+    "anchor": "arm"
+  },
+  "G13": {
+    "name": "Infer a distribution of transit parameters",
+    "level": "Experimental",
+    "command": "events.find",
+    "action": "Inspect support and the physical fallback. Transfer to unfamiliar data is experimental.",
+    "keywords": "posterior single transit parameters",
+    "related": [
+      "H05",
+      "C07"
+    ],
+    "view": "events",
+    "anchor": "detail"
+  },
+  "G14": {
+    "name": "Expose model disagreement",
+    "level": "Conditional",
+    "command": "replay.freeze",
+    "action": "Look for ranking reversals and cases where additional evidence matters.",
+    "keywords": "model disagreement ensemble",
+    "related": [
+      "M05",
+      "G09"
+    ],
+    "view": "replay",
+    "anchor": "verdict"
+  },
+  "H01": {
+    "name": "Report signal-to-noise ratio",
+    "level": "Standard",
+    "command": "measure",
+    "action": "Inspect fitted signal strength and correlated residuals before interpreting a score.",
+    "keywords": "snr s n signal noise significance",
+    "related": [
+      "B08",
+      "H02"
+    ],
+    "view": "contacts",
+    "anchor": "signal"
+  },
+  "H02": {
+    "name": "Model correlated uncertainty",
+    "level": "Standard",
+    "command": "reliability.fit",
+    "action": "Compare correlated and independent errors for the same measurements.",
+    "keywords": "covariance red noise uncertainties",
+    "related": [
+      "B07",
+      "H05"
+    ],
+    "view": "reliability",
+    "anchor": "lens"
+  },
+  "H03": {
+    "name": "Measure search false alarms",
+    "level": "Conditional",
+    "command": "reliability.search",
+    "action": "Rank against full searches on controls. A fixed threshold can fail badly in correlated noise.",
+    "keywords": "false alarm probability fap null significance",
+    "related": [
+      "H04",
+      "B13"
+    ],
+    "view": "reliability",
+    "anchor": "metric"
+  },
+  "H04": {
+    "name": "Budget survey false alarms",
+    "level": "Conditional",
+    "command": "recovery",
+    "action": "Compare complete survey replicas at the proposed alert budget.",
+    "keywords": "survey family false discoveries",
+    "related": [
+      "H03",
+      "H12"
+    ],
+    "view": "recovery",
+    "anchor": "budget"
+  },
+  "H05": {
+    "name": "Give intervals on measurements",
+    "level": "Standard",
+    "command": "reliability.fit",
+    "action": "Check joint coverage under alternative models. Fitted amplitudes can understate depth uncertainty.",
+    "keywords": "confidence interval uncertainty coverage",
+    "related": [
+      "D02",
+      "H02"
+    ],
+    "view": "reliability",
+    "anchor": "choice"
+  },
+  "H06": {
+    "name": "Inspect fit reliability",
+    "level": "Standard",
+    "command": "reliability.fit",
+    "action": "Check model mismatch and weak parameter support before quoting errors.",
+    "keywords": "fit reliability residuals",
+    "related": [
+      "J05",
+      "H09"
+    ],
+    "view": "reliability",
+    "anchor": "review"
+  },
+  "H07": {
+    "name": "Calibrate class probabilities",
+    "level": "Conditional",
+    "command": "classify.score",
+    "action": "Inspect reliability bins on independent groups. Calibration can fail under distribution shift.",
+    "keywords": "calibrate brier probability",
+    "related": [
+      "I11",
+      "I13"
+    ],
+    "view": "classify",
+    "anchor": "brier"
+  },
+  "H08": {
+    "name": "Estimate astrophysical false positives",
+    "level": "Conditional",
+    "command": "challenge",
+    "action": "Compare support among modelled hosts. Withhold identification when an omitted source remains feasible.",
+    "keywords": "fpp astrophysical false positives priors",
+    "related": [
+      "F10",
+      "M08"
+    ],
+    "view": "challenge",
+    "anchor": "status"
+  },
+  "H09": {
+    "name": "Challenge the priors",
+    "level": "Conditional",
+    "command": "reliability.fit",
+    "action": "Compare inferences under different prior assumptions.",
+    "keywords": "prior sensitivity",
+    "related": [
+      "H11",
+      "F12"
+    ],
+    "view": "reliability",
+    "anchor": "analysis"
+  },
+  "H10": {
+    "name": "Account for competing periods",
+    "level": "Standard",
+    "command": "sparse",
+    "action": "Inspect distinct period families and the observations that could separate them.",
+    "keywords": "multimodal competing periods aliases",
+    "related": [
+      "C08",
+      "C05"
+    ],
+    "view": "sparse",
+    "anchor": "family"
+  },
+  "H11": {
+    "name": "Show the uncertainty budget",
+    "level": "Conditional",
+    "command": "reliability.fit",
+    "action": "Compare uncertainty contributions while retaining correlations.",
+    "keywords": "error budget covariance",
+    "related": [
+      "H09",
+      "D07"
+    ],
+    "view": "reliability",
+    "anchor": "scale"
+  },
+  "H12": {
+    "name": "Set a review threshold by workload",
+    "level": "Conditional",
+    "command": "survey.assess",
+    "action": "Set the review budget without splitting ties or treating unknown labels as negatives.",
+    "keywords": "triage capacity workload threshold",
+    "related": [
+      "G12",
+      "N04"
+    ],
+    "view": "survey_review",
+    "anchor": "budget"
+  },
+  "I01": {
+    "name": "Build a reference collection",
+    "level": "Standard",
+    "command": "reference.import-toi",
+    "action": "Preserve the extraction date, source and multiple signals per target.",
+    "keywords": "toi catalogue labels truth",
+    "related": [
+      "I02",
+      "I03"
+    ]
+  },
+  "I02": {
+    "name": "Resolve conflicting labels",
+    "level": "Standard",
+    "command": "reference.compare",
+    "action": "Compare reference policies and count cases lost to conflicting evidence.",
+    "keywords": "conflicting labels disputed truth",
+    "related": [
+      "I01",
+      "I14"
+    ]
+  },
+  "I03": {
+    "name": "Separate learning and blind tests",
+    "level": "Standard",
+    "command": "reference.split",
+    "action": "Separate dependent stars, neighbours and derived samples before fitting.",
+    "keywords": "data leakage train validation test split",
+    "related": [
+      "I14",
+      "G01"
+    ]
+  },
+  "I04": {
+    "name": "Inject transits into real noise",
+    "level": "Standard",
+    "command": "trials.prepare",
+    "action": "Retain the unmodified observation to test for a pre-existing match.",
+    "keywords": "injection recovery transit simulation",
+    "related": [
+      "I07",
+      "I15"
+    ]
+  },
+  "I05": {
+    "name": "Inject eclipses into pixels",
+    "level": "Experimental",
+    "command": "recovery",
+    "action": "Plant a flux loss at the proposed host before extraction and selection.",
+    "keywords": "pixel injection eclipse",
+    "related": [
+      "I08",
+      "F06"
+    ],
+    "view": "recovery",
+    "anchor": "draw"
+  },
+  "I06": {
+    "name": "Make matched impostor pairs",
+    "level": "Standard",
+    "command": "trials.prepare",
+    "action": "Match observed depth while changing the physical origin.",
+    "keywords": "impostor matched pair false positive",
+    "related": [
+      "E02",
+      "I04"
+    ]
+  },
+  "I07": {
+    "name": "Compare null populations",
+    "level": "Standard",
+    "command": "trials.prepare",
+    "action": "Inspect gaps and residual correlation before trusting a control population.",
+    "keywords": "null populations controls negative",
+    "related": [
+      "H03",
+      "I15"
+    ]
+  },
+  "I08": {
+    "name": "Map detection completeness",
+    "level": "Standard",
+    "command": "recovery",
+    "action": "Read trial counts alongside recovery fraction. Untested cells have no estimate.",
+    "keywords": "completeness recovery map sensitivity",
+    "related": [
+      "I09",
+      "M01"
+    ],
+    "view": "recovery",
+    "anchor": "map"
+  },
+  "I09": {
+    "name": "Attribute missed detections",
+    "level": "Standard",
+    "command": "recovery",
+    "action": "Trace one planted event through extraction, search and selection.",
+    "keywords": "lost trial why missed injection loss",
+    "related": [
+      "A08",
+      "M01"
+    ],
+    "view": "recovery",
+    "anchor": "trace"
+  },
+  "I10": {
+    "name": "Score blind detection",
+    "level": "Conditional",
+    "command": "reliability.score",
+    "action": "Match events one to one and disclose tied assignments and aliases.",
+    "keywords": "blind detection assignment matches",
+    "related": [
+      "I12",
+      "C05"
+    ],
+    "view": "reliability",
+    "anchor": "review"
+  },
+  "I11": {
+    "name": "Score class decisions",
+    "level": "Conditional",
+    "command": "classify.score",
+    "action": "Measure class errors and the cost of abstaining at the chosen threshold.",
+    "keywords": "confusion matrix precision recall",
+    "related": [
+      "H07",
+      "G12"
+    ],
+    "view": "classify",
+    "anchor": "matrix"
+  },
+  "I12": {
+    "name": "Score parameter estimates",
+    "level": "Conditional",
+    "command": "reliability.score",
+    "action": "Compare estimates with injected truth and include misses in joint coverage.",
+    "keywords": "parameter bias errors accuracy",
+    "related": [
+      "H05",
+      "D02"
+    ],
+    "view": "reliability",
+    "anchor": "facts"
+  },
+  "I13": {
+    "name": "Audit changes of domain",
+    "level": "Conditional",
+    "command": "replay.reveal",
+    "action": "Compare outcomes across domains without pooling dependent reductions.",
+    "keywords": "domain shift distribution change",
+    "related": [
+      "G06",
+      "H07"
+    ],
+    "view": "replay",
+    "anchor": "domain"
+  },
+  "I14": {
+    "name": "Run a historical blind replay",
+    "level": "Conditional",
+    "command": "replay.reveal",
+    "action": "Join later labels only after freezing earlier scores. Retrospective agreement is a proxy.",
+    "keywords": "retrospective historical replay",
+    "related": [
+      "I03",
+      "M05"
+    ],
+    "view": "replay",
+    "anchor": "clock"
+  },
+  "I15": {
+    "name": "Run paired method trials",
+    "level": "Standard",
+    "command": "trials.compare",
+    "action": "Compare searches on the same systems and review budget.",
+    "keywords": "paired benchmark compare methods",
+    "related": [
+      "I04",
+      "I10"
+    ]
+  },
+  "J01": {
+    "name": "Inspect a linked light curve",
+    "level": "Standard",
+    "command": "investigate",
+    "action": "Follow the same cadence across original time and folded phase.",
+    "keywords": "light curve sample original exposure",
+    "related": [
+      "C04",
+      "J02"
+    ],
+    "view": "linked",
+    "anchor": "views"
+  },
+  "J02": {
+    "name": "Compare individual events",
+    "level": "Standard",
+    "command": "investigate",
+    "action": "Compare aligned events while preserving gaps and the selected sample.",
+    "keywords": "stack individual transits comparison",
+    "related": [
+      "E08",
+      "D11"
+    ],
+    "view": "linked",
+    "anchor": "compare"
+  },
+  "J03": {
+    "name": "Compare period alternatives visually",
+    "level": "Standard",
+    "command": "periodic",
+    "action": "Compare clocks against the same timestamps and missed windows.",
+    "keywords": "period spectrum visual comparison",
+    "related": [
+      "C04",
+      "C05"
+    ],
+    "view": "periodic",
+    "anchor": "aliases"
+  },
+  "J04": {
+    "name": "Link pixels and brightness",
+    "level": "Conditional",
+    "command": "pixels",
+    "action": "Step through exposures and check which pixels contribute to the light curve.",
+    "keywords": "pixel image brightness linked",
+    "related": [
+      "F05",
+      "F07"
+    ],
+    "view": "pixels",
+    "anchor": "cursor"
+  },
+  "J05": {
+    "name": "Review model failures",
+    "level": "Standard",
+    "command": "measure",
+    "action": "Locate the most discrepant exposure and inspect its neighbours.",
+    "keywords": "largest residual bad fit",
+    "related": [
+      "D03",
+      "H06"
+    ],
+    "view": "contacts",
+    "anchor": "largest"
+  },
+  "J06": {
+    "name": "Organize a review queue",
+    "level": "Standard",
+    "command": "review.packet",
+    "action": "Open an assigned packet and keep draft judgements private.",
+    "keywords": "review queue annotations triage",
+    "related": [
+      "J07",
+      "G11"
+    ],
+    "view": "review",
+    "anchor": "cases"
+  },
+  "J07": {
+    "name": "Compare independent reviewers",
+    "level": "Conditional",
+    "command": "review.report",
+    "action": "In the coordinator report, choose Sample & response. Compare paired decisions separately from missing returns.",
+    "keywords": "agreement kappa adjudication",
+    "related": [
+      "J06",
+      "N08"
+    ],
+    "view": "review",
+    "anchor": "bias"
+  },
+  "J08": {
+    "name": "Keep an evidence history",
+    "level": "Standard",
+    "command": "case.note",
+    "action": "Attach a note to the original selection so later edits cannot silently move it.",
+    "keywords": "evidence notes provenance history",
+    "related": [
+      "N05",
+      "J10"
+    ]
+  },
+  "J09": {
+    "name": "Produce the legacy short report",
+    "level": "Standard",
+    "command": "folio.build",
+    "action": "Check the evidence, timing and provenance sheets before printing.",
+    "keywords": "pdf print short report three pages",
+    "related": [
+      "J10",
+      "N09"
+    ],
+    "view": "folio",
+    "anchor": "print"
+  },
+  "J10": {
+    "name": "Export a reusable case",
+    "level": "Standard",
+    "command": "folio.build",
+    "action": "Bundle the measured inputs and check each revision with folio verify after transfer.",
+    "keywords": "export share bundle portable case",
+    "related": [
+      "N05",
+      "J09"
+    ],
+    "view": "folio",
+    "anchor": "history"
+  },
+  "J11": {
+    "name": "Compare two teaching profiles",
+    "level": "Standard",
+    "command": "investigate",
+    "action": "Compare the teaching profiles with the sampled curve and identify the simulation.",
+    "keywords": "profiles teaching exercise",
+    "related": [
+      "J01",
+      "J13"
+    ],
+    "view": "linked",
+    "anchor": "lesson"
+  },
+  "J12": {
+    "name": "Make the evidence accessible",
+    "level": "Standard",
+    "command": "inspect",
+    "action": "Read exact timestamps and flags in a labelled ledger alongside the plotted event.",
+    "keywords": "accessibility table keyboard inspector event sample",
+    "related": [
+      "J01",
+      "A08"
+    ],
+    "view": "inspect",
+    "anchor": "table"
+  },
+  "J13": {
+    "name": "Run blind practice challenges",
+    "level": "Standard",
+    "command": "folio.teach",
+    "action": "Separate practice cases from unopened evaluation data.",
+    "keywords": "lesson practice blind exercise",
+    "related": [
+      "I03",
+      "J11"
+    ],
+    "view": "folio",
+    "anchor": "form"
+  },
+  "K01": {
+    "name": "Forecast transit windows",
+    "level": "Conditional",
+    "command": "night",
+    "action": "Compare event intervals with the baseline needed before and after transit.",
+    "keywords": "ephemeris forecast next transit window",
+    "related": [
+      "K02",
+      "K03"
+    ],
+    "view": "night",
+    "anchor": "visit"
+  },
+  "K02": {
+    "name": "Warn about stale predictions",
+    "level": "Conditional",
+    "command": "night",
+    "action": "Find when timing uncertainty outgrows the observing margin.",
+    "keywords": "stale prediction uncertainty growth",
+    "related": [
+      "D01",
+      "K01"
+    ],
+    "view": "night",
+    "anchor": "clock"
+  },
+  "K03": {
+    "name": "Check observatory visibility",
+    "level": "Conditional",
+    "command": "night",
+    "action": "Check darkness, altitude and Moon limits in the observatory clock.",
+    "keywords": "altitude twilight moon air mass visibility tonight",
+    "related": [
+      "K01",
+      "K04"
+    ],
+    "view": "night",
+    "anchor": "scene"
+  },
+  "K04": {
+    "name": "Estimate achievable precision",
+    "level": "Conditional",
+    "command": "night",
+    "action": "Compare instrument assumptions with the loss the observation must resolve.",
+    "keywords": "precision exposure signal noise",
+    "related": [
+      "K07",
+      "H01"
+    ],
+    "view": "night",
+    "anchor": "noise"
+  },
+  "K05": {
+    "name": "Recover archival events",
+    "level": "Conditional",
+    "command": "follow.archive",
+    "action": "Count planned trials and lost windows alongside any recovered event.",
+    "keywords": "archive past observation",
+    "related": [
+      "A12",
+      "K13"
+    ],
+    "view": "follow",
+    "anchor": "study"
+  },
+  "K06": {
+    "name": "Rank observations by information",
+    "level": "Experimental",
+    "command": "follow.freeze",
+    "action": "Rank proposed observations using the available models and failure channels.",
+    "keywords": "information gain cost telescope",
+    "related": [
+      "M06",
+      "K07"
+    ],
+    "view": "follow",
+    "anchor": "study"
+  },
+  "K07": {
+    "name": "Plan a negative test",
+    "level": "Conditional",
+    "command": "follow.freeze",
+    "action": "Check what a null would rule out at lower sensitivity before scheduling.",
+    "keywords": "negative test non detection",
+    "related": [
+      "K04",
+      "K13"
+    ],
+    "view": "follow",
+    "anchor": "mode"
+  },
+  "K08": {
+    "name": "Compare multiple passbands",
+    "level": "Conditional",
+    "command": "joint",
+    "action": "Compare passbands with the same clock and account for dilution.",
+    "keywords": "multicolor multiband chromatic transit",
+    "related": [
+      "F13",
+      "K09"
+    ],
+    "view": "joint",
+    "anchor": "tabs"
+  },
+  "K09": {
+    "name": "Apply high-resolution imaging limits",
+    "level": "Conditional",
+    "command": "joint",
+    "action": "Apply the contrast limit only within the measured separation range.",
+    "keywords": "contrast curve ao speckle",
+    "related": [
+      "F10",
+      "K08"
+    ],
+    "view": "joint",
+    "anchor": "study"
+  },
+  "K10": {
+    "name": "Interpret spectroscopy",
+    "level": "Conditional",
+    "command": "joint",
+    "action": "Keep spectrograph offsets and gaps in orbital phase visible.",
+    "keywords": "spectroscopy spectra binary",
+    "related": [
+      "K11",
+      "E10"
+    ],
+    "view": "joint",
+    "anchor": "tabs"
+  },
+  "K11": {
+    "name": "Fit radial velocities with transits",
+    "level": "Conditional",
+    "command": "joint",
+    "action": "Fit a shared orbit with separate velocity zero points.",
+    "keywords": "rv radial velocities mass",
+    "related": [
+      "K10",
+      "D10"
+    ],
+    "view": "joint",
+    "anchor": "study"
+  },
+  "K12": {
+    "name": "Combine observers’ timings",
+    "level": "Conditional",
+    "command": "follow.timing",
+    "action": "Predict an independent epoch with observer timing errors included.",
+    "keywords": "observer timings combine epochs",
+    "related": [
+      "L01",
+      "K02"
+    ],
+    "view": "follow",
+    "anchor": "study"
+  },
+  "K13": {
+    "name": "Compare prediction and outcome",
+    "level": "Conditional",
+    "command": "follow.record",
+    "action": "Join the actual return to the frozen forecast and inspect missing outcomes.",
+    "keywords": "prediction outcome compare return",
+    "related": [
+      "M02",
+      "K07"
+    ],
+    "view": "follow",
+    "anchor": "study"
+  },
+  "L01": {
+    "name": "Measure transit timing variations",
+    "level": "Conditional",
+    "command": "dynamics",
+    "action": "Inspect timing residuals on held-out epochs before proposing a perturber.",
+    "keywords": "ttv transit timing variation",
+    "related": [
+      "C09",
+      "K12"
+    ],
+    "view": "dynamics",
+    "anchor": "tabs"
+  },
+  "L02": {
+    "name": "Fit interacting planets",
+    "level": "Experimental",
+    "command": "dynamics",
+    "action": "Compare interacting solutions and inspect stability over the tested interval only.",
+    "keywords": "n body gravity dynamics resonance",
+    "related": [
+      "L01",
+      "D10"
+    ],
+    "view": "dynamics",
+    "anchor": "study"
+  },
+  "L03": {
+    "name": "Track duration and depth changes",
+    "level": "Conditional",
+    "command": "dynamics",
+    "action": "Separate changing contacts from dilution and cadence effects.",
+    "keywords": "tdv duration depth changes",
+    "related": [
+      "D11",
+      "F03"
+    ],
+    "view": "dynamics",
+    "anchor": "tabs"
+  },
+  "L04": {
+    "name": "Search circumbinary transits",
+    "level": "Experimental",
+    "command": "dynamics",
+    "action": "Consider moving hosts and eclipses hidden by the observing window.",
+    "keywords": "circumbinary two stars",
+    "related": [
+      "E02",
+      "C07"
+    ],
+    "view": "dynamics",
+    "anchor": "study"
+  },
+  "L05": {
+    "name": "Study orbital phase curves",
+    "level": "Conditional",
+    "command": "light",
+    "action": "Compare orbital harmonics against rotation and baseline alternatives.",
+    "keywords": "phase curve reflection ellipsoidal",
+    "related": [
+      "E04",
+      "B10"
+    ],
+    "view": "light",
+    "anchor": "tabs"
+  },
+  "L06": {
+    "name": "Flag possible dusty transits",
+    "level": "Experimental",
+    "command": "light",
+    "action": "Inspect recurring asymmetry and sensitivity to baseline removal.",
+    "keywords": "exocomet dust tail asymmetric",
+    "related": [
+      "D12",
+      "B09"
+    ],
+    "view": "light",
+    "anchor": "study"
+  },
+  "L07": {
+    "name": "Stress-test moon or ring interpretations",
+    "level": "Experimental",
+    "command": "light",
+    "action": "Test whether cadence and incomplete windows mimic extra structure.",
+    "keywords": "exomoon rings satellite",
+    "related": [
+      "D06",
+      "E08"
+    ],
+    "view": "light",
+    "anchor": "mode"
+  },
+  "L08": {
+    "name": "Characterize eclipsing binaries",
+    "level": "Standard",
+    "command": "light",
+    "action": "Compare both eclipse depths and the coverage of the predicted partner.",
+    "keywords": "eclipsing binary primary secondary",
+    "related": [
+      "E03",
+      "E04"
+    ],
+    "view": "light",
+    "anchor": "tabs"
+  },
+  "L09": {
+    "name": "Study active stars",
+    "level": "Standard",
+    "command": "variability.inspect",
+    "action": "Choose Rotation & flares. Compare flares and rotation with the event times.",
+    "keywords": "starspots flares active stars",
+    "related": [
+      "B10",
+      "E06"
+    ],
+    "view": "variability",
+    "anchor": "view"
+  },
+  "L10": {
+    "name": "Search for unusual variability",
+    "level": "Standard",
+    "command": "survey.assess",
+    "action": "Choose Signals. Check detector synchrony before treating an unfamiliar pattern as stellar.",
+    "keywords": "anomaly unusual outlier",
+    "related": [
+      "C13",
+      "G10"
+    ],
+    "view": "survey_review",
+    "anchor": "events"
+  },
+  "L11": {
+    "name": "Extend the time baseline across missions",
+    "level": "Conditional",
+    "command": "joint",
+    "action": "Inspect alternative cycle counts between widely separated visits.",
+    "keywords": "missions baseline long clock",
+    "related": [
+      "A11",
+      "H10"
+    ],
+    "view": "joint",
+    "anchor": "tabs"
+  },
+  "L12": {
+    "name": "Estimate occurrence rates",
+    "level": "Experimental",
+    "command": "population",
+    "action": "Use the searched stars, orientation and detection efficiency together.",
+    "keywords": "occurrence frequency planet rate",
+    "related": [
+      "D14",
+      "I08"
+    ],
+    "view": "population",
+    "anchor": "study"
+  },
+  "L13": {
+    "name": "Explore the planet radius distribution",
+    "level": "Experimental",
+    "command": "population",
+    "action": "Compare size migration with a genuine gap under the same selection.",
+    "keywords": "radius gap valley distribution",
+    "related": [
+      "D07",
+      "L12"
+    ],
+    "view": "population",
+    "anchor": "tabs"
+  },
+  "L14": {
+    "name": "Estimate the return of longer observations",
+    "level": "Standard",
+    "command": "population",
+    "action": "Compare paired calendars with identical populations and missed visits.",
+    "keywords": "yield seasons extend survey",
+    "related": [
+      "K03",
+      "A11"
+    ],
+    "view": "population",
+    "anchor": "mode"
+  },
+  "M01": {
+    "name": "Explain a non-detection for one star",
+    "level": "Standard",
+    "command": "recovery",
+    "action": "Inspect a tested cell. Find the trials behind a non-detection and inspect their last successful step.",
+    "keywords": "why did we miss a signal missed planet non detection null result",
+    "related": [
+      "I09",
+      "A08"
+    ],
+    "view": "recovery",
+    "anchor": "cell"
+  },
+  "M02": {
+    "name": "Predict the next aperture before opening it",
+    "level": "Experimental",
+    "command": "challenge",
+    "action": "Save each host forecast before revealing a new aperture.",
+    "keywords": "forecast aperture rival prediction",
+    "related": [
+      "K13",
+      "F11"
+    ],
+    "view": "challenge",
+    "anchor": "prediction"
+  },
+  "M03": {
+    "name": "Find the smallest change that flips a verdict",
+    "level": "Conditional",
+    "command": "challenge",
+    "action": "Locate the smallest tested change in the shared calibration that reverses the verdict.",
+    "keywords": "sensitivity flip reversal threshold",
+    "related": [
+      "H09",
+      "F03"
+    ],
+    "view": "challenge",
+    "anchor": "sweep"
+  },
+  "M04": {
+    "name": "Connect duplicated signals across the sky",
+    "level": "Conditional",
+    "command": "signals",
+    "action": "Compare nearby clocks and check the endpoints of a proposed group.",
+    "keywords": "duplicate shared clocks contamination",
+    "related": [
+      "E11",
+      "C13"
+    ],
+    "view": "signals",
+    "anchor": "links"
+  },
+  "M05": {
+    "name": "Show when more data beat a better model",
+    "level": "Conditional",
+    "command": "replay.reveal",
+    "action": "Compare additional observations and alternative fits on matched cases.",
+    "keywords": "more observations versus model",
+    "related": [
+      "G14",
+      "I14"
+    ],
+    "view": "replay",
+    "anchor": "compare"
+  },
+  "M06": {
+    "name": "Choose the next diagnostic adaptively",
+    "level": "Experimental",
+    "command": "follow.replay",
+    "action": "Replay only outcomes available to the policy and inspect false dismissals.",
+    "keywords": "adaptive choose next observation",
+    "related": [
+      "K06",
+      "K13"
+    ],
+    "view": "follow",
+    "anchor": "study"
+  },
+  "M07": {
+    "name": "Reopen cases when evidence changes",
+    "level": "Conditional",
+    "command": "survey.assess",
+    "action": "Choose Signals. Inspect which changes affect the earlier review and why.",
+    "keywords": "reopen change stale evidence",
+    "related": [
+      "N06",
+      "J06"
+    ],
+    "view": "survey_review",
+    "anchor": "events"
+  },
+  "M08": {
+    "name": "Challenge a claim with a competing simulation",
+    "level": "Conditional",
+    "command": "challenge",
+    "action": "Ask whether another host could explain the same visits, including omitted alternatives.",
+    "keywords": "rival alternative host simulation",
+    "related": [
+      "H08",
+      "F10"
+    ],
+    "view": "challenge",
+    "anchor": "profiles"
+  },
+  "N01": {
+    "name": "Estimate work before a run",
+    "level": "Standard",
+    "command": "jobs.estimate",
+    "action": "Estimate work for the prepared request and compare with measured costs.",
+    "keywords": "time disk memory cost resources estimate",
+    "related": [
+      "N02",
+      "N04"
+    ]
+  },
+  "N02": {
+    "name": "Resume interrupted searches",
+    "level": "Standard",
+    "command": "jobs.run",
+    "action": "Reuse the same request and store to resume unfinished targets.",
+    "keywords": "pause interrupted resume checkpoint restart jobs worker",
+    "related": [
+      "N03",
+      "N05"
+    ]
+  },
+  "N03": {
+    "name": "Reuse expensive products",
+    "level": "Standard",
+    "command": "jobs.status",
+    "action": "Check which computations still match the input and build identity.",
+    "keywords": "cache invalidation reuse fingerprints",
+    "related": [
+      "N02",
+      "N05"
+    ]
+  },
+  "N04": {
+    "name": "Escalate compute selectively",
+    "level": "Conditional",
+    "command": "survey.assess",
+    "action": "Compare saved computation with missed high-priority cases.",
+    "keywords": "fast expensive escalation compute",
+    "related": [
+      "H12",
+      "N01"
+    ],
+    "view": "survey_review",
+    "anchor": "routes"
+  },
+  "N05": {
+    "name": "Record a reproducible run",
+    "level": "Standard",
+    "command": "case.replay",
+    "action": "Replay a saved run and check numerical drift and environment changes.",
+    "keywords": "run reproducible replay seed version",
+    "related": [
+      "J08",
+      "J10"
+    ]
+  },
+  "N06": {
+    "name": "Compare two releases",
+    "level": "Conditional",
+    "command": "survey.assess",
+    "action": "Choose Releases. Separate a revised reduction from a change in the target population.",
+    "keywords": "compare release versions",
+    "related": [
+      "M07",
+      "N07"
+    ],
+    "view": "survey_review",
+    "anchor": "evolution"
+  },
+  "N07": {
+    "name": "Monitor analysis drift",
+    "level": "Conditional",
+    "command": "survey.assess",
+    "action": "Choose Releases. Compare changes in the sample mix with fixed controls.",
+    "keywords": "monitor drift population shift",
+    "related": [
+      "I13",
+      "N06"
+    ],
+    "view": "survey_review",
+    "anchor": "evolution"
+  },
+  "N08": {
+    "name": "Support collaborative reanalysis",
+    "level": "Conditional",
+    "command": "review.attach",
+    "action": "Attach the independent refit without overwriting the initial judgement.",
+    "keywords": "collaboration refit adjudicate",
+    "related": [
+      "J07",
+      "J08"
+    ],
+    "view": "review",
+    "anchor": "resolution"
+  },
+  "N09": {
+    "name": "Interoperate with scientific tools",
+    "level": "Standard",
+    "command": "folio.survey",
+    "action": "Keep units, clocks and masks with the exported scientific tables.",
+    "keywords": "votable interoperability xml export",
+    "related": [
+      "J10",
+      "A04"
+    ]
+  },
+  "N10": {
+    "name": "Watch for new observations",
+    "level": "Conditional",
+    "command": "survey.watch",
+    "action": "Reconcile saved listings after a gap and avoid counting the same arrival twice.",
+    "keywords": "watch monitor new data sector",
+    "related": [
+      "A01",
+      "M07"
+    ]
+  }
+}

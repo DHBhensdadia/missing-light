@@ -25,6 +25,16 @@ Use `missing-light doctor --json` in the activated environment for automation. R
 
 If a library fails, check the active interpreter and run `uv sync --locked` again. For a damaged installation use `uv sync --locked --reinstall`. If SQLite fails, check available temporary storage, permissions and Python's sqlite3 support. Rerun the diagnostic after repairs.
 
+## Find a tool or reopen a report
+
+Create the [offline tool atlas](docs/atlas.md) in a new file.
+
+```sh
+uv run --locked missing-light atlas atlas.html
+```
+
+Open `atlas.html` in a browser. Try the simulated event, search for a task or open a trusted Missing Light HTML report. You can switch between reports and the tool index without reloading an observation. Save any drafts before closing or refreshing the tab.
+
 ## Audit observations
 
 Use the [import guide](docs/ingestion.md) to check competing star identities, inspect clock corrections and explain gaps before creating a case. Try this synthetic night from the checkout.

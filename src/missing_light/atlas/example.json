@@ -1,0 +1,25 @@
+{
+  "target": "Simulated star",
+  "observation": "Synthetic series A",
+  "product": "demonstration",
+  "release": "1",
+  "release_notes": "Synthetic three-band example with flagged and missing flux.",
+  "source_sha256": null,
+  "time_scale": "TDB",
+  "reference_jd": "2457000",
+  "flux_column": "flux",
+  "flux_unit": "electron / s",
+  "samples": [
+    {"row": 0, "cadence": 101, "time": "0.90", "flux": 999, "quality": 0},
+    {"row": 1, "cadence": 102, "time": "0.92", "flux": 1000, "quality": 0},
+    {"row": 2, "cadence": 103, "time": "0.95", "flux": 1001, "quality": 0},
+    {"row": 3, "cadence": 104, "time": "0.985", "flux": 998, "quality": 0},
+    {"row": 4, "cadence": 105, "time": "1.000000000000000001", "flux": 997.5, "quality": 0},
+    {"row": 5, "cadence": 106, "time": "1.01", "flux": 996, "quality": 0},
+    {"row": 6, "cadence": 107, "time": "1.011", "flux": 10, "quality": 8},
+    {"row": 7, "cadence": 108, "time": "1.012", "flux": null, "quality": 0},
+    {"row": 8, "cadence": 109, "time": "1.05", "flux": 999, "quality": 0},
+    {"row": 9, "cadence": 110, "time": "1.07", "flux": 1001, "quality": 0},
+    {"row": 10, "cadence": 111, "time": "1.10", "flux": 1000, "quality": 0}
+  ]
+}

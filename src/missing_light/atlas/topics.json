@@ -1,0 +1,58 @@
+{
+  "A": {
+    "name": "Observations",
+    "question": "What did the telescope record?"
+  },
+  "B": {
+    "name": "Conditioning",
+    "question": "What survives the noise correction?"
+  },
+  "C": {
+    "name": "Signal search",
+    "question": "Which dips belong together?"
+  },
+  "D": {
+    "name": "Measurements",
+    "question": "What can we infer from the transit?"
+  },
+  "E": {
+    "name": "Alternatives",
+    "question": "What else could produce this dip?"
+  },
+  "F": {
+    "name": "Source location",
+    "question": "Which star lost light?"
+  },
+  "G": {
+    "name": "Learning",
+    "question": "What can the model recognise?"
+  },
+  "H": {
+    "name": "Uncertainty",
+    "question": "How strong is the evidence?"
+  },
+  "I": {
+    "name": "Validation",
+    "question": "How often does the method work?"
+  },
+  "J": {
+    "name": "Inspection & review",
+    "question": "How can a colleague check this?"
+  },
+  "K": {
+    "name": "Follow-up",
+    "question": "Which observation would settle it?"
+  },
+  "L": {
+    "name": "Extended science",
+    "question": "What other physics can we test?"
+  },
+  "M": {
+    "name": "Challenges",
+    "question": "What would change the conclusion?"
+  },
+  "N": {
+    "name": "Reproducibility",
+    "question": "Can we repeat the analysis?"
+  }
+}
