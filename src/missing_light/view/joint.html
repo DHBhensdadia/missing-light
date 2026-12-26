@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Missing Light · Joint orbit</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="tools">
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+
+          <button id="reset">Reset view</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >Use the adjacent result.json for the full evidence without
+        scripts.</noscript
+      >
+      <div class="intro">
+        <div>
+          <p class="eyebrow" id="stage"></p>
+          <h1 id="title"></h1>
+          <p class="meta" id="context"></p>
+        </div>
+        <div class="outcome">
+          <p class="meta" id="lead"></p>
+          <p id="verdict" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="controls">
+        <nav id="tabs" class="tools" aria-label="Evidence"></nav>
+        <div class="tools">
+          <label id="assumptions"
+            >Orbit
+            <select id="mode"></select
+          ></label>
+          <label id="selection"
+            >Inspect
+            <select id="select"></select
+          ></label>
+        </div>
+      </div>
+      <div id="study"></div>
+      <details id="origin">
+        <summary>Measurements and receipt</summary>
+        <div id="receipts"></div>
+      </details>
+      <footer>
+        Private analysis · Conditional on the tested orbits and host · No planet
+        confirmation
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
