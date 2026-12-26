@@ -32,17 +32,21 @@ def configure(parser: argparse.ArgumentParser) -> None:
 
 
 def analyze(path: Path, later: list[Path] | None = None, pixels: str | None = None) -> Document:
-    from .challenge_forecast import freeze, score
+    from .challenge_forecast import freeze, matches_previous, score
     from .challenge_inputs import prepare, reveal
 
     raw = read_input(path)
     study = prepare(decode(raw))
     forecast = freeze(study, digest(raw))
     result = None
+    prior = False
     if later:
         saved, visit = later
-        if read_input(saved).strip() != encode(forecast).encode():
-            raise CaseError("Frozen forecast differs from training replay.")
+        submitted = read_input(saved).strip()
+        if submitted != encode(forecast).encode():
+            if not matches_previous(study, forecast, submitted):
+                raise CaseError("Frozen forecast differs from training replay.")
+            prior = True
         if pixels is not None:
             from .challenge_pixels import moments, pixel_visit
 
@@ -53,7 +57,7 @@ def analyze(path: Path, later: list[Path] | None = None, pixels: str | None = No
         else:
             extra = read_input(visit)
             result = score(study, *reveal(study, decode(extra)), digest(extra))
-    return dict(version="challenge/1", forecast=forecast, result=result)
+    return dict(version="challenge/2", forecast=forecast, result=result, legacy_replay=prior)
 
 
 def run(args: argparse.Namespace) -> int:
@@ -100,7 +104,7 @@ def run(args: argparse.Namespace) -> int:
     ) as exc:
         reason = f"Check the host study and installation ({type(exc).__name__})."
     if args.json:
-        print(encode(dict(version="challenge/1", status="failed", reason=reason)))
+        print(encode(dict(version="challenge/2", status="failed", reason=reason)))
     else:
         print("Host comparison failed.", reason, file=sys.stderr)
     return 2
