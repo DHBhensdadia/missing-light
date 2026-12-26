@@ -477,6 +477,31 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("The installed follow-up study lost evidence or replay cases.")
 
+    joint_folder = directory / "joint fit"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/joint_trial.py"), str(joint_folder)],
+        env=env,
+        cwd=directory,
+        check=True,
+    )
+    for label, expectation in [("combined", "conditional"), ("gap", "withheld")]:
+        joint_run = subprocess.run(
+            [command, "joint", label + ".json", label, "--json"],
+            env=env,
+            cwd=joint_folder,
+            check=True,
+            capture_output=True,
+        )
+        joint_record = json.loads(joint_run.stdout)
+        joint_page = (joint_folder / label / "report.html").read_text(encoding="utf-8")
+        if (
+            joint_record["physical"] != expectation
+            or joint_record["solutions"] != 3
+            or "joint-result/1" not in joint_page
+            or "Passbands" not in joint_page
+        ):
+            raise RuntimeError("Installed orbit analysis lost a solution or a mass safeguard.")
+
     physical = directory / "physical transit"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/physical_trial.py"), str(physical)],

@@ -77,6 +77,10 @@ Use the [measurement walkthrough](docs/contacts.md) to refit individual contacts
 
 [Compare follow-up observations](docs/follow.md) with `missing-light follow`. Rank visits by information per hour, preview a quiet return, revisit archival photometry and check observer clocks. Freeze a prediction before recording evidence. Replay competing diagnostic orders to see which candidates they lose.
 
+## Combine independent observations
+
+[Fit an orbit across instruments](docs/joint.md) with `missing-light joint`. Compare cycle counts over a long gap, check passband differences, test which companions could evade imaging and fit measured stellar velocities. Inspect the reasons for withholding a mass or density.
+
 ## Interpret a transit under different stellar assumptions
 
 Use the [physical transit walkthrough](docs/physical.md) to compare full and grazing crossings, trace a residual back to its exposure and see how host choice affects companion size, orbital speed and irradiation. Run `missing-light physical --help` for the offline fit.
