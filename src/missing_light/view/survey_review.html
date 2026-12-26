@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Survey review</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <noscript
+        >Use the saved JSON for a text record. Interactive selection requires
+        JavaScript.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div id="edition" class="eyebrow"></div>
+          <h1>Survey review</h1>
+          <p id="frame" class="meta"></p>
+        </div>
+        <button id="reset">Reset selection</button>
+      </div>
+      <nav aria-label="Investigation">
+        <button id="work">Workload</button><button id="events">Signals</button
+        ><button id="evolution">Releases</button>
+      </nav>
+      <section id="capacity" aria-label="Workload">
+        <div class="spread">
+          <div>
+            <div class="pair">
+              <h2>Review capacity</h2>
+              <label
+                >Fits<select id="mode">
+                  <option value="workload">Selective</option>
+                  <option value="uniform">Uniform</option>
+                </select></label
+              >
+            </div>
+            <div class="caption">
+              <span>Retained</span><span>Missed · dashed</span>
+            </div>
+            <div id="ruler"></div>
+            <label class="range"
+              >Maximum reviews <output id="limit" for="budget"></output
+              ><input id="budget" type="range" min="0" step="1"
+            /></label>
+            <p class="meta" id="basis"></p>
+          </div>
+          <div>
+            <h2>At this threshold</h2>
+            <p id="count" class="reading" aria-live="polite"></p>
+            <dl id="selection"></dl>
+            <div class="row">
+              <button id="showIn">Inspect selected</button
+              ><button id="showOut">Inspect misses</button>
+            </div>
+          </div>
+        </div>
+        <div class="spread">
+          <div>
+            <h2>Compute spent on screening</h2>
+            <div id="routes"></div>
+            <dl id="costs"></dl>
+            <p id="timing" class="meta"></p>
+          </div>
+          <div>
+            <h2>Random audit of rejects</h2>
+            <p id="estimate" class="reading"></p>
+            <p id="uncertainty"></p>
+            <p id="measured"></p>
+            <p class="meta" id="unknown"></p>
+            <div class="row">
+              <button id="showAudit">Audit sample</button
+              ><button id="showHigh">High scores missed</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="signals" hidden aria-label="Signal inspector">
+        <div class="row">
+          <label>Inspect<select id="filter"></select></label>
+          <label>Signal<select id="system"></select></label
+          ><button id="prev">Previous</button><button id="next">Next</button>
+        </div>
+        <p id="status" aria-live="polite"></p>
+        <div id="inspection">
+          <div class="spread">
+            <div>
+              <div class="pair">
+                <h2 id="target"></h2>
+                <span class="meta">Loss in ppm · down</span>
+              </div>
+              <div id="trace"></div>
+              <label class="range"
+                >Profile bin <output id="sample" for="position"></output
+                ><input type="range" id="position" min="0" max="30" value="15"
+              /></label>
+              <p class="meta" id="series"></p>
+            </div>
+            <div>
+              <h2>Shape and timing</h2>
+              <p id="warning"></p>
+              <dl id="diagnostics"></dl>
+              <div id="relatives" class="row"></div>
+            </div>
+          </div>
+          <section id="record">
+            <div class="pair">
+              <h2>Changes to the claim</h2>
+              <span id="reopen"></span>
+            </div>
+            <div id="effects"></div>
+            <p id="joint"></p>
+            <details>
+              <summary>Inputs and acquisition history</summary>
+              <dl id="inputs"></dl>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section id="releases" hidden aria-label="Release comparison">
+        <div class="spread">
+          <div>
+            <h2>Change across releases</h2>
+            <p id="versions"></p>
+            <div id="batches"></div>
+            <p id="distribution" class="meta"></p>
+          </div>
+          <div>
+            <h2>Unchanged controls</h2>
+            <p id="drift" class="reading"></p>
+            <div id="controls"></div>
+            <p id="inference" class="meta"></p>
+          </div>
+        </div>
+        <div class="spread">
+          <div>
+            <h2>Where the population shifted</h2>
+            <div id="mix"></div>
+            <p class="meta">
+              Total variation runs from 0 for identical proportions to 1 for
+              disjoint categories.
+            </p>
+          </div>
+          <div>
+            <h2>Changes to inspect</h2>
+            <p id="membership"></p>
+            <p id="summaryChanges"></p>
+            <div id="links" class="row"></div>
+            <p class="meta">
+              Reopening preserves the earlier review. A lost signal differs from
+              a system absent in this edition.
+            </p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        Experimental screening · scores are descriptive. Neither selection nor
+        novelty validates a planet.
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="dialogTitle">
+      <div class="pair">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" autofocus>Close</button>
+      </div>
+      <div id="notes"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

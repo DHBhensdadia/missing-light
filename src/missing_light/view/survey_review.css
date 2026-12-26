@@ -1,0 +1,268 @@
+.shell {
+  max-width: 76rem;
+}
+.intro > div {
+  max-width: 58rem;
+}
+nav,
+.pair,
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+nav {
+  border-bottom: 1px solid var(--border);
+}
+nav button {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0.5rem;
+  background: none;
+}
+nav button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+.row {
+  margin: 1.15rem 0;
+}
+.pair {
+  justify-content: space-between;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+select {
+  max-width: 100%;
+  color: var(--ink);
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+}
+.spread > div {
+  min-width: 0;
+  padding: 1.7rem 2rem 1.7rem 0;
+}
+.spread > div + div {
+  border-left: 1px solid var(--line);
+  padding: 1.7rem 0 1.7rem 2rem;
+}
+.spread + .spread,
+#record {
+  border-top: 1px solid var(--line);
+}
+.spread p,
+#notes p,
+#record p,
+summary {
+  margin-top: 0.85rem;
+}
+.reading {
+  font: 1.55rem/1.25 var(--title);
+  color: var(--accent);
+}
+svg .grid {
+  stroke: var(--line);
+  fill: none;
+}
+svg .data {
+  stroke: var(--data);
+  stroke-width: 2;
+  fill: none;
+}
+svg .secondary {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  fill: none;
+}
+svg .cursor {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+svg text {
+  fill: var(--dim);
+  font: 14px var(--mono);
+}
+#trace svg,
+#ruler svg {
+  display: block;
+  width: 100%;
+  margin: 0.7rem 0;
+}
+.caption {
+  display: flex;
+  gap: 1.8rem;
+  color: var(--data);
+  font-size: 0.88rem;
+  margin: 1.1rem 0 0.4rem;
+}
+.caption span + span {
+  color: var(--accent);
+}
+.range {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem;
+  margin-top: 1rem;
+}
+output {
+  text-align: right;
+  color: var(--ink);
+  font: 0.9rem var(--mono);
+}
+input[type="range"] {
+  grid-column: span 2;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+#routes {
+  display: flex;
+  gap: 2px;
+  height: 0.85rem;
+  margin-top: 1.5rem;
+}
+#routes div {
+  background: var(--shade);
+}
+#routes .pass {
+  background: var(--data);
+}
+#routes .audit {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--accent) 0 3px,
+    transparent 3px 5px
+  );
+}
+#routes .unsupported {
+  background: var(--border);
+}
+#status,
+#warning {
+  background: var(--surface);
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--accent);
+}
+#record {
+  padding: 1.6rem 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--data);
+  min-height: 44px;
+}
+table {
+  margin: 1rem 0;
+}
+td,
+th {
+  white-space: normal;
+  text-align: right;
+  padding: 0.5rem 0.25rem;
+}
+tr > *:first-child {
+  text-align: left;
+}
+#effects th:first-child {
+  width: 22%;
+}
+footer {
+  border-top: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) section[aria-label]:not([hidden]) {
+    animation: arrive 0.14s ease-out;
+  }
+}
+@media (max-width: 55rem) {
+  .spread {
+    display: block;
+  }
+  .spread > div,
+  .spread > div + div {
+    padding: 1.4rem 0;
+    border-left: 0;
+  }
+  .spread > div + div {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 38rem) {
+  .bar .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .bar button {
+    font-size: 0.8rem;
+  }
+  .bar select {
+    padding-inline: 0.3rem;
+  }
+  .row button,
+  nav button {
+    min-height: 44px;
+  }
+  nav {
+    gap: 0.2rem;
+  }
+  nav button {
+    font-size: 0.86rem;
+  }
+  .intro > button {
+    margin-top: 1rem;
+  }
+  .row label {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+  }
+  .row select {
+    width: 100%;
+  }
+  table {
+    font-size: 0.76rem;
+  }
+  td,
+  th {
+    padding: 0.5rem 0.14rem;
+  }
+  #effects tr {
+    display: block;
+    border-bottom: 1px solid var(--line);
+    padding: 0.65em 0;
+  }
+  #effects tr > * {
+    display: block;
+    width: 100% !important;
+    text-align: left;
+    border: 0;
+    padding: 0.22rem 0;
+  }
+  #effects thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #effects td:before {
+    content: attr(data-label) "  ";
+    font-family: inherit;
+    color: var(--dim);
+  }
+  .pair label {
+    flex-wrap: wrap;
+  }
+}
