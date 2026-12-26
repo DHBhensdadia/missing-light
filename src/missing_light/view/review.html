@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Missing Light · Independent review</title>
+    <style>
+      @CSS@;
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" />
+            <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
+          >Missing Light
+        </div>
+        <div class="actions">
+          <button id="guide">Method &amp; source</button>
+          <label
+            >Display
+            <select id="theme">
+              <option value="night">Night</option>
+              <option value="paper">Paper</option>
+              <option value="mono">Mono</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <noscript
+        >Use the saved JSON for a text record. Interactive selection requires
+        JavaScript.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div class="eyebrow" id="stage"></div>
+          <h1 id="title">Independent review</h1>
+          <p id="subtitle" class="meta"></p>
+        </div>
+        <button id="reset">Reset view</button>
+      </div>
+      <nav id="nav" hidden aria-label="Study views">
+        <button id="queue">Allocated cases</button
+        ><button id="bias">Sample &amp; response</button
+        ><button id="excluded">Outside allocation</button>
+      </nav>
+      <section id="cases" aria-label="Review cases">
+        <div class="tools">
+          <label id="filterLabel" hidden
+            >Show<select id="filter"></select
+          ></label>
+          <label>Case<select id="case"></select></label>
+          <button id="prev">Previous</button><button id="next">Next</button>
+          <span id="progress" class="meta"></span>
+        </div>
+        <div id="rail" aria-hidden="true"></div>
+        <p id="pending" hidden></p>
+        <div class="spread" id="study">
+          <div id="left">
+            <div class="pair">
+              <h2 id="topic">Folded profile</h2>
+              <span class="meta">Loss in ppm · down</span>
+            </div>
+            <p id="context" class="meta"></p>
+            <div id="trace"></div>
+            <label class="range"
+              >Evidence bin <output id="reading" for="sample"></output
+              ><input
+                type="range"
+                min="0"
+                max="30"
+                step="1"
+                value="15"
+                id="sample"
+            /></label>
+            <p class="meta" id="position"></p>
+            <div id="support" hidden>
+              <h2>Evidence after both returns</h2>
+              <dl id="metrics"></dl>
+            </div>
+          </div>
+          <form id="form" hidden>
+            <fieldset>
+              <legend>Does this dip merit follow-up?</legend>
+              <div class="options">
+                <label
+                  ><input
+                    type="radio"
+                    name="verdict"
+                    value="candidate"
+                  />Candidate</label
+                ><label
+                  ><input
+                    type="radio"
+                    name="verdict"
+                    value="reject"
+                  />Reject</label
+                ><label
+                  ><input
+                    type="radio"
+                    name="verdict"
+                    value="uncertain"
+                  />Uncertain</label
+                >
+              </div>
+            </fieldset>
+            <div class="tools">
+              <label
+                >Confidence<select id="confidence">
+                  <option value="">Choose</option>
+                  <option>low</option>
+                  <option>medium</option>
+                  <option>high</option>
+                </select></label
+              >
+              <label
+                >Note access<select id="access">
+                  <option>private</option>
+                  <option>team</option>
+                  <option>public</option>
+                </select></label
+              >
+            </div>
+            <label class="stack"
+              >Reason at the selected bin<input
+                type="text"
+                id="reason"
+                maxlength="600"
+                autocomplete="off"
+                placeholder="Describe the measured feature or limitation"
+            /></label>
+            <p class="meta">
+              Private notes stay with the coordinator. Team or public permission
+              allows later export within the input restrictions.
+            </p>
+            <label class="confirm"
+              ><input type="checkbox" id="include" />Include this answer in my
+              return</label
+            >
+            <p id="help" aria-live="polite"></p>
+          </form>
+          <div id="paired" hidden>
+            <h2 id="verdict"></h2>
+            <div id="notesList"></div>
+            <p id="resolution" class="meta"></p>
+          </div>
+        </div>
+        <div id="transfer" hidden>
+          <div class="tools">
+            <button id="draft">Save private draft</button
+            ><button id="load">Resume draft</button
+            ><input type="file" id="file" accept=".json" hidden />
+            <button id="send">Check return</button>
+          </div>
+          <p id="message" role="status">
+            Changes stay in this tab until downloaded.
+          </p>
+        </div>
+      </section>
+      <section id="response" hidden aria-label="Review comparison">
+        <div class="spread">
+          <div>
+            <h2>Invitation to paired return</h2>
+            <div id="bars"></div>
+            <div id="rates"></div>
+          </div>
+          <div>
+            <h2>Original judgements</h2>
+            <div id="matrix"></div>
+            <p id="agreement"></p>
+            <p class="meta">
+              A matching uncertain verdict is an agreement. Adjudication never
+              changes the original counts.
+            </p>
+          </div>
+        </div>
+        <div class="spread">
+          <div>
+            <div class="pair">
+              <h2>Who returned both answers?</h2>
+              <label
+                >Sample<select id="arm">
+                  <option>random</option>
+                  <option>targeted</option>
+                </select></label
+              >
+            </div>
+            <div id="mix"></div>
+            <p id="fraction" class="meta"></p>
+          </div>
+          <div>
+            <h2>What the comparison measures</h2>
+            <p id="limits"></p>
+            <p class="meta">
+              Targets may be enriched for ambiguity and rare observing
+              conditions. Agreement does not establish physical origin. Review
+              cost uses planned minutes for both reviewers.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="outside" hidden aria-label="Outside allocation">
+        <div class="tools">
+          <label>Reason<select id="why"></select></label>
+          <label>Case<select id="unseen"></select></label>
+        </div>
+        <p id="absent"></p>
+        <dl id="detailsOutside"></dl>
+      </section>
+      <footer id="footer"></footer>
+    </main>
+    <dialog id="panel" aria-labelledby="dialogTitle">
+      <div class="pair">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" autofocus>Close</button>
+      </div>
+      <div id="notes"></div>
+      <button id="download" hidden>Download return</button>
+    </dialog>
+    <script type="application/json" id="data">
+      @DATA@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>
