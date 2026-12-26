@@ -1,7 +1,11 @@
 "use strict";
 const el = (id) => document.getElementById(id),
   put = (id, v) => (el(id).textContent = v);
-const { forecast: f, result: r } = JSON.parse(el("data").textContent);
+const {
+  forecast: f,
+  result: r,
+  legacy_replay: replay,
+} = JSON.parse(el("data").textContent);
 const { models, designs, training: t } = f,
   root = document.documentElement;
 let selected = f.primary,
@@ -336,15 +340,20 @@ function update() {
   );
   put(
     "warning",
-    rank.status === "incompatible fit"
-      ? "The comparison fails its absolute fit check. Relative weights can still concentrate on one poor explanation."
-      : rank.assignment
-        ? "The host is supported among the supplied alternatives. The physical cause remains open."
-        : "No host assigned. A high relative weight alone cannot establish the source.",
+    rank.possible_omissions.length
+      ? "No host assigned. The measurements still allow an eclipse on " +
+          rank.possible_omissions.join(", ") +
+          ". Include the missing source in a new comparison."
+      : rank.status === "incompatible fit"
+        ? "The comparison fails its absolute fit check. Relative weights can still concentrate on one poor explanation."
+        : rank.assignment
+          ? "The host is supported among the supplied alternatives. The physical cause remains open."
+          : "No host assigned. A high relative weight alone cannot establish the source.",
   );
   put(
     "weights",
-    "Results depend on the supplied scenarios. Exclusions below remove one family at a time.",
+    (replay ? "Earlier forecast verified. Current host checks applied. " : "") +
+      "Results depend on the supplied scenarios. Exclusions below remove one family at a time.",
   );
   const fp = "False positive share";
   facts("odds", [
@@ -368,6 +377,11 @@ function update() {
       : "All four families represented. ") +
       (rank.unmodelled.length
         ? "No active scenario for " + rank.unmodelled.join(", ") + ". "
+        : "") +
+      (rank.variable_omissions.length
+        ? "Changing losses on " +
+          rank.variable_omissions.join(", ") +
+          " remain possible. "
         : "") +
       (checked && test.variable_log_gain > Math.log(10)
         ? "A changing intrinsic loss scores materially better. "

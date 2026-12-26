@@ -7,6 +7,7 @@ import numpy as np
 from .challenge_inputs import CELLS, Study, Visit
 from .challenge_model import (
     Fit,
+    _conditional_ranking,
     conditional,
     fit,
     likelihood,
@@ -115,7 +116,7 @@ def freeze(study: Study, key: str) -> Document:
     early = training(study)
     noise = noise_check(y, train.covariance, study.spec["controls"])
     rank = ranking(study, early, weak=noise["depth_snr"] < 3)
-    baseline = ranking(study, training(study, True))
+    baseline = ranking(study, training(study, True), motion_only=True)
     active = sorted(
         (i for i, m in enumerate(study.models) if m.spec["constraint"]),
         key=lambda i: -early.log_mass[i],
@@ -184,7 +185,7 @@ def freeze(study: Study, key: str) -> Document:
         else None
     )
     return dict(
-        version="host-forecast/1",
+        version="host-forecast/2",
         study=key,
         target=study.spec["target"],
         band=study.spec["band"],
@@ -212,6 +213,21 @@ def freeze(study: Study, key: str) -> Document:
     )
 
 
+def matches_previous(study: Study, current: Document, saved: bytes) -> bool:
+    """Reproduce archived decision fields solely for byte-exact verification."""
+    from .evidence import encode
+
+    old = dict(
+        current,
+        version="host-forecast/1",
+        ranking=_conditional_ranking(
+            study, training(study), weak=current["noise"]["depth_snr"] < 3
+        ),
+        centroid_only=_conditional_ranking(study, training(study, True)),
+    )
+    return saved == encode(old).encode()
+
+
 def score(study: Study, index: int, y: Array | None, source: str, key: str) -> Document:
     v = study.designs[index]
     out: Document = dict(
@@ -237,12 +253,12 @@ def score(study: Study, index: int, y: Array | None, source: str, key: str) -> D
     base = train.observed
     assert base is not None
     weak = noise_check(base, train.covariance)["depth_snr"] < 3
-    rank = ranking(study, joined, weak=weak, variable=variable - total > math.log(10))
+    rank = ranking(study, joined, weak=weak, variable=variable - total > math.log(10), later=(v, y))
     out.update(
         observed=y.tolist(),
         status=rank["status"],
         ranking=rank,
-        centroid_only=ranking(study, motion_fit),
+        centroid_only=ranking(study, motion_fit, later=(v, y), motion_only=True),
         centroid_log_score=scores(motion, ll_motion)[1],
         noise=noise_check(y, v.covariance),
         log_score=total,

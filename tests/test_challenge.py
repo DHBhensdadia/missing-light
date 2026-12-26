@@ -240,7 +240,7 @@ def test_cli_and_inert_text(
     d = json.loads(capsys.readouterr().out)
     assert json.loads(frozen.read_bytes()) == d["forecast"]
     page = html.read_text(encoding="utf8")
-    assert plan["source"] not in page and "challenge/1" in page and "@JS@" not in page
+    assert plan["source"] not in page and "challenge/2" in page and "@JS@" not in page
     assert main(args) == 2 and html.read_text(encoding="utf8") == page
 
 
@@ -279,3 +279,58 @@ def test_end_to_end_pixel_reveal(demo: Path, plan: Document, tmp_path: Path) -> 
     r = analyze(study, [saved, pixel], "later")["result"]
     assert r["observed"] == v["observed"] and r["measurement"]["pixels"] == m["pixels"]
     assert r["status"] == "incompatible fit"
+
+
+@pytest.mark.parametrize("excluded", [True, False])
+def test_possible_host_without_active_scenario(plan: Document, excluded: bool) -> None:
+    for visit in [plan["training"], *plan["designs"]]:
+        visit["response"]["Omitted"] = visit["response"]["Faint"].copy()
+    if excluded:
+        plan["scenarios"].append(
+            dict(plan["scenarios"][-1], name="Excluded", host="Omitted", constraint=0)
+        )
+    s = prepare(plan)
+    y = np.array([100.0, -0.05, 0.03])
+    rank = score(s, 0, y, "follow-up", "fingerprint")["ranking"]
+    assert rank["host_mass"]["Faint"] > 0.95
+    assert rank["possible_omissions"] == ["Omitted"]
+    assert rank["assignment"] is None and rank["status"] == "unmodelled source possible"
+    # No missing light on the omitted source could account for the original dip.
+    plan["training"]["response"]["Omitted"][0] = 0.01
+    rank = score(prepare(plan), 0, y, "follow-up", "fingerprint")["ranking"]
+    assert rank["assignment"] == "Faint" and not rank["possible_omissions"]
+
+
+def test_motion_bound_and_separate_apertures() -> None:
+    from missing_light.challenge_model import _loss_range
+
+    cov = np.diag([25.0, 0.01, 0.01])
+    lever = np.array([1.0, -1.0])
+    y = np.array([1000.0, 1.0, -1.0])
+    assert _loss_range(0.01, lever, y, cov, False)
+    assert not _loss_range(0.01, -lever, y, cov, False)
+    assert not _loss_range(1.0, lever, np.array([1000.0, 1.0, 3.0]), cov, True)
+    # Motion-only evidence must never use an unavailable depth.
+    y[0] = 500000
+    assert not _loss_range(0.01, lever, y, cov, False)
+    assert _loss_range(0.01, lever, y, cov, True)
+    assert not _loss_range(0.01, np.zeros(2), y, cov, True)
+
+
+def test_original_replay_applies_current_assignment_check(
+    demo: Path, frozen: Document, tmp_path: Path
+) -> None:
+    saved = copy.deepcopy(frozen)
+    saved["version"] = "host-forecast/1"
+    for arm in ("ranking", "centroid_only"):
+        del saved[arm]["possible_omissions"]
+        del saved[arm]["variable_omissions"]
+    path = tmp_path / "original.json"
+    path.write_text(encode(saved), encoding="utf-8")
+    report = analyze(demo / "study.json", [path, demo / "rotated.json"])
+    assert report["legacy_replay"] and report["forecast"] == frozen
+    assert report["result"]["ranking"]["assignment"] == "Faint"
+    saved["models"][0]["name"] = "Another star"
+    path.write_text(encode(saved), encoding="utf-8")
+    with pytest.raises(CaseError, match="replay"):
+        analyze(demo / "study.json", [path, tmp_path / "unread.json"])

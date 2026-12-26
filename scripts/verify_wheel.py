@@ -1011,7 +1011,7 @@ def verify(directory: Path) -> None:
         comparison_data = json.loads(host_run.stdout)
         page = (future / (action[0][2:] + ".html")).read_text(encoding="utf-8")
         if (
-            "challenge/1" not in page
+            "challenge/2" not in page
             or "@JS@" in page
             or "@CSS@" in page
             or comparison_data["forecast"] != json.loads((future / "prior.json").read_bytes())

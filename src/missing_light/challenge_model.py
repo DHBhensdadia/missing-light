@@ -88,7 +88,88 @@ def conditional(study: Study, logs: Array, omit: str | None = None) -> float | N
     return float(normalize(logs[use])[~planet[use]].sum())
 
 
-def ranking(study: Study, result: Fit, *, weak: bool = False, variable: bool = False) -> Document:
+def _loss_range(
+    fraction: float, lever: Array, y: Array, cov: Array, motion_only: bool
+) -> tuple[float, float] | None:
+    """Necessary marginal constraints for an eclipse of any physically possible depth.
+
+    In units of lost / remaining flux, both image coordinates are linear.
+    A joint chi square <= 16 requires each marginal residual to be within 4 sigma,
+    including for correlated observations. Passing these bounds never proves a fit.
+    """
+    error = 4 * np.sqrt(np.diag(cov))
+    lo, hi = 0.0, fraction
+    if not motion_only:
+        lo = max(lo, (float(y[0]) - float(error[0])) * 1e-6)
+        hi = min(hi, (float(y[0]) + float(error[0])) * 1e-6)
+    if lo > hi or lo >= 1:
+        return None
+    low = lo / (1 - lo)
+    high = hi / (1 - hi) if hi < 1 else math.inf
+    for arm, observed, radius in zip(lever, y[1:], error[1:], strict=True):
+        if arm == 0:
+            if abs(observed) > radius:
+                return None
+            continue
+        a = (float(observed) - float(radius)) / (1000 * float(arm))
+        b = (float(observed) + float(radius)) / (1000 * float(arm))
+        low = max(low, min(a, b))
+        high = min(high, max(a, b))
+    if low > high:
+        return None
+    if fraction == 0:
+        return (0.0, 1.0)
+    # Convert from removed / remaining aperture light to intrinsic loss.
+    return low / (1 + low) / fraction, (
+        high / (1 + high) / fraction if math.isfinite(high) else 1.0
+    )
+
+
+def ranking(
+    study: Study,
+    result: Fit,
+    *,
+    weak: bool = False,
+    variable: bool = False,
+    later: tuple[Visit, Array] | None = None,
+    motion_only: bool = False,
+) -> Document:
+    """Keep the conditional weights, guard the decision against missing rivals."""
+    rank = _conditional_ranking(study, result, weak=weak, variable=variable)
+    training = study.training
+    assert training.observed is not None
+    visits = [(training, training.observed)]
+    if later is not None:
+        visits.append(later)
+    potential = []
+    changing = []
+    for name in rank["unmodelled"]:
+        i = study.hosts.index(name)
+        if all(v.response[i, 0] == 0 for v, _ in visits):
+            continue
+        low, high = 0.0, 1.0
+        for visit, y in visits:
+            fractions, arms = response(study, visit)
+            bounds = _loss_range(float(fractions[i]), arms[i], y, visit.covariance, motion_only)
+            if bounds is None:
+                break
+            low = max(low, bounds[0])
+            high = min(high, bounds[1])
+        else:
+            if low <= high:
+                potential.append(name)
+            else:
+                changing.append(name)
+    rank["variable_omissions"] = changing
+    rank["possible_omissions"] = potential
+    if potential and rank["assignment"] is not None:
+        rank.update(assignment=None, status="unmodelled source possible")
+    return rank
+
+
+def _conditional_ranking(
+    study: Study, result: Fit, *, weak: bool = False, variable: bool = False
+) -> Document:
     models = study.models
     hosts = {}
     for i, name in enumerate(study.hosts):
