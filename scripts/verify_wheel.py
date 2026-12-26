@@ -556,6 +556,49 @@ def verify(directory: Path) -> None:
     ):
         raise RuntimeError("Resumed worker disagrees with the direct classifier")
 
+    edition_dir = directory / "release study"
+    subprocess.run(
+        [python, "-I", str(ROOT / "examples/release_trial.py"), str(edition_dir)],
+        cwd=directory,
+        env=env,
+        check=True,
+    )
+
+    def survey_result(*args: str) -> dict[str, object]:
+        process = subprocess.run(
+            [command, "survey", *args, "--json"],
+            cwd=edition_dir,
+            env=env,
+            check=True,
+            capture_output=True,
+        )
+        result: dict[str, object] = json.loads(process.stdout)
+        return result
+
+    report = survey_result(
+        "assess",
+        "current.json",
+        "--budget",
+        "80",
+        "--gate",
+        "7",
+        "--audit",
+        "80",
+        "--benchmark",
+        "--against",
+        "previous.json",
+        "--html",
+        "assessment.html",
+    )
+    if "comparison" not in report or "Review capacity" not in (
+        edition_dir / "assessment.html"
+    ).read_text(encoding="utf-8"):
+        raise RuntimeError("The release comparison is incomplete.")
+    for feed, expected_cursor in (("gap", 1), ("backfill", 3)):
+        status = survey_result("watch", feed + ".json", "--state", "watch.db")
+        if status["cursor"] != expected_cursor:
+            raise RuntimeError("Incorrect survey cursor after backfill.")
+
     replay_dir = directory / "dated study"
     subprocess.run(
         [python, "-I", str(ROOT / "examples/replay_trial.py"), str(replay_dir)],

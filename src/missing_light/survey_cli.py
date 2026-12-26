@@ -24,6 +24,18 @@ def configure(parser: argparse.ArgumentParser) -> None:
         cmd.add_argument("--json", action="store_true", help="print the full audit as JSON")
         return cmd
 
+    assessment = action("assess", "screen profiles, audit rejects and set a review budget")
+    assessment.add_argument("release", type=Path)
+    assessment.add_argument("--budget", type=int, required=True, help="maximum cases to review")
+    assessment.add_argument("--gate", type=float, required=True, help="fast contrast cut")
+    assessment.add_argument("--audit", type=int, required=True, help="random rejects to fit")
+    assessment.add_argument("--seed", type=int, default=2901)
+    assessment.add_argument("--benchmark", action="store_true", help="also run uniform fits")
+    assessment.add_argument("--against", type=Path, help="older release, requires --benchmark")
+    assessment.add_argument("--html", type=Path, help="write an offline investigation")
+    monitor = action("watch", "reconcile a local feed of sector and disposition notices")
+    monitor.add_argument("feed", type=Path)
+    monitor.add_argument("--state", type=Path, required=True, help="dedicated SQLite file")
     count = action("inventory", "reconcile a sector and audit an optional parent population")
     count.add_argument("targets", type=Path, help="MIT target list CSV")
     count.add_argument(
@@ -65,6 +77,33 @@ def configure(parser: argparse.ArgumentParser) -> None:
 
 
 def _evaluate(a: argparse.Namespace) -> Document:
+    if a.action == "watch":
+        import sqlite3
+
+        from .survey_watch import watch
+
+        try:
+            return watch(a.feed, a.state)
+        except sqlite3.Error as exc:
+            raise CaseError("Cannot update watch database. Check file type and access.") from exc
+    if a.action == "assess":
+        from .survey_budget import evaluate
+        from .survey_changes import compare
+        from .survey_signals import release
+
+        if a.against and not a.benchmark:
+            raise CaseError("Use --benchmark to compare every matched signal.")
+        current = release(a.release)
+        data = evaluate(
+            current, gate=a.gate, audit=a.audit, budget=a.budget, seed=a.seed, benchmark=a.benchmark
+        )
+        if a.against:
+            previous = release(a.against)
+            evaluate(
+                previous, gate=a.gate, audit=a.audit, budget=a.budget, seed=a.seed, benchmark=True
+            )
+            data["comparison"] = compare(previous, current)
+        return data
     if a.action == "inventory":
         paths = None
         if a.local:
@@ -99,7 +138,75 @@ def _evaluate(a: argparse.Namespace) -> Document:
 
 
 def _summary(task: str, data: Document) -> None:
-    if task == "inventory":
+    if task == "watch":
+        print(
+            data["stream"],
+            "· contiguous through",
+            data["cursor"],
+            "of",
+            data["through"],
+            "· missing",
+            data["gaps"],
+            "· duplicate batches",
+            data["duplicates"],
+        )
+        for change in ("additions", "superseded"):
+            for e in data[change]:
+                print(
+                    change,
+                    e["seq"],
+                    e["target"],
+                    "sector",
+                    e["sector"],
+                    e["product"],
+                    e["kind"],
+                    e["old"],
+                    "→",
+                    e["new"],
+                )
+        for item in data["coverage"]:
+            if item["missing"]:
+                print("Coverage gap", item["sector"], item["product"], item["missing"])
+    elif task == "assess":
+        d = data["release"]
+        summary = data["screening"]
+        work = data["workload"]
+        selected = work["points"][work["choice"]]
+        print(d["name"], d["kind"], "·", d["population"])
+        print(
+            selected["reviews"],
+            "reviews ·",
+            selected["retained"],
+            "positives retained ·",
+            selected["missed"],
+            "missed ·",
+            selected["unknown_outside"],
+            "unreviewed unknowns",
+        )
+        print(
+            summary["skipped_fits"],
+            "fits avoided in selective mode ·",
+            summary["hits"],
+            "high in",
+            summary["sampled"],
+            "audited rejects · total interval",
+            summary["interval"],
+        )
+        if data["uniform"]:
+            print("Uniform check ·", summary["actual_high"], "high rejects")
+        print(
+            len(data["novelty"]["clusters"]),
+            "synchronized groups · most unusual",
+            data["novelty"]["ranked"][:5],
+        )
+        if "comparison" in data:
+            print(
+                len(data["comparison"]["affected"]),
+                "affected ·",
+                len(data["comparison"]["reopen"]),
+                "previously reviewed cases to reopen",
+            )
+    elif task == "inventory":
         archive = data["archive"]
         print(
             f"Sector {data['sector']} · {data['cadence_s']} s · processing {archive['processing']}"
@@ -203,7 +310,7 @@ def run(args: argparse.Namespace) -> int:
         if output:
             if output.suffix.lower() != ".html":
                 raise CaseError("Choose a new .html path.")
-            content = render_view(data, "flux")
+            content = render_view(data, "survey_review" if args.action == "assess" else "flux")
             with output.open("x", encoding="utf-8", newline="\n") as f:
                 f.write(content)
         if args.json:

@@ -41,7 +41,7 @@ def run(args: argparse.Namespace) -> int:
             record = restore(args.frozen)
             payload = dict(record=record, checksum=fingerprint(record))
             if args.action == "verify":
-                if freeze(args.input)["checksum"] != payload["checksum"]:
+                if freeze(args.input, version=record["version"])["checksum"] != payload["checksum"]:
                     raise CaseError("The recomputed predictions or study inputs differ.")
                 payload = dict(verified=True, checksum=payload["checksum"])
             else:
