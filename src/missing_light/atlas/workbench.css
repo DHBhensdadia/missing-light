@@ -1,0 +1,469 @@
+/* A persistent register and one open scientific task. */
+.reading #workLink,
+.reading #workbench {
+  display: none !important;
+}
+body:not(.reading) #workLink {
+  color: var(--cold);
+}
+body[data-page="workbench"] #workLink {
+  background: var(--over);
+}
+#workbench {
+  padding-bottom: 5rem;
+}
+.benchbar {
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 0.91rem;
+}
+.benchbar label {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--quiet);
+}
+#revisionChoice {
+  width: min(40vw, 32rem);
+}
+.station {
+  display: grid;
+  grid-template-columns: minmax(12rem, 21%) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-top: 2.3rem;
+}
+.mobileStation {
+  display: none;
+}
+#stations {
+  position: sticky;
+  top: 0.75rem;
+  align-self: start;
+  padding-bottom: 2rem;
+}
+#stations .eyebrow {
+  display: block;
+  margin: 0.6rem 0 0.7rem 0.86rem;
+  font-size: 0.69rem;
+}
+#stations button + .eyebrow {
+  margin-top: 1.6rem;
+}
+#stations button {
+  width: 100%;
+  border: 1px solid transparent;
+  color: var(--quiet);
+  justify-content: start;
+  font-size: 0.9rem;
+  padding-block: 0.6rem;
+}
+#stations button[aria-current="true"] {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--edge);
+  box-shadow: inset 2px 0 var(--warm);
+}
+.folio {
+  min-width: 0;
+}
+.folio h1 {
+  font-size: clamp(2.45rem, 4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  margin: 0.65rem 0 1.1rem;
+}
+.folio h1:focus {
+  outline: none;
+}
+.folio h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  margin-bottom: 0.7rem;
+}
+.folio h3 {
+  margin-top: 0.5rem;
+}
+.folio p {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 72ch;
+}
+#jobNotice {
+  color: var(--cold);
+}
+#labAlert:not(:empty) {
+  color: var(--warm);
+  border-left: 2px solid var(--warm);
+  padding: 0.55rem 1rem;
+  margin-block: 1rem;
+}
+#jobNotice:empty,
+#labAlert:empty,
+.output:empty {
+  display: none;
+}
+.folio button,
+.benchbar button {
+  font-size: 0.9rem;
+  max-width: 100%;
+  font-weight: 500;
+}
+.folio button:disabled {
+  cursor: progress;
+  opacity: 0.64;
+}
+.folio .cluster {
+  margin-block: 1.2rem;
+  align-items: end;
+}
+#workbench :is(input, textarea, select) {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 0.38rem;
+  min-height: 2.7rem;
+  background: var(--base);
+  color: var(--ink);
+  max-width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-family: inherit;
+}
+#workbench label {
+  color: var(--quiet);
+  font-size: 0.84rem;
+  min-width: 0;
+}
+.folio label:not(.check) {
+  display: block;
+  margin: 0.2rem 0;
+}
+.folio :is(input, textarea, select) {
+  width: 100%;
+  margin-top: 0.42rem;
+  font-family: inherit;
+}
+#workbench input[type="file"] {
+  padding: 0.3rem;
+  color: var(--quiet);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#workbench input::file-selector-button {
+  background: var(--over);
+  color: var(--ink);
+  padding: 0.56rem 0.74rem;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 0.28rem;
+  margin-right: 0.8rem;
+}
+.folio textarea {
+  min-height: 7rem;
+  resize: vertical;
+  font-size: 1rem;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.86rem 1.3rem;
+  align-items: end;
+  margin-block: 1rem;
+}
+#reopenAudit {
+  margin-block: 1rem;
+}
+.sourcePicker {
+  position: relative;
+  padding: clamp(1rem, 2.3vw, 2rem);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 0.7rem;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sourcePicker .fields {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  margin-top: 2rem;
+}
+.sourcePicker .cluster {
+  margin-bottom: 0;
+}
+.sourcePicker p {
+  max-width: 62%;
+}
+.sourcePicker::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 52%;
+  aspect-ratio: 1;
+  right: -4%;
+  top: -3rem;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 4px,
+    var(--cold) 4.5px 5.5px,
+    transparent 6px 10px
+  );
+  transform: rotate(-32deg) scaleY(0.43);
+  opacity: 0.28;
+  mask-image: linear-gradient(
+    110deg,
+    transparent 20%,
+    #000 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+.sheet details,
+#methodRoutes {
+  border: 0;
+  border-block: 1px solid var(--edge);
+  border-radius: 0;
+  background: none;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+#methodRoutes {
+  margin-top: 2rem;
+}
+.folio summary {
+  cursor: pointer;
+  padding: 0.92rem 0;
+  color: var(--cold);
+  font-size: 0.92rem;
+}
+.sheet .block,
+.output {
+  padding-top: var(--pad);
+  margin-top: 1.35rem;
+  border-top: 1px solid var(--edge);
+}
+.folio .check {
+  display: flex;
+  gap: 0.7rem;
+  cursor: pointer;
+  align-items: center;
+  padding: 0.6rem 0;
+}
+#workbench input[type="checkbox"] {
+  width: 1.1rem;
+  min-height: 1.1rem;
+  accent-color: var(--warm);
+  margin: 0;
+  flex: none;
+}
+.facts {
+  display: grid;
+  grid-template-columns: minmax(8rem, 30%) 1fr;
+  margin-block: 1.4rem;
+  gap: 0.15rem 1rem;
+}
+.facts dt,
+.facts dd {
+  padding: 0.4rem 0;
+  min-width: 0;
+}
+.facts dt {
+  font-size: 0.88rem;
+  color: var(--quiet);
+}
+.facts dd {
+  font: 0.87rem/1.5 var(--mono);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.scrollTable {
+  max-width: 100%;
+  overflow: auto;
+  max-height: 23rem;
+  margin-block: 1.2rem;
+}
+.scrollTable table {
+  min-width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font: 0.845rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.scrollTable :is(th, td) {
+  border-bottom: 1px solid var(--edge);
+  padding: 0.8rem 0.9rem;
+  white-space: nowrap;
+}
+.scrollTable th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  color: var(--cold);
+  font-weight: 500;
+}
+.scrollTable tr:hover {
+  background: var(--over);
+}
+.chartWindow {
+  overflow-x: auto;
+}
+.chartWindow.enlarged .diagram {
+  min-width: 50rem;
+}
+.folio .plotSize {
+  display: none;
+}
+@media (max-width: 65rem) {
+  .folio .plotSize {
+    display: inline-flex;
+  }
+}
+.folio .diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: none;
+  overflow: hidden;
+  margin: 1rem 0;
+  background: var(--paper);
+  border-radius: 0.4rem;
+  padding: 0.6rem;
+}
+.diagram text {
+  font: 15px var(--mono);
+  fill: var(--quiet);
+}
+.diagram .recorded {
+  fill: var(--cold);
+}
+.diagram .rejected {
+  fill: var(--warm);
+}
+.diagram .reticle {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.2;
+}
+.diagram .waiting {
+  fill: var(--line);
+}
+.diagram .drift,
+.diagram .fit {
+  fill: none;
+  stroke: var(--warm);
+  stroke-width: 2;
+}
+.diagram .positive {
+  stroke: var(--ink);
+  stroke-dasharray: 7 4;
+}
+.diagram .protected {
+  stroke: var(--cold);
+  stroke-dasharray: 2 4;
+}
+.noteBody {
+  white-space: pre-wrap;
+  max-width: 65ch;
+}
+#task-history .entry {
+  padding: 1.1rem;
+  border-left: 1px solid var(--line);
+}
+#task-history .entry button {
+  margin-top: 1rem;
+}
+.introductionDesk .cluster {
+  max-width: 44%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-still]) .sheet:not([hidden]) {
+    animation: leaf 0.21s ease-out;
+  }
+  @keyframes leaf {
+    from {
+      transform: translateY(4px);
+      opacity: 0.55;
+    }
+  }
+}
+@media (max-width: 56rem) {
+  .station {
+    display: block;
+    padding-top: 1rem;
+  }
+  #stations {
+    display: none;
+  }
+  .mobileStation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  #stationChoice {
+    flex: 1;
+    min-width: 0;
+  }
+  .introductionDesk .cluster {
+    max-width: 100%;
+  }
+}
+@media (max-width: 42rem) {
+  .benchbar label {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  #revisionChoice {
+    width: 100%;
+    min-width: 0;
+  }
+  .sourcePicker .fields,
+  .facts {
+    display: block;
+  }
+  .sourcePicker p {
+    max-width: none;
+  }
+  .sourcePicker::after {
+    opacity: 0.11;
+  }
+  .fields {
+    gap: 0.42rem;
+  }
+  .facts dt {
+    padding-bottom: 0;
+  }
+  .folio .diagram {
+    padding: 0.2rem;
+  }
+  .folio h1 {
+    font-size: clamp(1.8rem, 8vw, 2.45rem);
+  }
+  .folio .fields label {
+    margin-bottom: 0.78rem;
+  }
+}
+@media (forced-colors: active) {
+  .diagram .recorded,
+  .diagram .waiting,
+  .diagram text,
+  .diagram .rejected {
+    fill: CanvasText;
+  }
+  .diagram .reticle,
+  .diagram .fit,
+  .diagram .drift {
+    stroke: CanvasText;
+  }
+  #stations button[aria-current="true"] {
+    border-color: Highlight;
+  }
+}
+.diagram .leader {
+  stroke: var(--quiet);
+  stroke-width: 1.2;
+}
+#workbench :is(.folio, button, label) {
+  overflow-wrap: anywhere;
+}

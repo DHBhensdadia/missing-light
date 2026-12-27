@@ -34,9 +34,13 @@ function showPage() {
   document.body.dataset.page = page;
   document.title =
     "Missing Light · " +
-    { library: "Study library", study: "Series A", atlas: "Method atlas" }[
-      page
-    ];
+    {
+      library: "Study library",
+      workbench: "Observations",
+      study: "Series A",
+      atlas: "Method atlas",
+    }[page];
+  if (book.local) $("workbench").hidden = page !== "workbench";
   $("toStudy").hidden = !seriesOpen || page === "study";
   $("library").hidden = page !== "library";
   $("study").hidden = page !== "study";
@@ -279,6 +283,7 @@ function collections() {
     preferences: () => $("display").click(),
     atlas: () => $("query").focus(),
     transfer: () => {
+      if (book.local) return bench.route("transfer");
       visit("N");
       find("portable");
     },

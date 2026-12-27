@@ -2,6 +2,8 @@
 
 These instructions describe a workspace generated from the current source tree. The 0.1.0 release opens directly in the original tool index. Its **Try example** still opens the complete inspection reader. Existing HTML files retain their original interface.
 
+For a browser connected to the local analysis engine, [start a private study](workspace.md). The file-only atlas remains separate.
+
 Create an offline workspace from an installed copy of Missing Light. Choose a new filename. The command refuses to overwrite an existing file.
 
 ```sh

@@ -332,6 +332,7 @@ function detail(id) {
   $("heading").textContent = t.name;
   area.append(node("p", t.action, "lead"));
   const route = node("section", null, "route");
+  if (book.local) labMethod(route, id);
   if (t.view) {
     const live = [...sessions.values()].filter(
       (s) => s.view === t.view && s.ready,
@@ -799,16 +800,19 @@ function resume(s, anchor = null, origin = document.activeElement) {
     $("display").hidden =
       true;
   $("return").textContent =
-    page === "atlas"
-      ? "← Atlas"
-      : page === "study"
-        ? "← Series A"
-        : "← Library";
+    page === "workbench"
+      ? "← Workspace"
+      : page === "atlas"
+        ? "← Atlas"
+        : page === "study"
+          ? "← Series A"
+          : "← Library";
   $("stage").inert = $("return").hidden = false;
   document.body.classList.add("reading");
   $("active").textContent = s.label;
   $("active").title = s.label;
 
+  if (book.local) $("workbench").hidden = true;
   $("context").hidden = $("active").hidden = false;
   for (const r of sessions.values()) r.frame.inert = r !== s;
   // A newly loaded sandbox cannot always take focus from its parent after
