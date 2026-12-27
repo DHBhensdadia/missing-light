@@ -1,0 +1,30 @@
+<main class="wrap" id="workbench" hidden tabindex="-1">
+  <div class="row benchbar">
+    <button class="textLink" id="toShelf">← Study library</button>
+    <label
+      >Revision
+      <select id="revisionChoice" aria-label="Saved observation revision">
+        <option value="">Choose a saved observation</option>
+      </select></label
+    >
+    <button id="refreshLab">Refresh</button>
+  </div>
+  <div class="station">
+    <nav id="stations" aria-label="Workspace"></nav>
+    <label class="mobileStation"
+      >Workspace
+      <select id="stationChoice"></select
+    ></label>
+    <section class="folio">
+      <div class="eyebrow imprint" id="leaf"></div>
+      <h1 id="task" tabindex="-1"></h1>
+      <p id="jobNotice" role="status"></p>
+      <div id="labAlert" role="alert"></div>
+      <section id="paperwork"></section>
+      <details id="methodRoutes">
+        <summary>Methods and command reference</summary>
+        <div id="labMethods" class="cluster"></div>
+      </details>
+    </section>
+  </div>
+</main>

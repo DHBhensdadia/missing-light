@@ -48,7 +48,7 @@ def signature(code: str) -> str:
     return "'sha256-" + base64.b64encode(hashlib.sha256(code.encode()).digest()).decode() + "'"
 
 
-def workspace(parser: argparse.ArgumentParser) -> str:
+def workspace(parser: argparse.ArgumentParser, *, local: bool = False) -> str:
     """Keep the original renderer bytes separate from the replaceable JSON payload."""
     topics = json.loads(asset("topics.json"))
     tools = json.loads(asset("tools.json"))
@@ -58,8 +58,19 @@ def workspace(parser: argparse.ArgumentParser) -> str:
     script = "\n".join(
         asset(name) for name in ("workspace.js", "optics.js", "library.js", "series.js")
     )
+    if local:
+        script += "\n" + "\n".join(
+            asset(name) for name in ("workbench.js", "acquisition.js", "analysis.js", "work.js")
+        )
     bridge = asset("reader.js")
     template = asset("workspace.html").replace("@SCRIPT@", script)
+    if local:
+        template = template.replace(
+            "default-src 'none';", "default-src 'none'; connect-src 'self';", 1
+        )
+        template = template.replace("@BENCH@", asset("workbench.html"))
+    else:
+        template = template.replace("@BENCH@", "")
     inline = template.split("<script>", 1)[1].split("</script>", 1)[0]
     allowed = [signature(inline), signature(bridge)]
     marker = {"slot": "atlas-report-data"}
@@ -75,6 +86,7 @@ def workspace(parser: argparse.ArgumentParser) -> str:
         simulated=True,
     )
     payload = dict(
+        local=local,
         version=version("missing-light"),
         guide=json.loads(asset("guide.json")),
         topics=topics,
@@ -87,7 +99,10 @@ def workspace(parser: argparse.ArgumentParser) -> str:
         bridgeHash=signature(bridge),
     )
     parts = {
-        "CSS": asset("workspace.css") + "\n" + asset("library.css"),
+        "CSS": asset("workspace.css")
+        + "\n"
+        + asset("library.css")
+        + ("\n" + asset("workbench.css") if local else ""),
         "ALLOW": " ".join(allowed),
         "PAYLOAD": encode(payload).replace("<", r"\u003c"),
     }

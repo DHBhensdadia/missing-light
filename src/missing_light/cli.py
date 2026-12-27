@@ -6,6 +6,7 @@ import platform
 from collections.abc import Sequence
 from dataclasses import asdict
 from importlib.metadata import version
+from pathlib import Path
 
 from . import (
     atlas_cli,
@@ -58,6 +59,11 @@ def command_parser() -> argparse.ArgumentParser:
         "atlas", help="create an offline tool atlas and report workspace", allow_abbrev=False
     )
     atlas_cli.configure(atlas)
+    desk = commands.add_parser(
+        "desk", help="open a private local study workspace", allow_abbrev=False
+    )
+    desk.add_argument("directory", type=Path, help="private local workspace directory")
+    desk.add_argument("--no-browser", action="store_true", help="print a private link instead")
     population_cli.configure(
         commands.add_parser(
             "population",
@@ -264,6 +270,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "snapshot":
         return snapshot_cli.run(args)
+    if args.command == "desk":
+        from . import desk_cli
+
+        return desk_cli.run(args, parser)
     if args.command == "atlas":
         return atlas_cli.run(args, parser)
 

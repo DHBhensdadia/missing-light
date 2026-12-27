@@ -1,0 +1,107 @@
+// Optional integration smoke test. Use a local executable and a disposable study.
+const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const { mkdtemp, rm } = require("node:fs/promises");
+const { once } = require("node:events");
+const { tmpdir } = require("node:os");
+const { join } = require("node:path");
+const { createInterface } = require("node:readline");
+const { chromium } = require("playwright-core");
+
+async function exercise(browser, link) {
+  const p = await browser.newPage({ reducedMotion: "reduce" });
+  p.setDefaultTimeout(8000);
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("request", (r) => {
+    if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== link.origin)
+      errors.push("Off-host request");
+  });
+  const ready = () =>
+    p.waitForSelector("#workbench:not([aria-busy])", { state: "attached" });
+  const click = async (id) => {
+    await p.click("#" + id);
+    await ready();
+    assert.equal(await p.innerText("#labAlert"), "");
+  };
+  await p.goto(link.href);
+  await ready();
+  assert.equal(new URL(p.url()).hash, "");
+  await click("startLab");
+  await click("nightSample");
+  await click("auditPreview");
+  await p.selectOption("#clock", "unknown");
+  assert.equal(await p.locator("#saveRevision").count(), 0);
+  await click("auditPreview");
+  await p.getByRole("button", { name: "Cancel preview" }).click();
+  await click("refreshLab");
+  assert.equal(await p.locator("#revisionChoice option").count(), 1);
+  await click("nightSample");
+  await click("auditPreview");
+  await click("saveRevision");
+  assert.match(await p.innerText("#task-intake"), /88 usable \/ 95 slots/);
+  await click("station-baseline");
+  await click("baseline-run");
+  await click("inspect-baseline");
+  await click("return");
+  await click("station-reproduce");
+  await click("replayRun");
+  assert.match(await p.innerText("#task-reproduce"), /Exact scientific match/);
+  await click("station-estimate");
+  await click("simulateJob");
+  await click("timePilot");
+  await click("station-jobs");
+  await click("oneTarget");
+  await p.reload();
+  await ready();
+  await click("startLab");
+  await click("station-jobs");
+  await p.selectOption("#request-1", { index: 1 });
+  await click("verifyJob");
+  assert.match(await p.innerText("#task-jobs"), /1 of 2 verified/);
+  await click("allTargets");
+  assert.match(await p.innerText("#task-jobs"), /2 of 2 verified/);
+  await p.setViewportSize({ width: 320, height: 800 });
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth),
+    320,
+  );
+  assert.deepEqual(errors, []);
+}
+
+async function main() {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH,
+  });
+  const folder = await mkdtemp(join(tmpdir(), "study-desk-"));
+  try {
+    const server = spawn(
+      process.argv[2] || "missing-light",
+      ["desk", folder, "--no-browser"],
+      { stdio: ["ignore", "pipe", "inherit"] },
+    );
+    const stopped = once(server, "close");
+    try {
+      for await (const line of createInterface({ input: server.stdout })) {
+        if (line.startsWith("http://127.0.0.1:")) {
+          await exercise(browser, new URL(line));
+          console.log("Local study checks passed");
+          return;
+        }
+      }
+      throw Error("Workspace stopped before startup");
+    } finally {
+      server.kill("SIGINT");
+      await stopped;
+    }
+  } finally {
+    await browser.close();
+    await rm(folder, { recursive: true, force: true });
+  }
+}
+main().catch(() => {
+  console.error(
+    "Workspace browser check failed. Check the local executable, browser and study flow.",
+  );
+  process.exitCode = 1;
+});
