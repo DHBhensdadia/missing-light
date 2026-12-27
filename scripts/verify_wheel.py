@@ -101,6 +101,28 @@ def verify(directory: Path) -> None:
     comparison = case("replay", "3")["comparison"]
     if not isinstance(comparison, dict) or comparison["passed"] is not True:
         raise RuntimeError("Replay failed after restart")
+
+    def snapshot(*args: str) -> dict[str, object]:
+        proc = subprocess.run(
+            [command, "snapshot", *args, "--json"],
+            cwd=directory,
+            env=env,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        receipt: dict[str, object] = json.loads(proc.stdout)
+        return receipt
+
+    backup = snapshot("create", "test case.sqlite", "--out", "saved.db")
+    identity = ("--expect", str(backup["sha256"]))
+    if (
+        snapshot("verify", "saved.db", *identity) != backup
+        or snapshot("restore", "saved.db", "--out", "copy.db", *identity) != backup
+    ):
+        raise RuntimeError("Recovery receipt mismatch")
+    if case("replay", "3", database="copy.db")["output"] != output:
+        raise RuntimeError("Restored measurement differs")
     atlas = directory / "tool atlas.html"
     subprocess.run([command, "atlas", str(atlas)], cwd=directory, env=env, check=True)
     index = atlas.read_text(encoding="utf-8")

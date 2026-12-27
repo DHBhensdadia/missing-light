@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from .evidence import CaseError, Document, encode
+from .storage import staged_directory
 from .trial_design import build
 from .trial_methods import run_method
 from .trial_models import NULLS
@@ -115,7 +116,8 @@ def summary(data: Document) -> None:
 def run(args: argparse.Namespace) -> int:
     try:
         if args.action == "prepare":
-            data = build(args.source, args.out)
+            with staged_directory(args.out) as folder:
+                data = build(args.source, folder)
         elif args.action == "search":
             data = run_method(args.source, args.method, args.out)
         else:

@@ -62,6 +62,8 @@ Keep `evaluation.json`, `run.json` and `receipt.json` with the report. The recei
 
 ## Reproducibility and limits
 
+For a [recovery copy](snapshots.md) of a worker, keep the original request and installation with the backup. Restore to a new database path and check status before resuming. Keep the database on the worker. Transfer only the approved return bundle.
+
 - Each supported question has three learned methods with 24 depth-two trees each and a fixed rule comparator. Models with too few independent groups stay unavailable. The recipe fixes the final round in advance. There is no search for a best test score. Calibration uses only its assigned sample.
 - One SQLite transaction appends each tree and advances its position and checksum together. A restarted worker reconstructs feature medians, seeded draws and logits from the stored prefix. Committed trees are replayed without refitting. A stale writer cannot advance an old prefix. Use the same machine, environment and inputs for resume. Keep a changed experiment or runtime in a fresh store.
 - Only a complete prefix can produce a return. The destination reconstructs the model configuration and temperature scaling with the supplied trees, checks every method and row before loading local labels and requires identical decisions and at most 1e-10 absolute difference in raw, calibrated and final probabilities. Tiny differences that flip a decision fail verification. The check does not independently retrain each tree.

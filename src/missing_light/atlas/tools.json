@@ -2209,7 +2209,7 @@
     "level": "Standard",
     "command": "case.replay",
     "action": "Replay a saved run and check numerical drift and environment changes.",
-    "keywords": "run reproducible replay seed version",
+    "keywords": "run reproducible replay seed version backup restore database snapshot recover",
     "related": [
       "J08",
       "J10"

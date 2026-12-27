@@ -10,6 +10,7 @@ from .job_plan import estimate, load, prepare
 from .job_store import accept, export_results, store
 from .jobs import Budget, inspect_job
 from .jobs import run as execute
+from .storage import staged_directory
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -44,7 +45,8 @@ def configure(parser: argparse.ArgumentParser) -> None:
 
 def dispatch(args: argparse.Namespace) -> Document:
     if args.action == "prepare":
-        plan = prepare(args.source, args.out)
+        with staged_directory(args.out) as folder:
+            plan = prepare(args.source, folder)
         return dict(request=plan.id, targets=len(plan.tasks))
     request = load(args.source)
     if args.action == "estimate":
@@ -59,7 +61,8 @@ def dispatch(args: argparse.Namespace) -> Document:
         if args.action == "status":
             return inspect_job(db, request, args.target)
         if args.action == "export":
-            return dict(request=request.id, targets=export_results(db, request, args.out))
+            with staged_directory(args.out) as folder:
+                return dict(request=request.id, targets=export_results(db, request, folder))
         added = accept(db, request, args.bundle)
         return dict(request=request.id, targets=len(request.tasks), added=added)
 

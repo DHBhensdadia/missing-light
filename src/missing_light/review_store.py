@@ -158,6 +158,21 @@ class Ledger:
         )
         return case
 
+    def verify_copy(self, value: object) -> Document:
+        """Check the receipt of this exact snapshot, including historical exports."""
+        snapshot = exchange(value)
+        checksum = fingerprint(snapshot)
+        row = self.db.execute(
+            "SELECT signal,audience FROM issued WHERE checksum=?", (checksum,)
+        ).fetchone()
+        if (
+            not row
+            or row[1] != snapshot["audience"]
+            or fingerprint([self.check, row[0]]) != snapshot["case"]
+        ):
+            raise CaseError("No matching issuance. Keep the file private and export again.")
+        return dict(issued=True, audience=row[1], checksum=checksum)
+
     def merge(self, value: object) -> Document:
         reply = fields(
             value, {"parent", "author", "method", "mask", "reason", "bin", "access", "fit"}

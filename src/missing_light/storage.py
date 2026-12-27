@@ -2,6 +2,7 @@
 
 import os
 import sqlite3
+import tempfile
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
@@ -13,11 +14,44 @@ def _private(path: str, flags: int) -> int:
     return os.open(path, flags, 0o600)
 
 
+def _unused(path: Path) -> None:
+    if path.exists() or path.is_symlink():
+        raise FileExistsError("Choose a new output path.")
+
+
+@contextmanager
+def staged_directory(path: Path) -> Iterator[Path]:
+    """Build a bundle away from its final name in a trusted, single-writer directory."""
+    _unused(path)
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".ml-stage-") as work:
+        staged = Path(work) / "bundle"
+        yield staged
+        _unused(path)
+        staged.rename(path)
+
+
+@contextmanager
+def staged_file(path: Path) -> Iterator[Path]:
+    """Publish closed files without an interval where only a prefix is visible."""
+    _unused(path)
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".ml-stage-") as work:
+        staged = Path(work) / "data"
+        yield staged
+        if os.name == "nt":
+            # Windows rename refuses an occupied destination.
+            staged.rename(path)
+        else:
+            # POSIX rename could overwrite a file created during the write.
+            os.link(staged, path)
+
+
 def write_private(path: Path, data: bytes | str) -> None:
-    """Create exclusively. Apply the mode before any bytes are visible."""
+    """Sync a new private file before publishing its name."""
     raw = data.encode("utf-8") if isinstance(data, str) else data
-    with open(path, "xb", opener=_private) as stream:
+    with staged_file(path) as staged, open(staged, "xb", opener=_private) as stream:
         stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
 
 
 def check_directory(path: Path) -> None:

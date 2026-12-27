@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from astropy.io.votable import parse_single_table  # type: ignore[import-untyped]
 
+from missing_light import snapshots
 from missing_light.cli import main
 from missing_light.evidence import CaseError, Document, digest
 from missing_light.folio_case import build, packed, verify
@@ -225,6 +226,15 @@ def test_quarantined_lesson_and_sealed_rounds(data: Path, tmp_path: Path) -> Non
     recovered = tmp_path / "recovered.html"
     advance(course, path, recovered)
     assert recovered.read_bytes() == second.read_bytes()
+    backup = tmp_path / "course-backup"
+    restored = tmp_path / "restored"
+    restored.mkdir()
+    receipt = snapshots.create(course / "instructor.db", backup)
+    assert receipt["store"] == "practice"
+    snapshots.restore(backup, restored / "instructor.db", receipt["sha256"])
+    regenerated = tmp_path / "regenerated.html"
+    advance(restored, path, regenerated)
+    assert regenerated.read_bytes() == second.read_bytes()
     path.write_bytes(packed(response(page, "proceed", "both")))
     with pytest.raises(CaseError, match="sealed"):
         advance(course, path, tmp_path / "changed.html")
