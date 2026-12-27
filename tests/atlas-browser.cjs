@@ -109,12 +109,25 @@ async function check(browser) {
       return s.head + JSON.stringify(book.example) + s.tail;
     }),
   );
-  await upload("file", "private-test.html", file);
+  await click("trySeries");
+  await click("related-J12");
+  const [picker] = await Promise.all([
+    p.waitForEvent("filechooser"),
+    click("choose"),
+  ]);
+  await picker.setFiles({
+    name: "private-test.html",
+    mimeType: "text/html",
+    buffer: file,
+  });
   await p.waitForSelector("#return");
   await checkProbe("105");
+  await inspector.locator("#table:focus").waitFor();
+  assert.equal(await text("issue"), "");
   await inspector.locator("#next").click();
   await checkProbe("106");
   await click("return");
+  await click("home");
   await click("showEntries");
   const place = await download(() => button("Save bookmark"));
   assert(!place.includes("private-test") && !place.includes("Simulated star"));
@@ -135,7 +148,9 @@ async function check(browser) {
   await upload("file", "moved.html", file);
   await p.waitForSelector("#return");
   await checkProbe("106");
+  await inspector.locator("#table:focus").waitFor();
   await click("return");
+  await click("loadReport");
   await upload(
     "file",
     "fake.html",

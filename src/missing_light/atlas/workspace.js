@@ -811,7 +811,10 @@ function resume(s, anchor = null, origin = document.activeElement) {
 
   $("context").hidden = $("active").hidden = false;
   for (const r of sessions.values()) r.frame.inert = r !== s;
-  $("return").focus();
+  // A newly loaded sandbox cannot always take focus from its parent after
+  // the file picker closes. Hand it focus before requesting a specific control.
+  if (anchor) s.frame.focus({ preventScroll: true });
+  else $("return").focus();
   requestAnimationFrame(() => {
     if (active !== s) return;
     if (anchor) s.anchor = anchor;
