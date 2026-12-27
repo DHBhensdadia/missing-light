@@ -32,6 +32,17 @@ def dispatch(root: Path, value: object) -> Document:
     if name == "inventory":
         return desk_science.inventory(data)
     with desk_archive.journal(root) as db:
+        if name == "run_file":
+            saved = desk_science.record(db, data["id"])
+            return dict(file=desk_archive.pack(encode(saved).encode()))
+        if name == "bands":
+            from .desk_transits import bands
+
+            return bands(db, data)
+        if name == "transit_example":
+            from .desk_transits import example
+
+            return example(db, data.get("partial") is True)
         if name == "register":
             return dict(**desk_archive.register(db), jobs=desk_jobs.listing(root))
         if name == "import":

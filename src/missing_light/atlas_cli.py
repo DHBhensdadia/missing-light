@@ -60,7 +60,17 @@ def workspace(parser: argparse.ArgumentParser, *, local: bool = False) -> str:
     )
     if local:
         script += "\n" + "\n".join(
-            asset(name) for name in ("workbench.js", "acquisition.js", "analysis.js", "work.js")
+            asset(name)
+            for name in (
+                "workbench.js",
+                "acquisition.js",
+                "analysis.js",
+                "signal_plots.js",
+                "signal_search.js",
+                "signal_fit.js",
+                "signals.js",
+                "work.js",
+            )
         )
     bridge = asset("reader.js")
     template = asset("workspace.html").replace("@SCRIPT@", script)
@@ -102,7 +112,7 @@ def workspace(parser: argparse.ArgumentParser, *, local: bool = False) -> str:
         "CSS": asset("workspace.css")
         + "\n"
         + asset("library.css")
-        + ("\n" + asset("workbench.css") if local else ""),
+        + ("\n" + asset("workbench.css") + "\n" + asset("signals.css") if local else ""),
         "ALLOW": " ".join(allowed),
         "PAYLOAD": encode(payload).replace("<", r"\u003c"),
     }

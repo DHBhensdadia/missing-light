@@ -61,10 +61,39 @@ async function exercise(browser, link) {
   assert.match(await p.innerText("#task-jobs"), /1 of 2 verified/);
   await click("allTargets");
   assert.match(await p.innerText("#task-jobs"), /2 of 2 verified/);
+  await click("station-search");
+  await click("signal-example");
+  await click("scanPeriods");
+  await click("station-fold");
+  const identity = p.locator("#task-fold .nativeReading strong");
+  const exposure = async () =>
+    (await identity.innerText()).split("Cadence ")[1];
+  const before = await exposure();
+  assert(before);
+  await p.getByRole("button", { name: "Swap clocks" }).click();
+  assert.equal(await exposure(), before);
+  await p.selectOption("#primaryClock", "0");
+  await p.selectOption("#foldScale", "transit");
+  assert.equal(await exposure(), before);
+  await p.selectOption("#epochChoice", "1");
+  assert.match(await identity.innerText(), /No contribution/);
+  await click("station-measure");
+  await click("fitContacts");
+  await p.selectOption("#measureEvent", "1");
+  assert.match(await p.innerText("#task-measure"), /withheld/);
+  await click("station-fold");
   await p.setViewportSize({ width: 320, height: 800 });
   assert.equal(
     await p.evaluate(() => document.documentElement.scrollWidth),
     320,
+  );
+  assert.deepEqual(
+    await p.evaluate(() =>
+      Array.from(document.querySelectorAll("[id]"))
+        .filter((n) => document.getElementById(n.id) !== n)
+        .map((n) => n.id),
+    ),
+    [],
   );
   assert.deepEqual(errors, []);
 }
