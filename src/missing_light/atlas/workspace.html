@@ -7,16 +7,16 @@
       content="default-src 'none'; script-src @ALLOW@; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'self'"
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Missing Light · Tool atlas</title>
+    <title>Missing Light · Study library</title>
     <style>
       @CSS@;
     </style>
   </head>
-  <body>
-    <a class="skip" href="#results">Skip to tools</a>
+  <body data-page="library">
+    <a class="skip" href="#library">Skip to content</a>
     <header id="mast">
       <div class="wrap row">
-        <button id="home" aria-label="Missing Light · Atlas home">
+        <button id="home" aria-label="Missing Light · Study library">
           <svg aria-hidden="true" viewBox="0 0 36 36">
             <circle cx="18" cy="18" r="14" />
             <path d="M1 16h10l4 7h6l4-7h10M18 1v5m0 24v5" /></svg
@@ -24,9 +24,16 @@
         </button>
         <strong id="active" hidden></strong>
         <div class="row actions">
-          <button id="return" hidden>← Tool atlas</button>
+          <button id="return" hidden>← Back</button>
           <button id="context" hidden>Related tools</button>
-          <button id="example">Try example</button>
+          <button id="toStudy" hidden>Series A</button>
+          <button id="methods">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            >Find methods
+          </button>
+
           <button id="reports" hidden>Reports</button>
           <button id="open">
             <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -38,7 +45,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="8" />
               <path fill="currentColor" d="M12 4a8 8 0 0 1 0 16z" /></svg
-            >Display
+            >Display &amp; help
           </button>
         </div>
       </div>
@@ -51,12 +58,156 @@
     <div id="alerts" hidden class="row">
       <span role="alert" id="issue"></span><button id="dismiss">Dismiss</button>
     </div>
-    <div id="desk">
+    <main id="library" tabindex="-1">
+      <div id="cover">
+        <div id="instrument" aria-hidden="true">
+          <svg id="drawing" viewBox="0 0 680 500"></svg>
+          <canvas id="optical"></canvas>
+        </div>
+        <div class="wrap introductionDesk">
+          <div class="eyebrow imprint">Local workspace</div>
+          <h1>Study library</h1>
+          <p>
+            Open a report from this computer or inspect a simulated dip in
+            starlight.
+          </p>
+          <div class="cluster">
+            <button id="loadReport" class="bright">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M2 19V5h7l2 3h10v3M2 19l3-8h18l-3 8Z" /></svg
+              >Open report
+            </button>
+            <button id="trySeries">
+              Try Series A <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="cluster">
+            <button id="restore" class="textLink">Restore bookmark</button>
+            <button
+              id="showEntries"
+              class="textLink"
+              hidden
+              aria-controls="register"
+              aria-expanded="false"
+            >
+              Show open studies
+            </button>
+          </div>
+          <input type="file" id="bookmarkFile" accept=".json" hidden />
+        </div>
+        <div id="opticalLegend" class="wrap">
+          <span id="modeLabel">Optical illustration</span>
+          <div class="cluster" id="opticTools" hidden>
+            <button id="section">Cutaway</button
+            ><button id="turn">Rotate</button><button id="pause">Pause</button>
+          </div>
+        </div>
+      </div>
+      <section
+        class="wrap"
+        id="register"
+        aria-label="Open studies"
+        tabindex="-1"
+        hidden
+      >
+        <div class="row">
+          <h2>Open in this tab</h2>
+          <span>Cleared on reload</span
+          ><button id="hideEntries">Hide filenames</button>
+        </div>
+        <div id="entries"></div>
+      </section>
+      <div class="wrap footnote">
+        Offline <span>Files stay on this computer</span>
+      </div>
+    </main>
+    <main class="wrap" id="study" tabindex="-1" hidden>
+      <div class="row studyTop">
+        <button id="libraryLink" class="textLink">← Library</button>
+        <div class="cluster">
+          <button id="saveStudy">Save bookmark</button
+          ><button id="inspectSeries">Full inspection ↗</button>
+        </div>
+      </div>
+      <div class="eyebrow imprint">Simulation · Series A · Revision 1</div>
+      <div class="row titleLine">
+        <h1>Window loss</h1>
+        <strong id="loss"></strong>
+      </div>
+      <p id="conclusion"></p>
+      <div class="measurement">
+        <section aria-label="Light curve">
+          <div class="row axis">
+            <span>Flux · electron / s</span><span>Hours from centre</span>
+          </div>
+          <svg
+            id="profile"
+            role="img"
+            aria-labelledby="profileName profileNote"
+          ></svg>
+          <p id="profileNote" class="sr">
+            Nine included fluxes and three window medians. The time marks below
+            the axis indicate one rejected reading and one missing flux. Choose
+            a cadence below or read the ledger.
+          </p>
+          <div class="row axis">
+            <span>Cadence</span><span>In time order · evenly spaced</span>
+          </div>
+          <div id="cadences" role="group" aria-label="Choose cadence"></div>
+        </section>
+        <section id="probe" aria-label="Selected exposure">
+          <div class="row">
+            <h2 id="probeTitle"></h2>
+            <div class="cluster">
+              <button id="earlier" aria-label="Previous exposure">←</button
+              ><button id="later" aria-label="Next exposure">→</button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="contribution"></p>
+            <dl id="reading"></dl>
+          </div>
+          <button id="checkNext" class="textLink"></button>
+        </section>
+      </div>
+      <details id="calculation">
+        <summary>How was the loss measured?</summary>
+        <div id="estimate"></div>
+      </details>
+      <details id="ledger">
+        <summary>Exposure ledger · 11 rows</summary>
+        <div tabindex="0" role="region" aria-label="Exposure table">
+          <table>
+            <thead>
+              <tr>
+                <th>Cadence</th>
+                <th>Source row</th>
+                <th>TDB offset · d</th>
+                <th>Flux · electron / s</th>
+                <th>Quality</th>
+                <th>Use</th>
+              </tr>
+            </thead>
+            <tbody id="records"></tbody>
+          </table>
+        </div>
+      </details>
+      <div id="routes" class="cluster">Related methods</div>
+    </main>
+    <dialog id="relink" aria-labelledby="relinkTitle">
+      <h2 id="relinkTitle">Locate the report</h2>
+      <p id="matchHint"></p>
+      <div class="cluster">
+        <button data-close>Cancel</button
+        ><button id="locateFile" class="bright">Choose report</button>
+      </div>
+    </dialog>
+    <div id="desk" hidden>
       <section class="horizon" aria-label="Tool finder">
         <canvas id="limb" aria-hidden="true"></canvas>
         <div class="wrap introduction">
-          <div class="eyebrow" id="inventory">14 questions / 179 tools</div>
-          <h1>Tool atlas</h1>
+          <div class="eyebrow" id="inventory">8 collections / 179 methods</div>
+          <h1>Method atlas</h1>
           <div class="search">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <circle cx="10" cy="10" r="7" />
@@ -75,6 +226,11 @@
           </div>
         </div>
       </section>
+      <section
+        class="wrap"
+        id="collections"
+        aria-label="Browse collections"
+      ></section>
       <div class="wrap workspace">
         <nav id="index" aria-label="Browse by question">
           <button id="browse" aria-expanded="false" aria-controls="sections">
@@ -88,6 +244,7 @@
         </nav>
         <main id="results" tabindex="-1">
           <div class="row crumbs">
+            <button id="browseFamilies">Collections</button>
             <button id="back" hidden>← Back</button>
             <span class="eyebrow" id="location"></span>
             <button id="pin" hidden></button>
@@ -107,10 +264,13 @@
     </div>
     <dialog id="settings" aria-labelledby="displayTitle">
       <div class="row">
-        <h2 id="displayTitle">Atlas display</h2>
+        <h2 id="displayTitle">Display &amp; help</h2>
         <button data-close>Done</button>
       </div>
       <p>Preview changes here. Each report keeps its own display settings.</p>
+      <div class="specimen">
+        ● Included <b>◇ Selected</b> × Flagged – Missing
+      </div>
       <label
         >Palette
         <select id="theme">
@@ -131,6 +291,27 @@
         <button id="reset">Defaults</button
         ><button id="undo">Undo changes</button>
       </div>
+      <button id="exportDisplay">Save display settings</button>
+      <details>
+        <summary>Keyboard and recovery</summary>
+        <p>
+          Use Tab to move, Enter to choose and Escape to close. In Series A use
+          the arrow keys on a cadence. Use Find methods to look up a task or an
+          ID.
+        </p>
+        <p>
+          Restore a settings file or study bookmark from the library. For a
+          moved report, select the same original file. A new version needs a new
+          bookmark. Save notes separately in the report before closing this tab.
+        </p>
+        <p><span id="edition"></span> · Bookmark format 1</p>
+        <p>
+          For an installation problem, run <code>missing-light doctor</code> in
+          your terminal and follow the installation guide for your version.
+          Restoring a bookmark leaves the installation unchanged.
+        </p>
+      </details>
+      <p role="status" id="saveStatus"></p>
     </dialog>
     <dialog id="shelf" aria-labelledby="reportTitle">
       <div class="row">

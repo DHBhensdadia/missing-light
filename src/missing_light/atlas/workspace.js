@@ -2,6 +2,9 @@
 const $ = (id) => document.getElementById(id);
 const book = JSON.parse($("catalog").textContent);
 const { tools, topics, inputs, commands, shells } = book;
+let page = "library",
+  seriesOpen = false,
+  onLightingChange = () => {};
 const ids = Object.keys(tools);
 const pinned = new Set();
 const sessions = new Map();
@@ -45,12 +48,14 @@ function apply(p) {
   $("density").value = root.dataset.density = p.density;
   $("still").checked = p.still;
   root.toggleAttribute("data-still", p.still);
+  onLightingChange();
   paint();
   if (still()) positionDial();
 }
 let prior;
 $("display").onclick = () => {
   cancelOpening();
+  $("saveStatus").textContent = "";
   prior = preferences();
   $("settings").showModal();
 };
@@ -136,6 +141,8 @@ function relevant(id) {
   );
 }
 function group(key) {
+  if (book.guide.pages[key]) return book.guide.pages[key].methods;
+  if (key === "collections") return [];
   if (key === "all") return ids;
   if (key === "pins") return [...pinned];
   if (key === "open") return ids.filter(relevant);
@@ -149,7 +156,12 @@ const filters = {
   open: ["With open reports", "↗"],
 };
 const groupTitle = (key) =>
-  topics[key]?.name || filters[key]?.[0] || shells[key.slice(5)].title;
+  key === "collections"
+    ? "Collections"
+    : book.guide.pages[key]?.title ||
+      topics[key]?.name ||
+      filters[key]?.[0] ||
+      shells[key.slice(5)].title;
 function navigation() {
   const key = selected ? selected[0] : query ? "" : filter;
   $("browse").textContent = key
@@ -164,6 +176,7 @@ function navigation() {
 }
 function visit(key) {
   stash();
+  page = "atlas";
   filter = key;
   selected = query = "";
   $("browse").setAttribute("aria-expanded", "false");
@@ -193,10 +206,11 @@ let revision = 0,
 
 document.querySelector(".skip").onclick = (e) => {
   e.preventDefault();
-  $("results").focus();
+  $(page === "atlas" ? "results" : page).focus();
 };
 function stash() {
   const state = {
+    page,
     filter,
     selected,
     query,
@@ -217,6 +231,12 @@ function move() {
   orient();
 }
 function orient() {
+  if (page !== "atlas" || (filter === "collections" && !selected && !query)) {
+    const el = page === "atlas" ? $("query") : $(page);
+    el.focus({ preventScroll: true });
+    scrollTo(0, 0);
+    return;
+  }
   $("heading").focus({ preventScroll: true });
   if (
     !selected &&
@@ -231,6 +251,13 @@ function orient() {
 function select(id, source) {
   stash();
   if (source) saved.get(revision).focus = source;
+  if (page !== "atlas") {
+    page = "atlas";
+    query = "";
+    filter = "collections";
+    selected = "";
+    trail = [];
+  }
   trail = [...trail, selected || "index"];
   selected = id;
   move();
@@ -246,13 +273,18 @@ addEventListener("popstate", (e) => {
   stash();
   if (active) leave();
   revision = e.state.atlas;
-  ({ filter, selected, query, trail } = old);
+  ({ page, filter, selected, query, trail } = old);
   render();
   document
     .querySelectorAll("#content details")
     .forEach((d, i) => (d.open = old.expanded[i]));
   const focus = $(old.focus);
-  (focus || $("heading")).focus({ preventScroll: true });
+  (focus?.getClientRects().length
+    ? focus
+    : page === "atlas"
+      ? $("query")
+      : $(page)
+  ).focus({ preventScroll: true });
   scrollTo(0, old.y);
 });
 function result(id, related = false) {
@@ -389,7 +421,18 @@ $("pin").onclick = () => {
   navigation();
 };
 function render() {
+  showPage();
+  if (page !== "atlas") return;
   navigation();
+  const browsing = filter === "collections" && !selected && !query;
+  $("collections").hidden = !browsing;
+  $("desk").querySelector(".workspace").hidden = browsing;
+  if (browsing) {
+    $("query").value = "";
+    $("clear").hidden = true;
+    positionDial();
+    return;
+  }
   if ($("query").value !== query) $("query").value = query;
   $("clear").hidden = !query;
   $("back").hidden = !trail.length;
@@ -408,10 +451,20 @@ function render() {
       ? list.length
         ? "Search results"
         : "No matching tools"
-      : topics[filter]?.question || groupTitle(filter);
+      : book.guide.pages[filter]?.question ||
+        topics[filter]?.question ||
+        groupTitle(filter);
     $("status").textContent =
       label + " in " + (query ? "search" : groupTitle(filter));
     if (!list.length) {
+      const proposal = correction(query);
+      if (proposal)
+        $("content").append(
+          button("Search for “" + proposal + "”", () => {
+            find(proposal);
+            $("query").focus();
+          }),
+        );
       $("content").append(
         node(
           "p",
@@ -457,7 +510,7 @@ $("clear").onclick = () => {
 };
 $("home").onclick = () => {
   if (active) leave();
-  visit("A");
+  navigate("library");
   scrollTo(0, 0);
   $("home").focus();
 };
@@ -467,7 +520,9 @@ const MAX_BYTES = 32 * 1024 * 1024;
 let expected,
   atlasScroll = 0,
   atlasFocus = null;
-function pick(view) {
+let requiredPlace = null;
+function pick(view, place = null) {
+  requiredPlace = place;
   cancelOpening();
   expected = view;
   $("file").value = "";
@@ -512,7 +567,8 @@ addEventListener("keydown", (event) => {
 });
 $("file").onchange = () => {
   const file = $("file").files[0],
-    view = expected;
+    view = expected,
+    place = requiredPlace;
   if (!file) return;
   cancelOpening();
   alertUser();
@@ -529,9 +585,17 @@ $("file").onchange = () => {
   reader.onerror = () => {
     if (pending === task) failure(task);
   };
-  reader.onload = () => {
+  reader.onload = async () => {
+    if (pending !== task) return;
+    const digest = await identity(reader.result);
     if (pending !== task) return;
     finish(task);
+    if (place && digest !== place.identity) {
+      alertUser(
+        "Report does not match the bookmark. Your open work is unchanged. Restore the bookmark and choose the original file.",
+      );
+      return;
+    }
     try {
       const text = new TextDecoder("utf-8", { fatal: true })
         .decode(reader.result)
@@ -561,7 +625,25 @@ $("file").onchange = () => {
         // Preserve original numeric precision. Never insert supplied markup into a document.
         const anchor =
           view && tools[selected]?.view === key ? tools[selected].anchor : null;
-        openReport(key, file.name, raw, anchor, false, task.origin);
+        if (
+          place &&
+          place.row !== null &&
+          (key !== "inspect" ||
+            !Array.isArray(data.rows) ||
+            place.row >= data.rows.length)
+        )
+          break;
+        openReport(
+          key,
+          file.name,
+          raw,
+          place ? place.anchor : anchor,
+          false,
+          task.origin,
+          digest,
+          place?.row,
+          place?.display,
+        );
         return;
       }
       alertUser(
@@ -591,7 +673,7 @@ function example() {
       true,
     );
 }
-$("example").onclick = example;
+
 function atCapacity() {
   if (sessions.size >= 6) {
     alertUser(
@@ -608,12 +690,19 @@ function openReport(
   anchor,
   demo = false,
   origin = document.activeElement,
+  digest = null,
+  row = null,
+  display = null,
 ) {
   if (atCapacity()) return;
   const { head, tail } = shells[view];
   const frame = node("iframe");
   const label = ++ticket + " · " + name;
   const s = {
+    display,
+    digest,
+    row: demo ? sampleIndex : row,
+    opened: new Date(),
     id: ticket,
     view,
     label,
@@ -666,10 +755,21 @@ window.addEventListener("message", (e) => {
     (s) => s.frame.contentWindow === e.source,
   );
   if (!s || !e.data) return;
-  if (e.data.event === "ready" && !s.ready) {
+  if (
+    s.view === "inspect" &&
+    e.data.event === "position" &&
+    active === s &&
+    Number.isSafeInteger(e.data.row) &&
+    e.data.row >= 0
+  ) {
+    s.row = e.data.row;
+    if (s.demo && seriesOpen && book.example.rows[s.row]) sampleIndex = s.row;
+  }
+  if (e.data.event === "ready" && !s.ready && pending === s) {
     finish(s);
     s.ready = true;
     $("reports").hidden = false;
+    if (s.display) apply(s.display);
     resume(s, s.anchor, s.origin);
   }
   if (e.data.event === "error") failure(s);
@@ -692,7 +792,18 @@ function resume(s, anchor = null, origin = document.activeElement) {
     atlasFocus = origin;
   }
   active = s;
-  $("desk").hidden = $("example").hidden = $("display").hidden = true;
+  onLightingChange();
+  $("desk").hidden =
+    $("library").hidden =
+    $("study").hidden =
+    $("display").hidden =
+      true;
+  $("return").textContent =
+    page === "atlas"
+      ? "← Atlas"
+      : page === "study"
+        ? "← Series A"
+        : "← Library";
   $("stage").inert = $("return").hidden = false;
   document.body.classList.add("reading");
   $("active").textContent = s.label;
@@ -703,8 +814,19 @@ function resume(s, anchor = null, origin = document.activeElement) {
   $("return").focus();
   requestAnimationFrame(() => {
     if (active !== s) return;
+    if (anchor) s.anchor = anchor;
     s.frame.contentWindow.postMessage(
-      { event: "locate", anchor, still: still() },
+      {
+        event: "locate",
+        anchor,
+        still: still(),
+        row:
+          s.view === "inspect"
+            ? s.demo && seriesOpen
+              ? sampleIndex
+              : s.row
+            : null,
+      },
       "*",
     );
   });
@@ -718,13 +840,15 @@ function leave() {
     $("context").hidden =
     $("active").hidden =
       true;
-  $("desk").hidden = $("example").hidden = $("display").hidden = false;
+  $("display").hidden = false;
   const priorId = atlasFocus?.id;
   render();
   const current = priorId ? $(priorId) : null;
-  (current && !current.hidden
+  (current && current.getClientRects().length
     ? current
-    : document.querySelector("#content .primary") || $("heading")
+    : page === "atlas"
+      ? document.querySelector("#content .primary") || $("query")
+      : $(page)
   ).focus({ preventScroll: true });
   scrollTo(0, atlasScroll);
   alertUser();
@@ -755,6 +879,13 @@ function shelf() {
         $("discard").showModal();
       }),
     );
+    if (!s.demo && s.digest)
+      r.append(
+        button("Save bookmark", () => {
+          $("shelf").close();
+          saveReport(s);
+        }),
+      );
     list.append(r);
   }
   if (!$("shelf").open) $("shelf").showModal();
@@ -770,7 +901,7 @@ $("remove").onclick = () => {
   if (!sessions.size) {
     $("shelf").close();
     $("reports").hidden = true;
-    $("open").focus();
+    (page === "library" ? $("loadReport") : $("open")).focus();
   } else {
     shelf();
     $("shelf").querySelector("button").focus();
@@ -935,5 +1066,3 @@ new ResizeObserver(() => {
   resizeTimer = setTimeout(paint, 160);
 }).observe(canvas);
 reduced.addEventListener("change", positionDial);
-apply(initial);
-render();

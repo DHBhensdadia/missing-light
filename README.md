@@ -41,7 +41,7 @@ Create the [offline tool atlas](docs/atlas.md) in a new file.
 uv run --locked missing-light atlas atlas.html
 ```
 
-Open `atlas.html` in a browser. Try the simulated event, search for a task or open a trusted Missing Light HTML report. You can switch between reports and the tool index without reloading an observation. Save any drafts before closing or refreshing the tab.
+Open `atlas.html` in a browser. From the study library, choose **Try Series A**, **Find methods** or **Open report** for a trusted Missing Light HTML report. The library and portable bookmarks are available in the current source tree. The 0.1.0 distribution retains its original atlas. You can switch between reports and the tool index without reloading an observation. Save any drafts before closing or refreshing the tab.
 
 ## Audit observations
 

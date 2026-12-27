@@ -1,0 +1,514 @@
+{
+  "families": [
+    {
+      "name": "Study desk",
+      "pages": [
+        "library",
+        "study",
+        "atlas",
+        "preferences"
+      ]
+    },
+    {
+      "name": "Observations",
+      "pages": [
+        "target",
+        "inventory",
+        "intake",
+        "curve",
+        "baseline",
+        "variability"
+      ]
+    },
+    {
+      "name": "Period and shape",
+      "pages": [
+        "search",
+        "fold",
+        "sparse",
+        "measure",
+        "fit"
+      ]
+    },
+    {
+      "name": "Source and rivals",
+      "pages": [
+        "field",
+        "source",
+        "discrimination",
+        "coincidences",
+        "challenge"
+      ]
+    },
+    {
+      "name": "Reliability",
+      "pages": [
+        "uncertainty",
+        "reference",
+        "trials",
+        "recovery",
+        "model",
+        "replay",
+        "population"
+      ]
+    },
+    {
+      "name": "Observation planning",
+      "pages": [
+        "forecast",
+        "campaign",
+        "instruments",
+        "timing",
+        "orbital"
+      ]
+    },
+    {
+      "name": "Review and publication",
+      "pages": [
+        "queue",
+        "review",
+        "history",
+        "export",
+        "practice"
+      ]
+    },
+    {
+      "name": "Runs and transfer",
+      "pages": [
+        "estimate",
+        "jobs",
+        "transfer",
+        "reproduce",
+        "monitor"
+      ]
+    }
+  ],
+  "pages": {
+    "library": {
+      "title": "Study library",
+      "question": "Where did I leave off?",
+      "methods": []
+    },
+    "study": {
+      "title": "Open study",
+      "question": "What was I trying to establish?",
+      "methods": []
+    },
+    "atlas": {
+      "title": "Method atlas",
+      "question": "What can I do with this evidence?",
+      "methods": []
+    },
+    "preferences": {
+      "title": "Display, help and recovery",
+      "question": "Can I use this setup comfortably and recover it?",
+      "methods": []
+    },
+    "target": {
+      "title": "Target identity",
+      "question": "Which star do these names describe?",
+      "methods": [
+        "A02",
+        "A10"
+      ]
+    },
+    "inventory": {
+      "title": "Archive and sample",
+      "question": "Which products and targets are represented?",
+      "methods": [
+        "A01",
+        "A07",
+        "A13"
+      ]
+    },
+    "intake": {
+      "title": "Import and clock",
+      "question": "Can these observations share a time axis?",
+      "methods": [
+        "A03",
+        "A04",
+        "A08",
+        "A09",
+        "A11"
+      ]
+    },
+    "curve": {
+      "title": "Exposure and event",
+      "question": "Which exposures support this dip?",
+      "methods": [
+        "J01",
+        "J02",
+        "J12"
+      ]
+    },
+    "baseline": {
+      "title": "Reduction comparison",
+      "question": "Which processing decision moved the result?",
+      "methods": [
+        "A05",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B11",
+        "B12",
+        "B13"
+      ]
+    },
+    "variability": {
+      "title": "Noise and rotation",
+      "question": "Is the structure repeating, correlated or isolated?",
+      "methods": [
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "L09"
+      ]
+    },
+    "search": {
+      "title": "Period search",
+      "question": "Which recurrence merits inspection?",
+      "methods": [
+        "C01",
+        "C02",
+        "C03",
+        "C06",
+        "C11",
+        "C12"
+      ]
+    },
+    "fold": {
+      "title": "Cycles and aliases",
+      "question": "Which period explains the covered cycles?",
+      "methods": [
+        "A12",
+        "C04",
+        "C05",
+        "J03",
+        "H10",
+        "E01"
+      ]
+    },
+    "sparse": {
+      "title": "Sparse events",
+      "question": "What can one or two events constrain?",
+      "methods": [
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C14",
+        "G13"
+      ]
+    },
+    "measure": {
+      "title": "Depth and contacts",
+      "question": "Which samples set the depth and duration?",
+      "methods": [
+        "D01",
+        "D02",
+        "D03",
+        "D06",
+        "D12",
+        "H01",
+        "J05"
+      ]
+    },
+    "fit": {
+      "title": "Physical interpretation",
+      "question": "What follows from these assumptions?",
+      "methods": [
+        "D04",
+        "D05",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D13",
+        "D14"
+      ]
+    },
+    "field": {
+      "title": "Aperture and pixels",
+      "question": "Whose light enters this aperture?",
+      "methods": [
+        "A06",
+        "E12",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "J04"
+      ]
+    },
+    "source": {
+      "title": "Missing-light location",
+      "question": "Where does the change originate?",
+      "methods": [
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F12",
+        "F13"
+      ]
+    },
+    "discrimination": {
+      "title": "Competing explanations",
+      "question": "What would contradict the preferred explanation?",
+      "methods": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E13"
+      ]
+    },
+    "coincidences": {
+      "title": "Shared clocks and artefacts",
+      "question": "Is this recurrence shared across stars or detectors?",
+      "methods": [
+        "C13",
+        "E07",
+        "E11",
+        "M04"
+      ]
+    },
+    "challenge": {
+      "title": "Host predictions",
+      "question": "Which new observation could distinguish these hosts?",
+      "methods": [
+        "F11",
+        "H08",
+        "M02",
+        "M03",
+        "M08"
+      ]
+    },
+    "uncertainty": {
+      "title": "Uncertainty and alarms",
+      "question": "Which uncertainty could overturn the inference?",
+      "methods": [
+        "H02",
+        "H03",
+        "H05",
+        "H06",
+        "H09",
+        "H11"
+      ]
+    },
+    "reference": {
+      "title": "Reference sets and splits",
+      "question": "Which examples are independent enough to test?",
+      "methods": [
+        "I01",
+        "I02",
+        "I03"
+      ]
+    },
+    "trials": {
+      "title": "Controlled trials",
+      "question": "What changed when only the signal or method changed?",
+      "methods": [
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I15"
+      ]
+    },
+    "recovery": {
+      "title": "Sensitivity and misses",
+      "question": "Could this search have seen the event?",
+      "methods": [
+        "H04",
+        "I08",
+        "I09",
+        "I10",
+        "I12",
+        "M01"
+      ]
+    },
+    "model": {
+      "title": "Learning and calibration",
+      "question": "When should this model abstain?",
+      "methods": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G12",
+        "H07",
+        "I11"
+      ]
+    },
+    "replay": {
+      "title": "Historical replay",
+      "question": "What was knowable on the decision date?",
+      "methods": [
+        "G08",
+        "G09",
+        "G10",
+        "G14",
+        "I13",
+        "I14",
+        "M05"
+      ]
+    },
+    "forecast": {
+      "title": "Observing window",
+      "question": "Can the entire visit fit?",
+      "methods": [
+        "K01",
+        "K02",
+        "K03",
+        "K04"
+      ]
+    },
+    "campaign": {
+      "title": "Campaign and returns",
+      "question": "Which visit can rule something out?",
+      "methods": [
+        "K05",
+        "K06",
+        "K07",
+        "K13",
+        "M06"
+      ]
+    },
+    "instruments": {
+      "title": "Joint evidence",
+      "question": "Can different instruments support one orbit?",
+      "methods": [
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "L11"
+      ]
+    },
+    "timing": {
+      "title": "Timing and dynamics",
+      "question": "Does the orbital clock drift?",
+      "methods": [
+        "K12",
+        "L01",
+        "L02",
+        "L03",
+        "L04"
+      ]
+    },
+    "orbital": {
+      "title": "Orbital light and shape",
+      "question": "Which patterns survive a different explanation?",
+      "methods": [
+        "L05",
+        "L06",
+        "L07",
+        "L08"
+      ]
+    },
+    "queue": {
+      "title": "Survey triage",
+      "question": "What deserves limited review time?",
+      "methods": [
+        "G11",
+        "H12",
+        "J06",
+        "L10",
+        "M07",
+        "N04"
+      ]
+    },
+    "review": {
+      "title": "Independent review",
+      "question": "Where do independent judgements disagree?",
+      "methods": [
+        "J07",
+        "N08"
+      ]
+    },
+    "history": {
+      "title": "Evidence history",
+      "question": "Why did this interpretation change?",
+      "methods": [
+        "J08"
+      ]
+    },
+    "export": {
+      "title": "Report and handoff",
+      "question": "What would the recipient actually receive?",
+      "methods": [
+        "J09",
+        "J10",
+        "N09"
+      ]
+    },
+    "practice": {
+      "title": "Teaching and practice",
+      "question": "Can I explain the measurement before seeing the answer?",
+      "methods": [
+        "J11",
+        "J13"
+      ]
+    },
+    "estimate": {
+      "title": "Run preparation",
+      "question": "What will this job use and produce?",
+      "methods": [
+        "N01"
+      ]
+    },
+    "jobs": {
+      "title": "Jobs and recovery",
+      "question": "What finished and what can resume?",
+      "methods": [
+        "N02",
+        "N03"
+      ]
+    },
+    "transfer": {
+      "title": "Portable exchange",
+      "question": "Can the other machine return a compatible result?",
+      "methods": []
+    },
+    "reproduce": {
+      "title": "Reproduce a run",
+      "question": "Can I reconstruct this exact result?",
+      "methods": [
+        "N05"
+      ]
+    },
+    "monitor": {
+      "title": "Release and observation watch",
+      "question": "What changed outside this study?",
+      "methods": [
+        "N06",
+        "N07",
+        "N10"
+      ]
+    },
+    "population": {
+      "title": "Population inference",
+      "question": "Which pattern survives selection effects?",
+      "methods": [
+        "L12",
+        "L13",
+        "L14"
+      ]
+    }
+  }
+}
