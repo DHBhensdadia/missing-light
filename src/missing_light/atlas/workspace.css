@@ -246,7 +246,8 @@ h3 {
   color: var(--quiet);
 }
 input[type="search"] {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   border: 0;
   background: none;
   outline: 0;
@@ -262,6 +263,8 @@ input::-webkit-search-cancel-button {
   display: none;
 }
 #clear {
+  flex: none;
+  white-space: nowrap;
   font-size: 0.88rem;
   min-height: 2.4rem;
   color: var(--cold);
@@ -698,7 +701,16 @@ iframe[inert] {
 }
 
 #opening {
-  padding: 0.5rem 5%;
+  position: fixed;
+  z-index: 5;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(27rem, 94%);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.75rem 0.55rem 1rem;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
   background: var(--paper);
   color: var(--cold);
 }

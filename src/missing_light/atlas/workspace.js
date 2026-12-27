@@ -46,9 +46,11 @@ function apply(p) {
   $("still").checked = p.still;
   root.toggleAttribute("data-still", p.still);
   paint();
+  if (still()) positionDial();
 }
 let prior;
 $("display").onclick = () => {
+  cancelOpening();
   prior = preferences();
   $("settings").showModal();
 };
@@ -208,6 +210,7 @@ function stash() {
   saved.set(revision, state);
 }
 function move() {
+  cancelOpening();
   revision = ++sequence;
   history.pushState({ atlas: revision }, "");
   render();
@@ -236,6 +239,7 @@ $("back").onclick = () => history.back();
 history.scrollRestoration = "manual";
 history.replaceState({ atlas: 0 }, "");
 addEventListener("popstate", (e) => {
+  cancelOpening();
   if (e.state?.atlas === undefined || e.state.atlas === revision) return;
   const old = saved.get(e.state.atlas);
   if (!old) return;
@@ -337,6 +341,18 @@ function detail(id) {
     node("p", "Run in a local terminal. This command only shows usage."),
     ...reference(t.command),
   );
+  if (t.command === "case.replay") {
+    route.append(
+      node("h3", "Protect the working database"),
+      node(
+        "p",
+        "Save one database and keep its checksum separately. Restore to a new file before replaying the run.",
+      ),
+      ...reference("snapshot.create"),
+      ...reference("snapshot.verify"),
+      ...reference("snapshot.restore"),
+    );
+  }
   if (t.command === "review.attach") {
     route.append(
       node("h3", "Before sharing"),
@@ -345,6 +361,11 @@ function detail(id) {
         "Preview a paired signal for the team or public. Check which notes travel with the profile before saving a local copy.",
       ),
       ...reference("review.export"),
+      node(
+        "p",
+        "After an interruption, confirm that the coordinator recorded the saved copy.",
+      ),
+      ...reference("review.verify"),
     );
   }
   if (t.command === "classify.fit" || t.command.startsWith("jobs.")) {
@@ -408,6 +429,7 @@ function render() {
   positionDial();
 }
 function find(s) {
+  cancelOpening();
   if (selected || trail.length) {
     stash();
     selected = "";
@@ -446,6 +468,7 @@ let expected,
   atlasScroll = 0,
   atlasFocus = null;
 function pick(view) {
+  cancelOpening();
   expected = view;
   $("file").value = "";
   $("file").click();
@@ -455,56 +478,108 @@ $("more").onclick = () => {
   $("shelf").close();
   pick();
 };
-$("file").onchange = async () => {
+function startOpening(s, message) {
+  pending = s;
+  $("open").setAttribute("aria-busy", "true");
+  $("opening").hidden = false;
+  $("progress").textContent = message;
+  s.timer = setTimeout(() => failure(s), 15000);
+}
+function cancelOpening(restoreFocus = false) {
+  const s = pending;
+  if (!s) return;
+  finish(s);
+  if (s.reader) s.reader.abort();
+  if (s.frame) {
+    sessions.delete(s.frame);
+    s.frame.remove();
+  }
+  if (restoreFocus) {
+    const target =
+      s.origin?.isConnected &&
+      s.origin !== document.body &&
+      s.origin.getClientRects().length
+        ? s.origin
+        : active
+          ? $("return")
+          : $("open");
+    target.focus({ preventScroll: true });
+  }
+}
+$("cancel").onclick = () => cancelOpening(true);
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && pending) cancelOpening(true);
+});
+$("file").onchange = () => {
   const file = $("file").files[0],
     view = expected;
   if (!file) return;
+  cancelOpening();
   alertUser();
+  if (atCapacity()) return;
   if (!file.name.toLowerCase().endsWith(".html") || file.size > MAX_BYTES) {
     alertUser(
       "Choose a Missing Light HTML report up to 32 MiB. Larger reports can be opened separately.",
     );
     return;
   }
-  try {
-    const text = new TextDecoder("utf-8", { fatal: true })
-      .decode(await file.arrayBuffer())
-      .replace(/\r\n/g, "\n");
-    for (const [key, shell] of Object.entries(shells)) {
-      if (!text.startsWith(shell.head) || !text.endsWith(shell.tail)) continue;
-      if (view && view !== key) {
-        alertUser(
-          "This is a " +
-            shell.title +
-            " report. Choose " +
-            shells[view].title +
-            " for this tool, or use Open report to inspect it separately.",
-        );
+  const reader = new FileReader();
+  const task = { reader, origin: document.activeElement };
+  startOpening(task, "Reading local report…");
+  reader.onerror = () => {
+    if (pending === task) failure(task);
+  };
+  reader.onload = () => {
+    if (pending !== task) return;
+    finish(task);
+    try {
+      const text = new TextDecoder("utf-8", { fatal: true })
+        .decode(reader.result)
+        .replace(/\r\n/g, "\n");
+      for (const [key, shell] of Object.entries(shells)) {
+        if (!text.startsWith(shell.head) || !text.endsWith(shell.tail))
+          continue;
+        if (view && view !== key) {
+          alertUser(
+            "This is a " +
+              shell.title +
+              " report. Choose " +
+              shells[view].title +
+              " for this tool, or use Open report to inspect it separately.",
+          );
+          return;
+        }
+        const raw = text.slice(shell.head.length, -shell.tail.length);
+        const data = JSON.parse(raw);
+        if (
+          !data ||
+          typeof data !== "object" ||
+          Array.isArray(data) ||
+          raw.includes("<")
+        )
+          break;
+        // Preserve original numeric precision. Never insert supplied markup into a document.
+        const anchor =
+          view && tools[selected]?.view === key ? tools[selected].anchor : null;
+        openReport(key, file.name, raw, anchor, false, task.origin);
         return;
       }
-      const raw = text.slice(shell.head.length, -shell.tail.length);
-      const data = JSON.parse(raw);
-      if (
-        !data ||
-        typeof data !== "object" ||
-        Array.isArray(data) ||
-        raw.includes("<")
-      )
-        break;
-      // Preserve original numeric precision. Never insert supplied markup into a document.
-      const anchor =
-        view && tools[selected]?.view === key ? tools[selected].anchor : null;
-      openReport(key, file.name, raw, anchor);
-      return;
+      alertUser(
+        "Unrecognised report or changed layout. Regenerate it with this version and choose the new HTML file. Original reports stay unchanged.",
+      );
+    } catch {
+      cancelOpening();
+      alertUser("Cannot read that report. Check the local file and try again.");
     }
-    alertUser(
-      "Unrecognised report or changed layout. Regenerate it with this version and choose the new HTML file. Original reports stay unchanged.",
-    );
+  };
+  try {
+    reader.readAsArrayBuffer(file);
   } catch {
-    alertUser("Cannot read that report. Check the local file and try again.");
+    failure(task);
   }
 };
 function example() {
+  cancelOpening();
   const s = [...sessions.values()].find((s) => s.demo);
   if (s) resume(s);
   else
@@ -517,21 +592,37 @@ function example() {
     );
 }
 $("example").onclick = example;
-function openReport(view, name, raw, anchor, demo = false) {
+function atCapacity() {
   if (sessions.size >= 6) {
     alertUser(
       "Six reports are open. Save any drafts, then close a report before opening another.",
     );
-    return;
+    return true;
   }
-  if (pending) {
-    alertUser("Wait for the current report to finish opening.");
-    return;
-  }
+  return false;
+}
+function openReport(
+  view,
+  name,
+  raw,
+  anchor,
+  demo = false,
+  origin = document.activeElement,
+) {
+  if (atCapacity()) return;
   const { head, tail } = shells[view];
   const frame = node("iframe");
   const label = ++ticket + " · " + name;
-  const s = { id: ticket, view, label, frame, ready: false, demo, anchor };
+  const s = {
+    id: ticket,
+    view,
+    label,
+    frame,
+    ready: false,
+    demo,
+    anchor,
+    origin,
+  };
   frame.title = label;
   frame.inert = true;
   frame.setAttribute(
@@ -546,10 +637,7 @@ function openReport(view, name, raw, anchor, demo = false) {
     raw +
     tail;
   sessions.set(frame, s);
-  pending = s;
-  $("open").setAttribute("aria-busy", "true");
-  $("opening").hidden = false;
-  s.timer = setTimeout(() => failure(s), 15000);
+  startOpening(s, "Opening " + shells[view].title + "…");
   $("readers").append(frame);
   // Establish the child viewport before its synchronous plot routines run.
   if (!frame.clientWidth || !frame.clientHeight) {
@@ -567,11 +655,8 @@ function finish(s) {
   }
 }
 function failure(s) {
-  finish(s);
-  if (!s.ready) {
-    sessions.delete(s.frame);
-    s.frame.remove();
-  }
+  if (pending === s) cancelOpening(true);
+  else if (!s.ready) return;
   alertUser(
     "This report could not be displayed reliably. Check the original in its own window and regenerate from the saved inputs.",
   );
@@ -585,7 +670,7 @@ window.addEventListener("message", (e) => {
     finish(s);
     s.ready = true;
     $("reports").hidden = false;
-    resume(s, s.anchor);
+    resume(s, s.anchor, s.origin);
   }
   if (e.data.event === "error") failure(s);
   if (e.data.event === "bookmark" && active === s)
@@ -598,12 +683,13 @@ window.addEventListener("message", (e) => {
     );
   }
 });
-function resume(s, anchor = null) {
+function resume(s, anchor = null, origin = document.activeElement) {
+  cancelOpening();
   if (!s.ready) return;
   alertUser();
   if (!active) {
     atlasScroll = scrollY;
-    atlasFocus = document.activeElement;
+    atlasFocus = origin;
   }
   active = s;
   $("desk").hidden = $("example").hidden = $("display").hidden = true;
@@ -624,6 +710,7 @@ function resume(s, anchor = null) {
   });
 }
 function leave() {
+  cancelOpening();
   active = null;
   document.body.classList.remove("reading");
   $("stage").inert =
@@ -650,6 +737,7 @@ $("context").onclick = () => {
 };
 let closing = null;
 function shelf() {
+  cancelOpening();
   const list = $("shelfList");
   list.replaceChildren();
   for (const s of sessions.values()) {
@@ -709,6 +797,15 @@ function paint() {
     h = canvas.clientHeight;
   if (!w || !h || !ctx) return;
   const scale = Math.min(devicePixelRatio, 1.5);
+  const theme = root.dataset.theme;
+  if (
+    geometry &&
+    geometry.w === w &&
+    geometry.h === h &&
+    geometry.scale === scale &&
+    geometry.theme === theme
+  )
+    return;
   const width = (canvas.width = Math.round(w * scale)),
     height = (canvas.height = Math.round(h * scale));
   const paper = root.dataset.theme === "paper",
@@ -716,7 +813,7 @@ function paint() {
   const cx = w * (w < 610 ? 1.07 : 0.775),
     cy = h * 1.45,
     r = h * 1.08;
-  geometry = { cx, cy, r, scale, w, paper, mono };
+  geometry = { cx, cy, r, scale, w, h, theme, paper, mono };
   const img = ctx.createImageData(width, height),
     v = img.data;
   let seed = 827;
@@ -831,7 +928,12 @@ function positionDial() {
   }
   animation = requestAnimationFrame(step);
 }
-new ResizeObserver(() => paint()).observe(canvas);
+// Scale the previous texture during live resize. Rebuild once the viewport settles.
+let resizeTimer;
+new ResizeObserver(() => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(paint, 160);
+}).observe(canvas);
 reduced.addEventListener("change", positionDial);
 apply(initial);
 render();

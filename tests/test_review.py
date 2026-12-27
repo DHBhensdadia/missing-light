@@ -424,3 +424,42 @@ def test_preview_issues_nothing_and_save_matches_reviewed_content(
         assert "through" not in exported["body"] and "seq" not in exported
     assert main([*cmd, "public", "--save", str(tmp_path / "public.json")]) == 0
     assert json.loads((tmp_path / "public.json").read_bytes()) == public
+
+
+def test_check_issuance_after_interrupted_export(
+    frozen: Document, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from missing_light import snapshots
+
+    db = tmp_path / "coordinator"
+    rid = frozen["allocation"]["order"][0]
+    initialize(db, frozen)
+    with open_ledger(db) as ledger:
+        for author in ("North", "South"):
+            ledger.accept(returned(frozen, author, [rid]))
+    saved = tmp_path / "copy.json"
+    with pytest.raises(InterruptedError), open_ledger(db) as ledger:
+        save(saved, ledger.share(rid, "team"))
+        raise InterruptedError
+    args = ["review", "verify", str(db), str(saved), "--json"]
+    before = db.read_bytes()
+    assert main(args) == 2
+    assert "Keep the file private" in json.loads(capsys.readouterr().out)["error"]
+    assert before == db.read_bytes()
+    with open_ledger(db) as ledger:
+        issued = ledger.share(rid, "team")
+    assert main(args) == 0
+    assert json.loads(capsys.readouterr().out) == dict(
+        issued=True, audience="team", checksum=issued["checksum"]
+    )
+    backup = tmp_path / "backup"
+    recovered = tmp_path / "restored"
+    receipt = snapshots.create(db, backup)
+    assert receipt["store"] == "review"
+    snapshots.restore(backup, recovered, receipt["sha256"])
+    assert main(["review", "verify", str(recovered), str(saved)]) == 0
+    changed = deepcopy(issued)
+    changed["snapshot"]["annotations"] = []
+    changed["checksum"] = fingerprint(changed["snapshot"])
+    save(saved, changed)
+    assert main(args) == 2

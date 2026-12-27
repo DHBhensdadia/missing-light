@@ -29,6 +29,8 @@ Keep the generated file and local reports in a [private workspace](privacy.md). 
 
 Open only trusted HTML reports produced by your installation. The reader checks the entire surrounding template and extracts an inert data record. It uses the installed layout and scripts inside an isolated frame. This format check cannot authenticate the scientific inputs or their author. Verify a shared [case](folio.md) separately.
 
+While a report is opening, use **Cancel** or Escape to keep the current view. Navigation or another selection supersedes the unfinished request. A cancelled read cannot replace a later view. Browser parsing and drawing may finish their current step before processing cancellation. Search for **backup** to find the [database recovery commands](snapshots.md). Save drafts separately.
+
 Each report is a snapshot of a local file. Reports with the same name get separate session numbers. If the source changes, open it again and compare the target, revision and evidence before continuing. Re-render an incompatible report from the original inputs or open the original separately. Do not edit a verified case bundle in place. Some controls require a particular result or mode. A missing action leaves the existing selection alone.
 
 Up to six reports of 32 MiB each can be open at once. Use a standalone window for larger reports, original [investigation bookmarks](linked.md) or browser features restricted inside frames, such as printing or downloads. The atlas keeps live views, searches, settings and pins only in this open tab. **Save private drafts and return files before refreshing, closing a report or leaving the page.** Check that any requested download completed. Keep every original file and resulting download private.

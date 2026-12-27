@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from missing_light import snapshots
 from missing_light.cli import main
 from missing_light.evidence import CaseError, Document, encode
 from missing_light.survey_budget import evaluate, population_interval, workload
@@ -226,7 +227,13 @@ def test_late_delivery_and_repeat(study: Path, tmp_path: Path) -> None:
     if os.name == "posix":
         assert db.stat().st_mode & 0o077 == 0
     assert start["cursor"] == 1 and start["gaps"] == [2] and start["duplicates"] == 1
+    backup = tmp_path / "backup"
+    restored = tmp_path / "restored"
+    receipt = snapshots.create(db, backup)
+    assert receipt["store"] == "watch"
+    snapshots.restore(backup, restored, receipt["sha256"])
     current = watch(study / "backfill.json", db)
+    assert watch(study / "backfill.json", restored) == current
     assert current["cursor"] == 3 and not current["gaps"]
     assert [e["kind"] for e in current["additions"]] == ["reprocessed", "new sector"]
     assert current["coverage"][0]["missing"] == []

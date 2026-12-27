@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Missing Light · Tool atlas</title>
     <style>
-      @CSS@
+      @CSS@;
     </style>
   </head>
   <body>
@@ -43,7 +43,10 @@
         </div>
       </div>
     </header>
-    <div id="opening" role="status" hidden>Opening a local report…</div>
+    <div id="opening" class="row" hidden>
+      <span id="progress" role="status"></span>
+      <button id="cancel" aria-label="Cancel opening report">Cancel</button>
+    </div>
     <noscript>Enable JavaScript to use this offline atlas.</noscript>
     <div id="alerts" hidden class="row">
       <span role="alert" id="issue"></span><button id="dismiss">Dismiss</button>

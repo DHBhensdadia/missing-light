@@ -321,3 +321,45 @@ def test_visible_memory_ceiling_and_unlimited_worker(tmp_path: Path) -> None:
     assert memory_group(membership, tmp_path) == (900, 175)
     membership.write_text("0::/../../")
     assert memory_group(membership, tmp_path) == (None, None)
+
+
+def test_process_exit_during_tree_commit_and_restored_resume(
+    job: Request, tmp_path: Path, demo: Path
+) -> None:
+    from missing_light import snapshots
+
+    code = """
+import os,sys
+from contextlib import contextmanager
+from pathlib import Path
+from missing_light import training_store as ts
+from missing_light.training_plan import load
+transaction = ts.transaction
+@contextmanager
+def interrupted(db):
+    with transaction(db):
+        yield
+        if db.execute("SELECT count(*) FROM steps").fetchone()==(3,):
+            os._exit(71)
+ts.transaction=interrupted
+ts.run(load(Path(sys.argv[1])),Path('worker.db'),limit=5)
+"""
+    process = subprocess.run(
+        [sys.executable, "-I", "-c", code, str(demo / "request")], cwd=tmp_path, timeout=60
+    )
+    assert process.returncode == 71
+    db = tmp_path / "worker.db"
+    assert run(job, db, status=True)["completed"] == 2
+    backup = tmp_path / "backup"
+    receipt = snapshots.create(db, backup)
+    assert receipt["records"] == 2
+    resume = tmp_path / "resumed"
+    snapshots.restore(backup, resume, receipt["sha256"])
+    result = run(job, resume, limit=2)
+    assert (result["reused"], result["added"], result["completed"]) == (2, 2, 4)
+    assert run(job, db, status=True)["completed"] == 2
+    with closing(sqlite3.connect(db, autocommit=True)) as con:
+        con.execute("DELETE FROM steps WHERE position=0")
+    with pytest.raises(CaseError, match="training step"):
+        snapshots.create(db, tmp_path / "bad")
+    assert not (tmp_path / "bad").exists()

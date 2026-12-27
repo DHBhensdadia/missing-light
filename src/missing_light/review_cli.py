@@ -57,6 +57,8 @@ def configure(parser: argparse.ArgumentParser) -> None:
     refit.add_argument("--reason", required=True)
     refit.add_argument("--access", choices=["private", "team", "public"], default="private")
     refit.add_argument("--save", type=Path, required=True)
+    check = cmd("verify", "check an exchange file against the coordinator's issuance record")
+    check.add_argument("case", type=Path)
     merge = cmd("attach", "recompute and append an independent analysis")
     merge.add_argument("analysis", type=Path)
 
@@ -104,6 +106,9 @@ def perform(args: argparse.Namespace) -> Document:
         )
         save(result)
         return dict(author=args.author, fit=result["fit"], access=args.access)
+    if args.action == "verify":
+        with open_ledger(args.database, readonly=True) as ledger:
+            return ledger.verify_copy(read(args.case))
     if args.action == "export" and args.preview:
         if args.expect is not None:
             raise CaseError("Use --expect with --save after reviewing the preview.")

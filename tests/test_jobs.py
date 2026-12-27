@@ -346,3 +346,40 @@ def test_terminal_help_and_unscored_trials(
     out = capsys.readouterr().out
     assert "unsupported" in out and "score unavailable" in out
     assert "\x1b" not in out and max(map(len, out.splitlines())) < 80
+
+
+def test_resume_recovered_worker(plan: Request, tmp_path: Path) -> None:
+    from missing_light import snapshots
+
+    path = tmp_path / "local.db"
+    with store(path) as db:
+        assert run(db, plan, Budget(targets=1))["added"] == 1
+        preserved = read_result(db, plan, plan.tasks[0])
+        backup = tmp_path / "saved.db"
+        receipt = snapshots.create(path, backup)
+    recovered = tmp_path / "recovered.db"
+    assert snapshots.restore(backup, recovered, receipt["sha256"]) == receipt
+    with store(recovered) as db:
+        assert run(db, plan, Budget())["added"] == 2
+        assert read_result(db, plan, plan.tasks[0]) == preserved
+        assert run(db, plan, Budget())["added"] == 0
+    with store(path) as db:
+        assert inspect_job(db, plan)["verified"] == 1
+        db.execute("UPDATE results SET data=x'01'")
+    with pytest.raises(CaseError, match="Damaged"):
+        snapshots.create(path, tmp_path / "bad.db")
+    assert not (tmp_path / "bad.db").exists()
+
+
+def test_incomplete_cli_export_leaves_no_bundle(plan: Request, tmp_path: Path) -> None:
+    path = tmp_path / "local.db"
+    with store(path) as db:
+        assert run(db, plan, Budget(targets=1))["added"] == 1
+    output = tmp_path / "reply"
+    args = ["jobs", "export", str(plan.directory), "--store", str(path), "--out", str(output)]
+    assert main(args) == 2
+    assert not output.exists()
+    with store(path) as db:
+        assert run(db, plan, Budget())["added"] == 2
+    assert main(args) == 0
+    assert (output / "receipt.json").is_file()

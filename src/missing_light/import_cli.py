@@ -8,6 +8,7 @@ from textwrap import fill
 from .evidence import CaseError, Document, decode, encode, integer, read_input, read_regular
 from .fits_source import LIMIT, integrity
 from .ingestion import ingest
+from .storage import staged_directory
 from .targets import resolve
 
 
@@ -84,7 +85,8 @@ def _read(args: argparse.Namespace) -> Document:
     if args.row is not None:
         integer(args.row, "row", 0, len(report["rows"]) - 1)
     if args.save:
-        result.save(args.save, raw, pixels)
+        with staged_directory(args.save) as folder:
+            result.save(folder, raw, pixels)
     return report
 
 

@@ -37,6 +37,7 @@ from . import (
     replay_cli,
     review_cli,
     signals_cli,
+    snapshot_cli,
     sparse_cli,
     survey_cli,
     training_cli,
@@ -242,6 +243,11 @@ def command_parser() -> argparse.ArgumentParser:
             "case", help="record and replay a local investigation", allow_abbrev=False
         )
     )
+    snapshot_cli.configure(
+        commands.add_parser(
+            "snapshot", help="back up or restore one local store", allow_abbrev=False
+        )
+    )
     doctor = commands.add_parser(
         "doctor",
         help="check the local installation",
@@ -256,6 +262,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = command_parser()
     args = parser.parse_args(argv)
 
+    if args.command == "snapshot":
+        return snapshot_cli.run(args)
     if args.command == "atlas":
         return atlas_cli.run(args, parser)
 
