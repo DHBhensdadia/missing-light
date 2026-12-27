@@ -53,6 +53,9 @@ jobs:
         run: uv run --locked pytest -q
       - name: Test installed wheel
         run: uv run --locked python scripts/verify_wheel.py
+      - name: Verify candidate archives and installed test coverage
+        if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.14'
+        run: uv run --locked python scripts/accept_candidate.py "$RUNNER_TEMP/candidate"
 
   verify:
     name: ${{ github.event_name == 'workflow_dispatch' && 'Apple silicon verification' || 'Runtime verification' }}
