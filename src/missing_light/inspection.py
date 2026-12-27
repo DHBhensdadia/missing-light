@@ -12,6 +12,7 @@ from statistics import median
 
 from .evidence import CaseError, Document, Observation, encode, read_input
 from .measurement import BANDS, METHOD, Window, compute
+from .storage import write_private
 
 
 def configure(cmd: argparse.ArgumentParser) -> None:
@@ -142,8 +143,7 @@ def run(args: argparse.Namespace) -> int:
         window = Window(args.center, args.duration_hours, args.seed, minimum=args.minimum)
         data = evidence(obs, window, simulated=args.simulated)
         content = render(data)
-        with args.output.open("x", encoding="utf-8", newline="\n") as output:
-            output.write(content)
+        write_private(args.output, content)
         print(
             f"Saved inspector with {len(data['rows'])} timed samples. "
             "Keep this file private with your observation."

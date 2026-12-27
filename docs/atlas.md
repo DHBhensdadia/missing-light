@@ -8,6 +8,8 @@ uv run --offline --no-sync missing-light atlas atlas.html
 
 Open the file in a current browser with JavaScript enabled. No server, upload or network connection is required. The file contains a simulated event, the installed command reference, a task index and local report readers. Opening the atlas alone reads no observations.
 
+Keep the generated file and local reports in a [private workspace](privacy.md). Search **privacy** for the review export commands. The atlas can show their usage. The coordinator runs them in a separate terminal.
+
 ## Find a scientific task
 
 - Browse by question, use **All tools** or search across groups. Try `RV`, `TTV`, `BLS`, `F06` or “why did we miss a signal”. Enter opens the first match. The arc tracks the current group. It contains no measurement.

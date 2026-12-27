@@ -1,11 +1,10 @@
 """Reconcile local, numbered survey notices and later backfills in one transaction."""
 
-import sqlite3
-from contextlib import closing
 from pathlib import Path
 
 from .evidence import CaseError, Document, decode, encode, fields, integer, read_input, text
 from .reference import identifier, rows, star
+from .storage import database
 
 LIMIT = 10000
 
@@ -130,7 +129,7 @@ def watch(feed: Path, state: Path) -> Document:
     if state.is_symlink() or state.resolve() == feed.resolve():
         raise CaseError("Choose a separate local watch database.")
     identity = encode(dict(version=1, stream=stream, targets=targets))
-    with closing(sqlite3.connect(state)) as db, db:
+    with database(state, create=True) as db, db:
         db.execute("BEGIN IMMEDIATE")
         tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if not tables:

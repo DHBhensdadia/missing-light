@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .evidence import CaseError, Document, decode, digest, encode, fields, read_input
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -78,12 +79,10 @@ def run(args: argparse.Namespace) -> int:
         if args.save:
             if d["prediction"] is None:
                 raise CaseError("A prediction needs a primary score of 3 and three cycles.")
-            with args.save.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(encode(d["prediction"]) + "\n")
+            write_private(args.save, encode(d["prediction"]) + "\n")
         if args.html:
             page = render_view(d, "transit")
-            with args.html.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(page)
+            write_private(args.html, page)
         if args.json:
             print(encode(d))
         else:

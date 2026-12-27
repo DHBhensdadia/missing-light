@@ -23,6 +23,7 @@ from .evidence import (
 )
 from .job_plan import fingerprint, write_new
 from .reference import identifier, rows, star
+from .storage import check_directory
 from .trial_models import ARMS, Orbit, control_test, nulls, templates
 
 VERSION = "paired-photometry/1"
@@ -202,6 +203,7 @@ def build(path: Path, directory: Path) -> Document:
 
 
 def manifest_at(directory: Path) -> Document:
+    check_directory(directory)
     manifest = fields(
         decode(read_input(directory / "manifest.json")),
         {"version", "search", "curves", "commitment"},

@@ -7,7 +7,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .evidence import CaseError, Document, digest, integer, read_input
+from .evidence import CaseError, Document, digest, integer, read_input, read_regular
 from .fits_source import LIMIT, _spoc, opened
 
 # A processing version in the archive name is distinct from FITS DATA_REL.
@@ -15,11 +15,7 @@ PRODUCT = re.compile(r"tess\d{13}-s(\d{4})-(\d{16})-(\d{4})-[a-z]_(lc|fast-lc)\.
 
 
 def read_fits(path: Path) -> bytes:
-    with path.open("rb") as f:
-        raw = f.read(LIMIT + 1)
-    if len(raw) > LIMIT:
-        raise CaseError("FITS exceeds 96 MiB.")
-    return raw
+    return read_regular(path, LIMIT)
 
 
 def _positive_id(raw: str) -> int:

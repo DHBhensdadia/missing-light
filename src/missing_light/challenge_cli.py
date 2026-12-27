@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .evidence import CaseError, Document, decode, digest, encode, read_input
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -78,11 +79,9 @@ def run(args: argparse.Namespace) -> int:
         f = data["forecast"]
         page = render_view(data, "challenge") if args.html else ""
         if args.save:
-            with args.save.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(encode(f) + "\n")
+            write_private(args.save, encode(f) + "\n")
         if args.html:
-            with args.html.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(page)
+            write_private(args.html, page)
         if args.json:
             print(encode(data))
         else:

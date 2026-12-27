@@ -2246,7 +2246,7 @@
     "level": "Conditional",
     "command": "review.attach",
     "action": "Attach the independent refit without overwriting the initial judgement.",
-    "keywords": "collaboration refit adjudicate",
+    "keywords": "collaboration refit adjudicate review export preview consent sharing privacy audience",
     "related": [
       "J07",
       "J08"

@@ -1,6 +1,7 @@
 """Audit masked training, held-out ranking and coverage across observation products."""
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -149,6 +150,10 @@ def test_system_weights_and_cutoff_ties() -> None:
 def test_cache_and_frozen_encoder(training: Study, frozen: Path, tmp_path: Path) -> None:
     model, reused = fit(training, frozen.parent / "cache")
     assert encode(model) == frozen.read_text() and len(reused) == 12
+    if os.name == "posix":
+        folder = frozen.parent / "cache"
+        assert folder.stat().st_mode & 0o077 == 0
+        assert all(f.stat().st_mode & 0o077 == 0 for f in folder.iterdir())
     fresh, _ = fit(training)
     assert model == fresh
     m = model["model"]

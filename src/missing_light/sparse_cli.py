@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .evidence import CaseError, Document, encode
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -79,8 +80,7 @@ def run(args: argparse.Namespace) -> int:
         d = analyze(args.spec, args.pair, args.timing, args.controls, args.seed)
         if args.html:
             report = render_view(d, "sparse")
-            with args.html.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(report)
+            write_private(args.html, report)
         if args.json:
             print(encode(d))
         else:

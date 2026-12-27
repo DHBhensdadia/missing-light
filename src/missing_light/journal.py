@@ -1,15 +1,15 @@
 """One local question, an ordered journal and content-addressed input snapshots."""
 
-import os
 import sqlite3
 from collections.abc import Iterator
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
 from .evidence import CaseError, Document, Observation, decode, digest, encode, integer, text
+from .storage import database, write_private
 
 APPLICATION = 0x4D4C4954
 SCHEMA = 1
@@ -95,11 +95,9 @@ def _initialize(db: sqlite3.Connection) -> None:
 @contextmanager
 def transaction(path: Path, *, write: bool = False, create: bool = False) -> Iterator[Journal]:
     mode = "rw" if write or create else "ro"
-    uri = f"{path.resolve().as_uri()}?mode={mode}"
     try:
         # Closing an uncommitted connection rolls back the whole operation.
-        with closing(sqlite3.connect(uri, uri=True, autocommit=True)) as db:
-            db.execute("PRAGMA trusted_schema=OFF")
+        with database(path, readonly=mode == "ro", autocommit=True) as db:
             db.execute("BEGIN IMMEDIATE" if mode == "rw" else "BEGIN")
             if create:
                 _initialize(db)
@@ -120,7 +118,7 @@ def initialize(path: Path, question: str, by: str) -> Entry:
     data = {"case_id": str(uuid4()), "question": text(question, "question", 2048)}
     text(by, "author")
     try:
-        os.close(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+        write_private(path, b"")
     except FileExistsError as error:
         raise CaseError("Choose a new path. This file already exists.") from error
     with transaction(path, create=True) as tx:

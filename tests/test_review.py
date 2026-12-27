@@ -352,3 +352,75 @@ def test_cli_restricts_coordinator_files_and_preserves_output(
     assert form.read_bytes() == original
     assert main(["review", "receive", str(db), str(cards), "--json"]) == 2
     assert "error" in json.loads(capsys.readouterr().out)
+
+
+def test_preview_issues_nothing_and_save_matches_reviewed_content(
+    tmp_path: Path, frozen: Document, capsys: pytest.CaptureFixture[str]
+) -> None:
+    rid = frozen["allocation"]["order"][0]
+    for row in frozen["study"]["records"]:
+        if row["id"] == rid:
+            row["request"]["access"] = "public"
+    db = tmp_path / "work.sqlite"
+    initialize(db, frozen)
+    output = tmp_path / "exchange.json"
+    cmd = ["review", "export", str(db), rid, "--audience"]
+    team = [*cmd, "team"]
+    with open_ledger(db) as ledger:
+        ledger.accept(returned(frozen, "North", [rid]))
+    assert main([*team, "--preview"]) == 2
+    assert "Both independent" in capsys.readouterr().err
+    with open_ledger(db) as ledger:
+        ledger.accept(returned(frozen, "South", [rid]))
+
+    before = db.read_bytes()
+    assert main([*team, "--preview"]) == 0
+    text = capsys.readouterr().out
+    assert "no copy issued" in text and "South" in text
+    assert "North" not in text and "Central depression" not in text
+    assert main([*team, "--preview", "--json"]) == 0
+    raw = capsys.readouterr().out
+    draft = json.loads(raw)
+    original = draft["checksum"]
+    assert original in text
+    assert "North" not in raw and "South" in raw and "Central depression" in raw
+    assert set(draft["snapshot"]["annotations"][0]) == {"author", "kind", "recorded", "body"}
+    assert main([*cmd, "public", "--preview", "--json"]) == 0
+    public = json.loads(capsys.readouterr().out)
+    assert public["snapshot"]["annotations"] == []
+    assert public["checksum"] != original
+    assert list(tmp_path.iterdir()) == [db] and db.read_bytes() == before
+    analysis = refit(draft, "Delta", "central", [], "Check centre", 15, "team")
+    with pytest.raises(CaseError, match="issued copy"), open_ledger(db) as ledger:
+        ledger.merge(analysis)
+    with open_ledger(db) as ledger:
+        ledger.resolve(
+            rid,
+            "Meridian",
+            dict(bin=15, verdict="reject", confidence="medium", reason="Offset", access="team"),
+        )
+    save_args = [*team, "--save", str(output)]
+    assert main([*save_args, "--expect", original]) == 2
+    assert "preview again" in capsys.readouterr().err
+    assert not output.exists()
+    assert main([*team, "--preview", "--expect", original]) == 2
+    assert "--save" in capsys.readouterr().err
+    assert main([*team, "--preview", "--json"]) == 0
+    current = capsys.readouterr().out
+    checksum = json.loads(current)["checksum"]
+    assert "Meridian" in current
+    assert main([*team, "--save", str(db), "--expect", checksum]) == 2
+    capsys.readouterr()
+    with open_ledger(db, readonly=True) as ledger:
+        assert ledger.db.execute("SELECT count(*) FROM issued").fetchone() == (0,)
+    assert main([*save_args, "--expect", checksum]) == 0
+    assert output.read_bytes() == current.encode()
+    capsys.readouterr()
+    analysis = refit(json.loads(current), "Delta", "central", [], "Check centre", 15, "team")
+    with open_ledger(db) as ledger:
+        assert ledger.merge(analysis)["added"] == 1
+        exported = ledger.preview(rid, "team")["snapshot"]["annotations"][-1]
+        assert exported["body"]["parent"] == checksum
+        assert "through" not in exported["body"] and "seq" not in exported
+    assert main([*cmd, "public", "--save", str(tmp_path / "public.json")]) == 0
+    assert json.loads((tmp_path / "public.json").read_bytes()) == public

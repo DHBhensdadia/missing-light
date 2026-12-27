@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .evidence import CaseError, encode
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -23,8 +24,7 @@ def run(args: argparse.Namespace) -> int:
         data = analyze(args.plan)
         if args.html:
             page = render_view(data, "recovery")
-            with args.html.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(page)
+            write_private(args.html, page)
         if args.json:
             print(encode(data))
         else:

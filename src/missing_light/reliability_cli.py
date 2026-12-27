@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .evidence import CaseError, Document, encode
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -99,8 +100,7 @@ def run(args: argparse.Namespace) -> int:
         d = dict(version="reliability/1", mode=args.mode, **compute(args))
         if args.html:
             page = render_view(d, "reliability")
-            with args.html.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(page)
+            write_private(args.html, page)
         if args.json:
             print(encode(d))
         else:

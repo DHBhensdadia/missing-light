@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .evidence import CaseError, encode
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -63,8 +64,7 @@ def run(args: argparse.Namespace) -> int:
         else:
             result = score(study, args.model)
             if output:
-                with output.open("x", encoding="utf-8", newline="\n") as file:
-                    file.write(render_view(result, "orbital"))
+                write_private(output, render_view(result, "orbital"))
             if args.json:
                 print(encode(result))
             else:

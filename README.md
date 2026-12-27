@@ -2,6 +2,8 @@
 
 Tools for investigating dips in stellar brightness and identifying which star in a crowded field dimmed. The initial focus is TESS photometry. The local tools keep a record of selections and judgements, measure loss in supplied windows and replay those measurements against the original evidence. Start with a local TESS SPOC light curve, mapped personal observations or a prepared table.
 
+Before working with observations, set up a [private workspace](docs/privacy.md). The guide covers older jobs, files that can travel to a worker, review permissions and recovery copies.
+
 ## Check your installation
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run these commands from the checkout. CI uses uv 0.14.0. The default is Python 3.14, with support for 3.12 through 3.14. Initial setup needs access to Python and package downloads unless they are already cached.

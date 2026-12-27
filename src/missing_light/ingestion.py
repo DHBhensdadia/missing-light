@@ -24,6 +24,7 @@ from .evidence import (
     number,
     text,
 )
+from .storage import write_private
 
 META = ("target", "observation", "product", "release", "release_notes")
 REQUIRED = {*META, "columns", "kind", "unit", "clock", "stamp", "cadence_s"}
@@ -156,16 +157,14 @@ class ImportResult:
         if directory.exists():
             raise CaseError("Choose a new directory. Previous imports remain intact.")
         directory.mkdir(mode=0o700)
-        (directory / self.report["source_file"]).write_bytes(raw)
+        write_private(directory / self.report["source_file"], raw)
         if pixels is not None:
-            (directory / "pixels.fits").write_bytes(pixels)
+            write_private(directory / "pixels.fits", pixels)
         if "identity" not in self.report["fits"]:
-            (directory / "mapping.json").write_text(
-                encode(self.report["mapping"]), encoding="utf-8"
-            )
+            write_private(directory / "mapping.json", encode(self.report["mapping"]))
         if self.prepared is not None:
-            (directory / "table.json").write_bytes(self.prepared)
-        (directory / "audit.json").write_text(encode(self.report), encoding="utf-8")
+            write_private(directory / "table.json", self.prepared)
+        write_private(directory / "audit.json", encode(self.report))
 
 
 def ingest(

@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from .storage import write_private
+
 if TYPE_CHECKING:
     from .class_models import Checkpoint
 
@@ -135,8 +137,7 @@ def run(args: argparse.Namespace) -> int:
             raise CaseError(f"Choose a new {suffix} file.")
         if build:
             wrapper = fit(args.input)
-            with output.open("x", encoding="utf-8", newline="\n") as file:
-                file.write(encode(wrapper) + "\n")
+            write_private(output, encode(wrapper) + "\n")
             data = wrapper["model"]
             if args.json:
                 print(encode(wrapper))
@@ -150,8 +151,7 @@ def run(args: argparse.Namespace) -> int:
             result = score(args.input, args.model)
             if output:
                 page = render_view(result, "classify")
-                with output.open("x", encoding="utf-8", newline="\n") as file:
-                    file.write(page)
+                write_private(output, page)
             if args.json:
                 print(encode(result))
             else:

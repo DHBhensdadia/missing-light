@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .evidence import CaseError, Document, decimal_days, encode
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -91,8 +92,7 @@ def run(args: argparse.Namespace) -> int:
         d = analyze(args.spec, args.clock, args.origin, args.flux_state, args.host_fraction)
         if args.html:
             report = render_view(d, "contacts")
-            with args.html.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(report)
+            write_private(args.html, report)
         if args.json:
             print(encode(d))
         else:

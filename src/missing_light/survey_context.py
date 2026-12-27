@@ -5,7 +5,18 @@ import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from .evidence import CaseError, Document, decode, digest, fields, integer, number, read_input, text
+from .evidence import (
+    CaseError,
+    Document,
+    decode,
+    digest,
+    fields,
+    integer,
+    number,
+    read_input,
+    read_regular,
+    text,
+)
 
 UNITS = {
     "radius": "R_sun",
@@ -114,13 +125,10 @@ PARAMETERS = {"transitEpochBtjd", "orbitalPeriodDays", "transitDurationHours", "
 def _pdf(path: Path) -> Document:
     if not path.exists():
         return dict(status="missing", name=path.name)
-    with path.open("rb") as handle:
-        body = handle.read(64 * 1024 * 1024 + 1)
-    if (
-        len(body) > 64 * 1024 * 1024
-        or not body.startswith(b"%PDF-")
-        or b"%%EOF" not in body[-1024:]
-    ):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 64 * 1024 * 1024:
+        return dict(status="invalid", name=path.name)
+    body = read_regular(path, 64 * 1024 * 1024)
+    if not body.startswith(b"%PDF-") or b"%%EOF" not in body[-1024:]:
         return dict(status="invalid", name=path.name)
     return dict(status="present", name=path.name, sha256=digest(body))
 

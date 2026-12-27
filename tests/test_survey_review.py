@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import sqlite3
 import subprocess
 import sys
@@ -222,6 +223,8 @@ def test_partial_and_ineligible_cases(study: Path, tmp_path: Path) -> None:
 def test_late_delivery_and_repeat(study: Path, tmp_path: Path) -> None:
     db = tmp_path / "watch.sqlite"
     start = watch(study / "gap.json", db)
+    if os.name == "posix":
+        assert db.stat().st_mode & 0o077 == 0
     assert start["cursor"] == 1 and start["gaps"] == [2] and start["duplicates"] == 1
     current = watch(study / "backfill.json", db)
     assert current["cursor"] == 3 and not current["gaps"]

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .evidence import CaseError, encode, integer
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -62,8 +63,7 @@ def run(args: argparse.Namespace) -> int:
             result = wrapper["result"]
             write_new(args.save, (encode(wrapper) + "\n").encode())
             if args.html:
-                with args.html.open("x", encoding="utf-8", newline="\n") as file:
-                    file.write(render_view(result, "events"))
+                write_private(args.html, render_view(result, "events"))
             if args.json:
                 print(encode(wrapper))
             else:

@@ -14,6 +14,7 @@ from .inspection import render
 from .investigation import _findings
 from .journal import transaction
 from .measurement import Window, compute
+from .storage import write_private
 
 BINS = 64
 MAX_EVENTS = 256
@@ -219,8 +220,7 @@ def run(args: argparse.Namespace) -> int:
         clock = Clock(args.epoch, args.period_days, args.duration_hours, args.minimum)
         data = snapshot(args.case, args.revision, clock, simulated=args.simulated)
         content = render(data, linked=True)
-        with args.output.open("x", encoding="utf-8", newline="\n") as output:
-            output.write(content)
+        write_private(args.output, content)
         print(f"Saved {len(data['events'])} predicted windows. Keep the report private.")
         return 0
     except FileExistsError:

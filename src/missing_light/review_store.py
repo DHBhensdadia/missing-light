@@ -1,10 +1,9 @@
 """A private coordinator ledger. Exchange files carry only the allowed subset."""
 
 import math
-import os
 import sqlite3
 from collections.abc import Iterator
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -13,6 +12,7 @@ from .job_plan import fingerprint
 from .pixel_inputs import bounded
 from .reference import identifier, rows
 from .review_plan import AUDIENCES, PROFILE, packet, scope
+from .storage import database, write_private
 from .survey_signals import METHODS, fit, screen
 
 LABELS = ("candidate", "reject", "uncertain")
@@ -21,8 +21,8 @@ ROLE = "adjudication"
 
 
 def initialize(path: Path, data: Document) -> None:
-    os.close(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
-    with closing(sqlite3.connect(path)) as db, db:
+    write_private(path, b"")
+    with database(path) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE campaign (body TEXT NOT NULL, checksum TEXT NOT NULL)")
         db.execute("""CREATE TABLE entries(
@@ -107,7 +107,8 @@ class Ledger:
         body = validate(row, decision)
         return dict(added=self.add(rid, ROLE, author, body))
 
-    def share(self, rid: str, audience: str) -> Document:
+    def preview(self, rid: str, audience: str) -> Document:
+        """Compute the exchange without recording an issued parent."""
         row = self.locked(rid)
         if scope(audience) == "private":
             raise CaseError("Choose team or public for a local exchange copy.")
@@ -115,9 +116,25 @@ class Ledger:
         if AUDIENCES.index(row["request"]["access"]) < permissions:
             raise CaseError("The original evidence disallows that audience.")
         profile = {k: row["flux"][k] for k in PROFILE}
-        contributions = [
-            e for e in self.events[rid] if AUDIENCES.index(e["body"]["access"]) >= permissions
-        ]
+        contributions = []
+        for event in self.events[rid]:
+            body = event["body"]
+            if AUDIENCES.index(scope(body["access"])) < permissions:
+                continue
+            # Preserve attribution without exposing gaps in the private ledger.
+            keys: tuple[str, ...]
+            if event["kind"] == "reanalysis":
+                keys = ("method", "mask", "reason", "bin", "access", "fit", "parent")
+            else:
+                keys = ("verdict", "confidence", "reason", "bin", "access")
+            contributions.append(
+                dict(
+                    kind=event["kind"],
+                    author=event["author"],
+                    recorded=event["recorded"],
+                    body={key: body[key] for key in keys},
+                )
+            )
         snapshot = dict(
             version="review-case/1",
             audience=audience,
@@ -126,12 +143,20 @@ class Ledger:
             annotations=contributions,
             publication="local export only",
         )
-        checksum = fingerprint(snapshot)
+        return dict(snapshot=snapshot, checksum=fingerprint(snapshot))
+
+    def share(self, rid: str, audience: str, *, expect: str | None = None) -> Document:
+        case = self.preview(rid, audience)
+        checksum = case["checksum"]
+        if expect is not None and expect != checksum:
+            raise CaseError(
+                "Snapshot differs from the preview. Check the audience and preview again."
+            )
         self.db.execute(
             "INSERT OR IGNORE INTO issued VALUES(?,?,?,?)",
             (checksum, rid, audience, self.events[rid][-1]["seq"]),
         )
-        return dict(snapshot=snapshot, checksum=checksum)
+        return case
 
     def merge(self, value: object) -> Document:
         reply = fields(
@@ -189,11 +214,11 @@ class Ledger:
 
 
 @contextmanager
-def open_ledger(path: Path) -> Iterator[Ledger]:
+def open_ledger(path: Path, *, readonly: bool = False) -> Iterator[Ledger]:
     if not path.is_file() or path.is_symlink():
         raise CaseError("Select the private review database.")
-    with closing(sqlite3.connect(path)) as db, db:
-        db.execute("BEGIN IMMEDIATE")
+    with database(path, readonly=readonly) as db, db:
+        db.execute("BEGIN" if readonly else "BEGIN IMMEDIATE")
         yield Ledger(db)
 
 

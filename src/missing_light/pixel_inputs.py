@@ -20,6 +20,7 @@ from .evidence import (
     integer,
     number,
     read_input,
+    read_regular,
     text,
 )
 from .reference import rows
@@ -61,10 +62,7 @@ def image(a: Array) -> list[float | None]:
 
 def _read(root: Path, name: object) -> bytes:
     p = root / text(name, "local FITS path", 1024)
-    if not p.is_file():
-        raise CaseError("Select a local FITS file.")
-    with p.open("rb") as f:
-        return f.read(fits_source.LIMIT + 1)
+    return read_regular(p, fits_source.LIMIT)
 
 
 def _mask(shape: tuple[int, int], coords: object) -> Mask:

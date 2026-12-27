@@ -1,7 +1,6 @@
 """Private, relocatable measurement records with replayable revision history."""
 
 import math
-import os
 import platform
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -20,12 +19,14 @@ from .evidence import (
     encode,
     fields,
     read_input,
+    read_regular,
     text,
 )
 from .folio_tables import events, samples
 from .inspection import render_view
 from .job_plan import fingerprint
 from .reference import identifier, rows
+from .storage import write_private
 
 REQUEST = {"signal", "kind", "clock", "origin", "state", "host", "author", "reason"}
 FILES = {"spec.json", "fit.json", "exposures.xml", "events.xml", "report.html"}
@@ -40,8 +41,7 @@ def packed(value: object) -> bytes:
 def write(path: Path, raw: bytes) -> None:
     if len(raw) > MAX_RESULT:
         raise CaseError("Reduce the observing series before export.")
-    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as stream:
-        stream.write(raw)
+    write_private(path, raw)
 
 
 @contextmanager
@@ -60,7 +60,7 @@ def destination(output: Path) -> Iterator[Path]:
 def read_file(path: Path, limit: int = MAX_BYTES) -> bytes:
     if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
         raise CaseError("Missing, redirected or oversized record file.")
-    return path.read_bytes()
+    return read_regular(path, limit)
 
 
 def directory(path: Path, names: set[str]) -> None:
@@ -139,7 +139,7 @@ def validate_identity(history: list[Document], meta: Document) -> None:
 
 
 def verify(root: Path, expected: str | None = None, *, copy_to: Path | None = None) -> Document:
-    if root.is_symlink():
+    if root.is_symlink() or root.is_junction():
         raise CaseError("Select the original case directory.")
     raw = read_file(root / "manifest.json")
     if expected is not None and digest(raw) != expected:
@@ -170,7 +170,7 @@ def verify(root: Path, expected: str | None = None, *, copy_to: Path | None = No
         request = settings(meta["request"])
         validate_identity(history, meta)
         folder = root / f"v{n:02}"
-        if folder.is_symlink():
+        if folder.is_symlink() or folder.is_junction():
             raise CaseError("Redirected revision.")
         spec_raw = read_file(folder / "spec.json")
         spec = decode(spec_raw)

@@ -4,7 +4,7 @@ import shutil
 import sqlite3
 import sys
 from collections.abc import Callable, Iterator
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
 from pathlib import Path
 from time import perf_counter
 
@@ -12,6 +12,7 @@ from .classify_cli import fit_bytes
 from .evidence import CaseError, Document, decode, encode, fields, integer, number
 from .job_plan import fingerprint
 from .job_store import transaction
+from .storage import database
 from .training_plan import Request, Step, runtime
 
 APPLICATION = 0x4D4C5452
@@ -82,8 +83,7 @@ def resources(folder: Path) -> Document:
 def open_store(path: Path, request: Request, *, create: bool) -> Iterator[sqlite3.Connection]:
     if not create and not path.is_file():
         raise CaseError("No training store here. Check the path or run a pilot.")
-    with closing(sqlite3.connect(path, autocommit=True)) as db:
-        db.execute("PRAGMA trusted_schema=OFF")
+    with database(path, create=create, autocommit=True) as db:
         db.execute("PRAGMA synchronous=FULL")
         with transaction(db):
             if (
