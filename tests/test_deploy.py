@@ -96,6 +96,33 @@ def test_changed_files_block_activation_and_launch_but_allow_rollback(
         assert deploy.status(root, db)["healthy"]
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX virtual environment layout")
+def test_linux_library_alias_is_sealed_without_following_redirects(
+    deploy: ModuleType, tmp_path: Path
+) -> None:
+    runtime = tmp_path / "runtime"
+    library = runtime / "lib"
+    library.mkdir(parents=True)
+    module = library / "module.py"
+    module.write_bytes(b"original")
+    without_link = deploy.seal(tmp_path)
+    alias = runtime / "lib64"
+    alias.symlink_to("lib")
+    expected = deploy.seal(tmp_path)
+    assert expected != without_link
+    module.write_bytes(b"changed")
+    assert deploy.seal(tmp_path) != expected
+    alias.unlink()
+    alias.symlink_to("..")
+    with pytest.raises(ValueError, match="redirected"):
+        deploy.seal(tmp_path)
+    alias.unlink()
+    alias.symlink_to("lib")
+    library.rename(runtime / "moved")
+    with pytest.raises(ValueError, match="Missing"):
+        deploy.seal(tmp_path)
+
+
 def test_bad_fallback_and_failed_probe_keep_generation(
     deploy: ModuleType, root: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -53,9 +53,18 @@ def seal(folder: Path) -> str:
             if item in {".DS_Store", "Thumbs.db"}:
                 continue
             path = parent / item
-            require(path.is_file(), "Missing file or interpreter. Check the selected installation.")
+            relative = path.relative_to(folder).as_posix()
             link = os.readlink(path) if path.is_symlink() else ""
-            rows.append((path.relative_to(folder).as_posix(), link, sha(path)))
+            # Path.walk lists directory links as files. Linux venvs alias lib64 to lib.
+            if link and path.is_dir():
+                require(
+                    relative == "runtime/lib64" and link == "lib",
+                    "Unexpected redirected directory.",
+                )
+                rows.append((relative, link, "directory"))
+                continue
+            require(path.is_file(), "Missing file or interpreter. Check the selected installation.")
+            rows.append((relative, link, sha(path)))
     return hashlib.sha256(json.dumps(sorted(rows)).encode()).hexdigest()
 
 
