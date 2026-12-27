@@ -1,10 +1,10 @@
 # Check a release candidate
 
-**0.1.0rc1** is a candidate for local investigation and controlled experiments. Keep it alongside the software that created your existing work. This revision changes packaging and verification. It retains the scientific methods, database layouts and locked dependency versions.
+**0.1.0rc2** is a candidate for local investigation and controlled experiments. Keep it alongside the software that created your existing work. This revision adds [deployment and rollback tools](deployment.md). It retains the scientific methods, database layouts and locked dependency versions.
 
 ## Before switching versions
 
-1. Finish search and training jobs with their original build. Keep that environment, request and return files together. The version contributes to both worker identities. A request made with 0.1.0.dev0 requires its original build or a newly prepared experiment. Never edit a fingerprint to reuse a checkpoint.
+1. Finish search and training jobs with their original build. Keep that environment, request and return files together. The version contributes to both worker identities. A request made with 0.1.0.dev0 or 0.1.0rc1 requires its original build or a newly prepared experiment. Never edit a fingerprint to reuse a checkpoint.
 2. Back up a [private study](privacy.md), including external observations, plans, receipts and any unsaved drafts. Use [verified copies](snapshots.md) for individual databases. Try the candidate on a separate copy. Check its history and repeat a known measurement. Inspect environment differences even if the measurement agrees.
 3. Regenerate the [atlas](atlas.md) for the current version. Keep old HTML and original manifests for exact comparisons. Use the old build for an older layout or workflow when required.
 
@@ -39,13 +39,13 @@ Compare the file hashes first. Unpack the trusted source archive in a fresh priv
 
 ```sh
 uv sync --locked --no-dev --no-install-project
-uv pip install --python .venv/bin/python --no-deps --no-index ../missing_light-0.1.0rc1-py3-none-any.whl
+uv pip install --python .venv/bin/python --no-deps --no-index ../missing_light-0.1.0rc2-py3-none-any.whl
 uv pip check --python .venv/bin/python
 .venv/bin/missing-light doctor
 .venv/bin/missing-light atlas ../my-atlas.html
 ```
 
-On Windows the executables are under `.venv\Scripts`. Use the environment's installed command directly. An ordinary project sync can replace the wheel with an editable installation. For the runtime walkthrough, run `python scripts/verify_wheel.py --wheel ../missing_light-0.1.0rc1-py3-none-any.whl` with a supported interpreter and uv available.
+On Windows the executables are under `.venv\Scripts`. Use the environment's installed command directly. An ordinary project sync can replace the wheel with an editable installation. For the runtime walkthrough, run `python scripts/verify_wheel.py --wheel ../missing_light-0.1.0rc2-py3-none-any.whl` with a supported interpreter and uv available.
 
 ## What the checks establish
 
