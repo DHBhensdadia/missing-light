@@ -8,3 +8,8 @@
 *.pt binary
 *.pth binary
 *.onnx binary
+
+# Support and operator checks live in the checkout, outside the Python distribution.
+.github/maintenance export-ignore
+.github/SUPPORT.md export-ignore
+.github/SECURITY.md export-ignore
