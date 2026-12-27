@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import sys
+from importlib.metadata import version
 from importlib.resources import files
 from pathlib import Path
 
@@ -54,7 +55,9 @@ def workspace(parser: argparse.ArgumentParser) -> str:
     inputs = json.loads(asset("inputs.json"))
     catalog = commands(parser)
     shells: Document = {}
-    script = asset("workspace.js")
+    script = "\n".join(
+        asset(name) for name in ("workspace.js", "optics.js", "library.js", "series.js")
+    )
     bridge = asset("reader.js")
     template = asset("workspace.html").replace("@SCRIPT@", script)
     inline = template.split("<script>", 1)[1].split("</script>", 1)[0]
@@ -72,6 +75,8 @@ def workspace(parser: argparse.ArgumentParser) -> str:
         simulated=True,
     )
     payload = dict(
+        version=version("missing-light"),
+        guide=json.loads(asset("guide.json")),
         topics=topics,
         tools=tools,
         inputs=inputs,
@@ -82,7 +87,7 @@ def workspace(parser: argparse.ArgumentParser) -> str:
         bridgeHash=signature(bridge),
     )
     parts = {
-        "CSS": asset("workspace.css"),
+        "CSS": asset("workspace.css") + "\n" + asset("library.css"),
         "ALLOW": " ".join(allowed),
         "PAYLOAD": encode(payload).replace("<", r"\u003c"),
     }

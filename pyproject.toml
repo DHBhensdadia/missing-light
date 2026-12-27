@@ -38,6 +38,7 @@ source-include = [
     "scripts/*.json",
     "scripts/science/*.py",
     "tests/*.py",
+    "tests/*.cjs",
 ]
 
 [tool.pytest.ini_options]

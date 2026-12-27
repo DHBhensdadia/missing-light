@@ -114,3 +114,40 @@ def test_create_offline_page_exclusively(tmp_path: Path) -> None:
     assert main(["atlas", str(output)]) == 1
     assert output.read_bytes() == b"private work"
     assert main(["atlas", str(tmp_path / "missing" / "tools.html")]) == 1
+
+
+def test_collections_and_exposure_route(book: Document) -> None:
+    guide = book["guide"]
+    pages = guide["pages"]
+    keys = [key for family in guide["families"] for key in family["pages"]]
+    assert len(guide["families"]) == 8
+    assert len(keys) == len(set(keys)) == 42
+    assert set(keys) == set(pages)
+    shared = {key for key, page in pages.items() if not page["methods"]}
+    assert shared == {"study", "library", "preferences", "atlas", "transfer"}
+    methods = [method for page in pages.values() for method in page["methods"]]
+    assert sorted(methods) == sorted(book["tools"])
+    assert pages["curve"]["methods"] == ["J01", "J02", "J12"]
+    assert all(p["title"] and p["question"] for p in pages.values())
+
+
+def test_series_a_plot_contract(book: Document) -> None:
+    demo = book["example"]
+    rows = {r["cadence"]: r for r in demo["rows"]}
+    assert len(rows) == len(demo["rows"]) == 11
+    assert demo["rows"][demo["initial"]] == rows["105"]
+    assert rows["105"]["time"] == "1.000000000000000001"
+    assert demo["meta"]["time_scale"] == "TDB"
+    assert demo["meta"]["reference_jd"] == "2457000"
+    assert demo["meta"]["flux_unit"] == "electron / s"
+    assert rows["107"]["quality"] == "8" and rows["107"]["flux"] == "10.0"
+    assert rows["108"]["flux"] is None
+    assert demo["medians"] == {"pre": 1000, "center": 997.5, "post": 1000}
+    assert demo["result"]["counts"] == {"pre": 3, "center": 3, "post": 3}
+    for key, row in rows.items():
+        assert row["x"] == pytest.approx((float(row["time"]) - 0.9) / 0.2)
+        if key in {"107", "108"}:
+            assert "y" not in row and row["excluded"]
+        else:
+            assert row["y"] == pytest.approx((float(row["flux"]) - 996) / 5)
+            assert not row["excluded"]
