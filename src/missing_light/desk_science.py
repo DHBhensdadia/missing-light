@@ -163,6 +163,41 @@ def scientific(value: object) -> object:
     return value
 
 
+def _first_change(before: object, after: object, path: str = "result") -> Document | None:
+    """Locate the first changed value in two canonical JSON trees."""
+    if isinstance(before, dict) and isinstance(after, dict):
+        for k in sorted(before.keys() | after.keys()):
+            location = f"{path}.{k}"
+            if k not in before or k not in after:
+                return dict(
+                    field=location,
+                    saved="present" if k in before else "missing",
+                    replay="present" if k in after else "missing",
+                )
+            change = _first_change(before[k], after[k], location)
+            if change:
+                return change
+        return None
+    if isinstance(before, list) and isinstance(after, list):
+        if len(before) != len(after):
+            return dict(field=f"{path}.length", saved=str(len(before)), replay=str(len(after)))
+        for i, (a, b) in enumerate(zip(before, after, strict=True)):
+            change = _first_change(a, b, f"{path}[{i}]")
+            if change:
+                return change
+        return None
+    if (
+        type(before) is type(after)
+        and before == after
+        and (
+            not isinstance(before, float)
+            or (isinstance(after, float) and before.hex() == after.hex())
+        )
+    ):
+        return None
+    return dict(field=path, saved=encode(before)[:256], replay=encode(after)[:256])
+
+
 def analyse(db: sqlite3.Connection, parent: str, kind: str, params: Document) -> Document:
     env = environment()
     result = calculate(db, parent, kind, params)
@@ -196,14 +231,13 @@ def record(db: sqlite3.Connection, key: str, *, replay: bool = False) -> Documen
         else:
             actual = calculate(db, parent, kind, params)
 
-            def comparable(data: Document) -> str:
-                return fingerprint(scientific(data) if kind == "variability" else data)
-
-            out["comparison"] = (
-                "Exact scientific match"
-                if comparable(actual) == comparable(result)
-                else "Numerical drift · preserve both measurements"
-            )
+            saved = scientific(result) if kind == "variability" else result
+            repeated = scientific(actual) if kind == "variability" else actual
+            if fingerprint(saved) == fingerprint(repeated):
+                out["comparison"] = "Exact scientific match"
+            else:
+                out["comparison"] = "Numerical drift · preserve both measurements"
+                out["difference"] = _first_change(saved, decode(encode(repeated)))
             out["recomputed"] = actual
     return out
 

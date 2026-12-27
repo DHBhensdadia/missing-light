@@ -240,12 +240,12 @@ function signalDesk(ui) {
       button("Import a visit", () => route("intake")),
     ),
   );
-  function inspect(record) {
+  function inspect(record, replay = false) {
     cancelOpening();
-    const d = record.result;
+    const d = replay ? record.recomputed : record.result;
     openReport(
       record.kind,
-      d.target + " · " + shorten(record.id),
+      d.target + (replay ? " · Replay of " : " · ") + shorten(record.id),
       JSON.stringify(d).replaceAll("<", "\\u003c"),
       null,
     );
@@ -374,6 +374,7 @@ function signalDesk(ui) {
   return {
     owns: (k) => Object.hasOwn(home, k),
     history,
+    inspectReplay: (record) => inspect(record, true),
     enter(k) {
       if (!names.includes(k)) return;
       if (

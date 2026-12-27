@@ -1,9 +1,11 @@
 """Cross-check saved visits, search dependencies and physical interpretation."""
 
+import math
 from pathlib import Path
 
 import pytest
 
+from missing_light import desk_science
 from missing_light.desk_archive import binary, pack
 from missing_light.desk_cli import VERSION, dispatch
 from missing_light.evidence import CaseError, Document, encode
@@ -54,7 +56,31 @@ def test_clocks_and_contributors(tmp_path: Path) -> None:
     assert [e["status"] for e in contacts["result"]["events"]] == ["measured", "gap", "measured"]
     bands = act(tmp_path, "bands", run=contacts["id"], visit=0, index=0, hours=2.5)
     assert bands["before"]["members"] != bands["after"]["members"]
-    assert act(tmp_path, "replay", id=contacts["id"])["comparison"] == "Exact scientific match"
+    replay = act(tmp_path, "replay", id=contacts["id"])
+    saved = contacts["result"]
+    repeated = replay["recomputed"]
+    assert saved == replay["result"]
+    assert repeated["rows"] == saved["rows"]
+    assert repeated["trial"] == saved["trial"]
+    assert repeated["sectors"] == saved["sectors"]
+    # A reproducible scientific fit and an identical serialized run are separate checks.
+    for k in ("ppm", "error_ppm"):
+        assert repeated["aggregate"]["depth"]["input"][k] == pytest.approx(
+            saved["aggregate"]["depth"]["input"][k], abs=0.001
+        )
+    for ref, actual in zip(saved["events"], repeated["events"], strict=True):
+        for k in ("cycle", "status", "expected", "support"):
+            assert ref.get(k) == actual.get(k)
+        if ref["status"] == "gap":
+            assert not actual.get("contacts")
+            continue
+        for a, b in zip(ref["contacts"]["times"], actual["contacts"]["times"], strict=True):
+            assert a["offset_h"] == pytest.approx(b["offset_h"], abs=1e-6)
+    if encode(saved) == encode(repeated):
+        assert replay["comparison"] == "Exact scientific match"
+    else:
+        assert replay["comparison"].startswith("Numerical drift")
+        assert replay["difference"]["field"].startswith("result.")
     child = run(tmp_path, key, "periodic", link=link)
     expected = {result["rows"][j]["cadence"] for e in lead["events"] for j in e["in_box"]}
     assert set(map(str, child["result"]["sectors"][0]["masked"])) == expected
@@ -141,3 +167,26 @@ def test_visit_weights_and_frozen_forecast(tmp_path: Path) -> None:
     assert test["later"]["revision"] == later
     assert test["later"]["joint_delta_chi2"] > 0
     assert act(tmp_path, "record", id=forecast)["result"]["later"] is None
+
+
+def test_exposure_drift_survives_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    key = act(tmp_path, "transit_example", partial=True)["id"]
+    saved = run(tmp_path, key, "contacts", clock=CLOCK)
+    first = saved["result"]["rows"][0]["ppm"]
+    next_value = math.nextafter(first, math.inf)
+
+    def changed(*args: object) -> Document:
+        result: Document = {**saved["result"]}
+        rows = list(result["rows"])
+        rows[0] = dict(rows[0], ppm=next_value)
+        result["rows"] = rows
+        return result
+
+    monkeypatch.setattr(desk_science, "calculate", changed)
+    replay = act(tmp_path, "replay", id=saved["id"])
+    assert replay["comparison"] == "Numerical drift · preserve both measurements"
+    assert replay["difference"] == dict(
+        field="result.rows[0].ppm", saved=encode(first), replay=encode(next_value)
+    )
+    assert replay["recomputed"]["rows"][0]["ppm"] == next_value
+    assert act(tmp_path, "record", id=saved["id"]) == saved

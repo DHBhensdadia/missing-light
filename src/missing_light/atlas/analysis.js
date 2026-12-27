@@ -498,6 +498,27 @@ function analyses(ui) {
         d.current && d.current[k] !== v ? v + " → " + d.current[k] : v,
       ]),
     ]);
+    if (d.difference) {
+      const change = d.difference;
+      receipt.append(
+        node("h3", "First difference"),
+        node(
+          "p",
+          "The saved run is unchanged. Review the discrepancy before using either result.",
+          "caution",
+        ),
+      );
+      facts(receipt, [
+        ["Field", change.field],
+        ["Saved", change.saved],
+        ["Replay", change.replay],
+      ]);
+      if (state.signals.owns(d.kind))
+        receipt.append(
+          button("Inspect replay", () => state.signals.inspectReplay(d)),
+        );
+      receipt.append(node("h3", "Saved calculation"));
+    }
     result(block(receipt, "block"), d);
   }
   replay.append(

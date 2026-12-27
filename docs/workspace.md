@@ -36,7 +36,7 @@ The launcher binds only to 127.0.0.1 on a temporary port. The private link lets 
 
 Search scores, local uncertainties and learned proposals do not establish a detection or a calibrated probability. In simulated correlated-noise controls the two searches each crossed threshold in at least 19 of 24 cases. Under shifted sampling the two isolated-event methods each recovered only 3 of 48 events. These are stress tests of particular settings. Check actual support before interpreting any estimate.
 
-**Save run JSON** exports the verified record, including any supplied model or profile. Keep it private. It is an inspection copy. Back up the full private workspace to preserve source bytes, dependencies and replay. A changed engine can prevent exact replay. The original record stays readable.
+**Save run JSON** exports the verified record, including any supplied model or profile. Keep it private. It is an inspection copy. Back up the full private workspace to preserve source bytes, dependencies and replay. A changed engine can prevent exact replay. An unchanged engine can still produce a different numerical result. When that happens the replay shows the first differing field and both values. Use **Inspect replay** to compare the new calculation against the saved signal report before leaving the page. The original record stays readable.
 
 ## Work with your files
 
