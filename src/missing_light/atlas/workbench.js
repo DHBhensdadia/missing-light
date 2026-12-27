@@ -3,6 +3,7 @@ const bench = (() => {
   const sections = [
     ["Observe", ["target", "inventory", "intake"]],
     ["Compare", ["baseline", "variability", "history"]],
+    ["Signals", ["search", "fold", "sparse", "measure", "fit"]],
     ["Run", ["estimate", "jobs", "transfer", "reproduce"]],
   ];
   const pages = book.guide.pages;
@@ -275,6 +276,7 @@ const bench = (() => {
       $("station-" + key).setAttribute("aria-current", String(key === k));
     }
     $("stationChoice").value = k;
+    state.signals.enter(k);
     const targets = pages[k].methods.length
       ? pages[k].methods
       : ["N01", "N02", "G01", "J10"];
@@ -288,6 +290,14 @@ const bench = (() => {
     status("");
     if (page !== "workbench") navigate("workbench");
     $("task").focus({ preventScroll: true });
+    const rail = $("stations"),
+      active = $("station-" + k);
+    if (rail.clientHeight && rail.scrollHeight > rail.clientHeight) {
+      const delta =
+        active.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+      if (delta < 0 || delta + active.offsetHeight > rail.clientHeight)
+        rail.scrollTop += delta - rail.clientHeight / 2;
+    }
     scrollTo(0, 0);
   }
   function task(key) {
@@ -295,7 +305,7 @@ const bench = (() => {
   }
   function submit(title, fn, id, primary = false) {
     const b = button(title, () => work(fn), primary ? "bright" : "");
-    b.id = id;
+    if (id) b.id = id;
     return b;
   }
   function setup() {
@@ -367,6 +377,7 @@ const bench = (() => {
     analyses(ui);
     operations(ui);
     productReaders(ui);
+    state.signals = signalDesk(ui);
     work(refresh);
   }
   return { state, route, setup, sections };

@@ -1,0 +1,255 @@
+/* Light curves and model geometry share scales, not decorative lighting. */
+#stations {
+  max-height: calc(100vh - 1.5rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#stations button {
+  padding-block: 0.48rem;
+}
+#stations button + .eyebrow {
+  margin-top: 1rem;
+}
+.signalPage .signalSettings {
+  margin-bottom: 1.45rem;
+}
+.signalSettings .rangeSummary,
+.signalPage .clockSummary,
+.signalPage .keyline {
+  font-size: 0.875rem;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+.signalSettings .rangeSummary {
+  font-family: var(--mono);
+  color: var(--ink);
+}
+.signalSettings details + details {
+  margin-top: -1.3rem;
+}
+.signalPage .signalActions {
+  margin-bottom: 2rem;
+}
+.signalPage .signalOutput:not(:empty) {
+  border-top: 1px solid var(--edge);
+  padding-top: 1.25rem;
+  scroll-margin-top: 1.3rem;
+}
+.signalOutput:focus {
+  outline: none;
+}
+.signalOutput .instrument {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 0.7rem;
+  padding: clamp(0.65rem, 2.1vw, 1.7rem);
+  margin-bottom: 1.55rem;
+  isolation: isolate;
+}
+.instrument .row {
+  align-items: baseline;
+  justify-content: space-between;
+}
+.instrument h2,
+.signalOutput h2:first-child {
+  margin-top: 0;
+}
+.signalPage .condition {
+  font: 0.875rem/1.5 var(--mono);
+  color: var(--cold);
+  letter-spacing: 0.01em;
+}
+.signalOutput .signalArt {
+  margin: 0.7rem 0;
+  padding: 0;
+  display: block;
+}
+.signalArt text {
+  font: 14px var(--mono);
+  fill: var(--quiet);
+}
+.signalArt .guide {
+  stroke: var(--edge);
+}
+.signalArt .power {
+  stroke: var(--cold);
+  opacity: 0.25;
+}
+.signalArt .observed,
+.signalArt .datum,
+.signalArt .epoch {
+  fill: var(--cold);
+}
+.signalArt .rivalDot,
+.signalArt .emptyEpoch {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.signalArt .emptyEpoch {
+  stroke-dasharray: 3 2;
+}
+.signalArt .rivalBar,
+.signalArt .residual {
+  fill: var(--ink);
+}
+.signalArt .hairline,
+.signalArt .missing {
+  stroke: var(--warm);
+  stroke-width: 1.3;
+}
+.signalArt .marker {
+  stroke: var(--warm);
+  stroke-width: 2.6;
+}
+.signalArt .whisker,
+.signalArt .baselineMark {
+  stroke: var(--line);
+  stroke-width: 1.6;
+}
+.signalArt .contactMark {
+  stroke: var(--quiet);
+  stroke-dasharray: 5 5;
+  stroke-width: 1.3;
+}
+.signalArt .trialBand {
+  fill: var(--warm);
+  opacity: 0.08;
+}
+.signalArt .sideBand {
+  fill: var(--cold);
+  opacity: 0.07;
+}
+.signalArt .exposure {
+  stroke: var(--cold);
+  stroke-width: 1.7;
+}
+.signalArt .anchor {
+  fill: var(--paper);
+  stroke: var(--warm);
+  stroke-width: 2.5;
+}
+.signalArt .stellarDisk {
+  fill: url(#limbProfile);
+  stroke: var(--warm);
+  stroke-width: 1.5;
+}
+.simPreview {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  margin: 1rem auto;
+  background: var(--paper);
+  border-radius: 0.5rem;
+}
+.signalArt .bodyMark {
+  fill: var(--base);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.signalArt.pickable {
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+#workbench .signalPage input[type="range"] {
+  cursor: ew-resize;
+  accent-color: var(--warm);
+  margin-block: 0.2rem 0.6rem;
+  padding: 0.3rem 0;
+  border: none;
+  background: none;
+  min-height: 2rem;
+}
+.signalOutput .readout,
+.signalOutput .nativeReading {
+  font: 0.875rem/1.65 var(--mono);
+  color: var(--quiet);
+  padding: 0.7rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.signalOutput .readout {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.signalOutput .nativeReading {
+  border-block: 1px solid var(--edge);
+  margin: 0.8rem 0;
+  overflow-wrap: anywhere;
+}
+.nativeReading span {
+  float: right;
+}
+.nativeReading strong,
+.readout strong {
+  color: var(--warm);
+  font-weight: 500;
+}
+.signalPage .caution {
+  border-left: 2px solid var(--warm);
+  padding: 0.25rem 1rem;
+  color: var(--quiet);
+  font-size: 0.92rem;
+}
+.derivation {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  border-block: 1px solid var(--edge);
+  padding-block: 1rem;
+}
+.derivation span,
+.derivation strong {
+  display: block;
+}
+.derivation span {
+  color: var(--quiet);
+  font-size: 0.85rem;
+}
+.derivation strong {
+  color: var(--warm);
+  margin-top: 0.5rem;
+  font: 0.95rem/1.5 var(--mono);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-still]) .signalOutput .instrument {
+    animation: signalEnter 0.24s ease-out;
+  }
+  @keyframes signalEnter {
+    from {
+      opacity: 0.6;
+      transform: translateY(0.3rem);
+    }
+  }
+}
+@media (max-width: 44rem) {
+  .nativeReading span {
+    float: none;
+    display: block;
+  }
+  .derivation {
+    grid-template-columns: 1fr;
+  }
+  .signalPage .instrument .signalArt {
+    margin: 0.5rem 0;
+  }
+  .signalPage .signalOutput {
+    max-width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .signalArt :is(circle, line, rect) {
+    stroke: CanvasText;
+  }
+  .signalArt :is(.sideBand, .trialBand) {
+    fill: none;
+  }
+  .signalArt .anchor,
+  .signalArt .marker {
+    stroke: Highlight;
+  }
+  .signalArt :is(.datum, .observed, .epoch, .residual) {
+    fill: CanvasText;
+  }
+}

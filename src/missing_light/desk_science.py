@@ -113,6 +113,10 @@ def environment() -> Document:
 
 
 def calculate(db: sqlite3.Connection, parent: str, kind: str, p: Document) -> Document:
+    from . import desk_transits
+
+    if kind in desk_transits.KINDS:
+        return desk_transits.calculate(db, parent, kind, p)
     obs = observation(db, parent)
     gap = number(p["gap"], "gap hours")
     if bool(p.get("epoch")) != bool(p.get("period")):
@@ -191,9 +195,13 @@ def record(db: sqlite3.Connection, key: str, *, replay: bool = False) -> Documen
             out["comparison"] = "Environment changed · recomputation withheld"
         else:
             actual = calculate(db, parent, kind, params)
+
+            def comparable(data: Document) -> str:
+                return fingerprint(scientific(data) if kind == "variability" else data)
+
             out["comparison"] = (
                 "Exact scientific match"
-                if fingerprint(scientific(actual)) == fingerprint(scientific(result))
+                if comparable(actual) == comparable(result)
                 else "Numerical drift · preserve both measurements"
             )
             out["recomputed"] = actual

@@ -22,6 +22,8 @@ function analyses(ui) {
     route,
   } = ui;
   function result(panel, record) {
+    if (state.signals.owns(record.kind))
+      return state.signals.history(panel, record);
     const d = record.result;
     panel.replaceChildren();
     panel.append(
@@ -452,7 +454,7 @@ function analyses(ui) {
   replay.append(
     node(
       "p",
-      "Reopen a historical reduction, or repeat its saved settings and compare scientific values. Profiling times are excluded.",
+      "Reopen a saved calculation, or repeat its saved settings and compare scientific values. Profiling times are excluded.",
     ),
   );
   const pick = field(replay, "savedRun", "Analysis run", "", []);
@@ -477,7 +479,7 @@ function analyses(ui) {
   });
   pick.onchange = () => receipt.replaceChildren();
   async function recall(check) {
-    if (!pick.value) throw Error("Save a reduction or variability run first.");
+    if (!pick.value) throw Error("Save an analysis first.");
     receipt.replaceChildren();
     const d = await call(check ? "replay" : "record", { id: pick.value });
     receipt.append(node("h2", d.comparison || "Historical result"));
@@ -485,7 +487,12 @@ function analyses(ui) {
     meta.open = true;
     facts(meta, [
       ["Original revision", d.parent],
-      ["Settings", JSON.stringify(d.params)],
+      [
+        "Settings",
+        JSON.stringify(d.params, (k, v) =>
+          k === "model" || k === "file" ? "Stored with run" : v,
+        ),
+      ],
       ...Object.entries(d.engine).map(([k, v]) => [
         k,
         d.current && d.current[k] !== v ? v + " → " + d.current[k] : v,
