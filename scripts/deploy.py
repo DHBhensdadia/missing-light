@@ -78,7 +78,7 @@ def registry(root: Path, *, create: bool = False) -> Iterator[sqlite3.Connection
         root.is_dir() and regular(path),
         "Use a new directory for staging or an existing installation.",
     )
-    if os.name == "posix":
+    if sys.platform != "win32":
         require(
             root.stat().st_uid == os.getuid() and not root.stat().st_mode & 0o077,
             "The installation directory must be private to your account.",
