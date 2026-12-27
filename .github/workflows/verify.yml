@@ -49,6 +49,12 @@ jobs:
         run: uv run --locked ruff format --check .
       - name: Check types
         run: uv run --locked mypy
+      - name: Check maintenance utilities
+        run: |
+          uv run --locked ruff check .github/maintenance
+          uv run --locked ruff format --check .github/maintenance
+          uv run --locked mypy .github/maintenance
+          uv run --locked python -I -B -m unittest discover -s .github/maintenance
       - name: Run test suite
         run: uv run --locked pytest -q
       - name: Test installed wheel
@@ -69,6 +75,7 @@ jobs:
           "${deploy[@]}" activate "$receipt" --generation 0
           "${deploy[@]}" status
           "${deploy[@]}" run -- doctor
+          .venv/bin/python -I -B .github/maintenance/check_release.py "$RUNNER_TEMP/transfer" "$RUNNER_TEMP/local-install" "${pins[@]}" --json
 
   verify:
     name: ${{ github.event_name == 'workflow_dispatch' && 'Apple silicon verification' || 'Runtime verification' }}

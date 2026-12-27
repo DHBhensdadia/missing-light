@@ -1,5 +1,8 @@
 * text=auto
 *.sh text eol=lf
+# The release receipt and the synthetic measurement check hash these exact bytes.
+/uv.lock text eol=lf
+/examples/window.json text eol=lf
 *.fits binary
 *.fits.gz binary
 *.fits.fz binary
@@ -8,3 +11,8 @@
 *.pt binary
 *.pth binary
 *.onnx binary
+
+# Support and operator checks live in the checkout, outside the Python distribution.
+.github/maintenance export-ignore
+.github/SUPPORT.md export-ignore
+.github/SECURITY.md export-ignore
