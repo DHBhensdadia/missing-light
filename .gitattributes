@@ -1,5 +1,8 @@
 * text=auto
 *.sh text eol=lf
+# The release receipt and the synthetic measurement check hash these exact bytes.
+/uv.lock text eol=lf
+/examples/window.json text eol=lf
 *.fits binary
 *.fits.gz binary
 *.fits.fz binary

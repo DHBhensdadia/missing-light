@@ -11,7 +11,7 @@ Use `--require-fallback` on an upgraded installation that should retain a previo
 - Commit `322be208d8ba3b71b36fc6ec2447393f56e1c0ac`
 - SHA-256 of acceptance.json `6049753b40634c56d2b1fed514b16f2376e21e4fad7b4413ffc95642041ed3f9`
 
-Check the trusted tag and separately retained acceptance record before running any software. Keep the checkout, matching lockfile, installation and interpreter intact. The check executes local code. It cannot establish trust in a compromised machine. For a separately accepted build of this same version only, supply both `--commit` and `--expect` from that acceptance. Do not copy values from a failing bundle to make the check pass.
+Check the trusted tag and separately retained acceptance record before running any software. Git must preserve LF line endings in `uv.lock` and `examples/window.json`. If an older checkout converted them, use a fresh trusted checkout with the current attributes and keep the original for comparison. Keep the checkout, matching lockfile, installation and interpreter intact. The check executes local code. It cannot establish trust in a compromised machine. For a separately accepted build of this same version only, supply both `--commit` and `--expect` from that acceptance. Do not copy values from a failing bundle to make the check pass.
 
 ## What a pass means
 

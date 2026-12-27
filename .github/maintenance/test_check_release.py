@@ -87,6 +87,10 @@ class Controls(unittest.TestCase):
                 check.RECEIPT,
             )
 
+    def test_checkout_preserves_release_inputs(self) -> None:
+        self.assertEqual(check.digest(check.ROOT / "examples/window.json"), check.WINDOW)
+        self.assertNotIn(b"\r", (check.ROOT / "uv.lock").read_bytes())
+
     def test_first_install(self) -> None:
         self.run_probe()
         self.assertEqual(self.probe.fallback, "unavailable")
