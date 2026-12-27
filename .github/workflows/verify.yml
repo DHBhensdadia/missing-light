@@ -60,8 +60,12 @@ jobs:
         if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.14'
         run: |
           receipt=$(sha256sum "$RUNNER_TEMP/candidate/acceptance.json" | cut -d' ' -f1)
+          release=(.venv/bin/python -I scripts/release.py)
+          pins=(--commit "$(git rev-parse HEAD)" --expect "$receipt")
+          "${release[@]}" prepare "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/transfer" "${pins[@]}"
+          "${release[@]}" verify "$RUNNER_TEMP/transfer" "${pins[@]}"
           deploy=(.venv/bin/python -I scripts/deploy.py "$RUNNER_TEMP/local-install")
-          "${deploy[@]}" stage "$RUNNER_TEMP/candidate" --expect "$receipt"
+          "${deploy[@]}" stage "$RUNNER_TEMP/transfer" --expect "$receipt"
           "${deploy[@]}" activate "$receipt" --generation 0
           "${deploy[@]}" status
           "${deploy[@]}" run -- doctor
