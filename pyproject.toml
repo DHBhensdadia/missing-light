@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "missing-light"
-version = "0.1.0rc2"
+version = "0.1.0"
 description = "Tools for investigating dips in stellar brightness"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"

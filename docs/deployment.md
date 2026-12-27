@@ -1,10 +1,10 @@
 # Rehearse a local upgrade and rollback
 
-Use this procedure for a single investigator on a trusted local filesystem. It switches the program used for **new commands**. A switch leaves running jobs, databases, exports and open browser tabs alone. Keep study files outside the installation. This is a local release candidate for exploratory work. The [scientific limits](candidate.md#what-the-checks-establish) still apply.
+Use this procedure for a single investigator on a trusted local filesystem. It switches the program used for **new commands**. A switch leaves running jobs, databases, exports and open browser tabs alone. Keep study files outside the installation. For a first installation, follow the [0.1.0 guide](release.md). The [scientific limits](candidate.md#what-the-checks-establish) still apply.
 
 ## Prepare two builds
 
-Use the management scripts from the newer trusted checkout or extracted source archive. Keep them and a supported CPython interpreter at a stable location. Each build needs the [accepted source archive, wheel and acceptance.json](candidate.md#test-the-committed-build) from a single run. The previous build can be 0.1.0rc1. A development checkout without those records is insufficient.
+Use the management scripts from the newer trusted checkout or extracted source archive. Keep them and a supported CPython interpreter at a stable location. Each build needs the [accepted source archive, wheel and acceptance.json](candidate.md#test-the-committed-build) from a single run. For an upgrade to 0.1.0, use the accepted 0.1.0rc2 bundle as the fallback. A development checkout without those records is insufficient.
 
 Record the SHA-256 of each acceptance.json **at acceptance time** and keep those records independently. Verify that the commit, version and intended audience match before installation. A checksum supplied alongside an unknown package cannot authenticate its publisher. Never install an untrusted bundle or use a directory writable by other users.
 
