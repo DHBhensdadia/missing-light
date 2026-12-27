@@ -2,6 +2,8 @@
 
 Tools for investigating dips in stellar brightness and identifying which star in a crowded field dimmed. The initial focus is TESS photometry. The local tools keep a record of selections and judgements, measure loss in supplied windows and replay those measurements against the original evidence. Start with a local TESS SPOC light curve, mapped personal observations or a prepared table.
 
+**0.1.0rc1** is a local release candidate for exploratory research. [Check the candidate and its scientific limits](docs/candidate.md) before switching builds. Keep the original installation for unfinished search and training jobs.
+
 Before working with observations, set up a [private workspace](docs/privacy.md). The guide covers older jobs, files that can travel to a worker, review permissions and recovery copies.
 
 [Back up a local database](docs/snapshots.md) before an upgrade or long run. Verify the recovery copy against a separate receipt and restore it to a fresh path.

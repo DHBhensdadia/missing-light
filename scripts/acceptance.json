@@ -1,0 +1,356 @@
+[
+  {
+    "limit": "Sector and counterpart counts describe supplied products. Missing releases can bias selection.",
+    "tools": {
+      "A01": ["Standard", "test_survey.test_sector_reprocessing_and_selection"],
+      "A05": ["Standard", "test_fits.test_paired_flux_preserves_gaps_and_uses_common_support"],
+      "A07": ["Conditional", "test_survey.test_report_identity_and_sibling_signals"],
+      "A10": ["Conditional", "test_survey.test_solution_bounds_and_separation"],
+      "A11": ["Conditional", "test_survey.test_clock_recovery_and_conflicts"],
+      "A13": ["Conditional", "test_survey.test_sector_reprocessing_and_selection", "test_survey.test_reject_bad_population"]
+    }
+  },
+  {
+    "limit": "Retain clock, mask and conflicting integrity information. Unknown origin cannot time a dip.",
+    "tools": {
+      "A02": ["Standard", "test_import.test_motion_aliases_and_competing_positions"],
+      "A03": ["Standard", "test_import.test_magnitudes_and_lineage", "test_fits.test_personal_fits_mapping_and_header_conflicts"],
+      "A04": ["Standard", "test_import.test_observer_utc_both_origins_offline"],
+      "A08": ["Standard", "test_import.test_huge_gap_is_one_interval"],
+      "A09": ["Standard", "test_import.test_reversible_repairs", "test_fits.test_fits_checksum_states_and_changes"]
+    }
+  },
+  {
+    "limit": "Aperture and track tests depend on supplied positions, detector response and motion.",
+    "tools": {
+      "A06": ["Conditional", "test_pixels.test_cadence_intersection_and_sap"],
+      "B06": ["Conditional", "test_pixels.test_pointing_fit_protects_events_and_centroids"],
+      "E12": ["Conditional", "test_pixels.test_crossing_in_sky_and_source"],
+      "F01": ["Conditional", "test_pixels.test_known_light_budget_and_depth_transfer"],
+      "F02": ["Conditional", "test_pixels.test_exposure_projection_and_motion"],
+      "F03": ["Conditional", "test_pixels.test_known_light_budget_and_depth_transfer"],
+      "F04": ["Conditional", "test_pixels.test_loss_boundary_and_missing_light"],
+      "F05": ["Conditional", "test_pixels.test_paired_errors_and_removing_core_pixel"],
+      "J04": ["Conditional", "test_pixels.test_installed_interface_and_private_report"]
+    }
+  },
+  {
+    "limit": "A threshold crossing is a review lead. Missing windows remain inconclusive.",
+    "tools": {
+      "A12": ["Standard", "test_periodic.test_contacts_include_gaps_and_missed_cycles"],
+      "C01": ["Standard", "test_periodic.test_weighted_profile_and_sweep", "test_periodic.test_off_grid_recovery_and_library"],
+      "C03": ["Standard", "test_periodic.test_drift_bound_and_density_guidance"],
+      "C04": ["Standard", "test_periodic.test_weighted_fold_has_exact_dates"],
+      "C05": ["Standard", "test_periodic.test_two_to_one_alternatives"],
+      "E01": ["Standard", "test_periodic.test_no_answer_is_distinct_from_sensitive_null", "test_periodic.test_empty_and_failed_run"],
+      "J03": ["Standard", "test_periodic.test_private_report"]
+    }
+  },
+  {
+    "limit": "Reduction stability must be checked against lost signal and preserved edges.",
+    "tools": {
+      "B01": ["Standard", "test_baseline.test_known_changes"],
+      "B02": ["Standard", "test_baseline.test_independence_at_both_edges"],
+      "B03": ["Standard", "test_baseline.test_reference_values"],
+      "B04": ["Standard", "test_baseline.test_conditional_clock_preserves_rows"],
+      "B09": ["Standard", "test_baseline.test_spike_tail_and_adjacent_dip"],
+      "B12": ["Standard", "test_baseline.test_audit_on_development_study"]
+    }
+  },
+  {
+    "limit": "Activity and instrumental components are candidate explanations with shared-mode ambiguity.",
+    "tools": {
+      "B05": ["Conditional", "test_variability.test_shared_eclipse_cannot_define_mode"],
+      "B07": ["Standard", "test_variability.test_gp_matches_dense_conditioning"],
+      "B08": ["Standard", "test_variability.test_noise_scaling_and_sparse_coverage"],
+      "B10": ["Standard", "test_variability.test_spot_alias_reverses_between_segments"],
+      "B11": ["Experimental", "test_variability.test_joint_fit_matches_dense_profile_and_beats_sequential_bias"],
+      "B13": ["Standard", "test_variability.test_audit_repeats_selection_and_counts_joint_family"],
+      "L09": ["Standard", "test_variability.test_flare_recovery_and_short_misses", "test_variability.test_spot_alias_reverses_between_segments"]
+    }
+  },
+  {
+    "limit": "Short templates miss some periods and companions. A second signal needs separate support.",
+    "tools": {
+      "C02": ["Standard", "test_transits.test_disk_against_independent_surface_sum", "test_transits.test_phase_screen_matches_direct_weighted_fit"],
+      "C06": ["Standard", "test_transits.test_overlapping_pair_and_future_visit"],
+      "C11": ["Standard", "test_transits.test_short_smeared_between_exposures"],
+      "C12": ["Conditional", "test_transits.test_training_immutable_and_later_missing"]
+    }
+  },
+  {
+    "limit": "Sparse anchors admit competing periods. No coverage means no exclusion.",
+    "tools": {
+      "C07": ["Standard", "test_sparse.test_isolated_event_no_clock"],
+      "C08": ["Conditional", "test_sparse.test_distinct_modes_and_coverage"],
+      "C09": ["Standard", "test_sparse.test_timing_controls_and_gaps"],
+      "C10": ["Standard", "test_sparse.test_truncated_and_ramp", "test_sparse.test_long_event_and_boundary_artifacts"],
+      "H10": ["Standard", "test_sparse.test_paths_against_exhaustive_search"]
+    }
+  },
+  {
+    "limit": "Synchrony and nearby clocks do not resolve source identity.",
+    "tools": {
+      "C13": ["Conditional", "test_signals.test_detector_votes_and_permutations"],
+      "E07": ["Standard", "test_signals.test_quality_must_match_bit_and_time"],
+      "E11": ["Conditional", "test_signals.test_aliases_known_neighbours_and_distant_row"],
+      "M04": ["Conditional", "test_signals.test_neighbour_chain_cannot_merge_endpoints"]
+    }
+  },
+  {
+    "limit": "Shift and sparse support prevent calibrated single-event inference.",
+    "tools": {
+      "C14": ["Experimental", "test_events.test_recovery_and_disk_geometry", "test_events.test_replay_and_null"],
+      "G13": ["Experimental", "test_events.test_calibration_rank_and_support", "test_events.test_physical_fallback_and_absent_depth"]
+    }
+  },
+  {
+    "limit": "Contact errors depend on the selected clock, dilution, shape and noise model.",
+    "tools": {
+      "D01": ["Conditional", "test_contacts.test_clock_invariance_and_cycle_alternatives"],
+      "D02": ["Standard", "test_contacts.test_depth_pool_and_shared_fraction"],
+      "D03": ["Standard", "test_contacts.test_symmetric_contacts"],
+      "D06": ["Standard", "test_contacts.test_integrations_longer_than_the_edge"],
+      "D12": ["Standard", "test_contacts.test_shape_and_artificial_skew"],
+      "H01": ["Standard", "test_contacts.test_red_noise_and_uncertain_edges"],
+      "J05": ["Standard", "test_contacts.test_largest_residual_keeps_native_cadence"]
+    }
+  },
+  {
+    "limit": "Geometry and energy depend on stellar inputs and assumed eccentricity.",
+    "tools": {
+      "D04": ["Standard", "test_physical.test_injected_geometry_and_cadence"],
+      "D05": ["Conditional", "test_physical.test_disk_including_center_and_contacts", "test_physical.test_injected_geometry_and_cadence"],
+      "D07": ["Conditional", "test_physical.test_host_uncertainty_and_energy"],
+      "D08": ["Conditional", "test_physical.test_si_units_and_detachment"],
+      "D09": ["Conditional", "test_physical.test_host_uncertainty_and_energy", "test_physical.test_photoeccentric_region_and_missing_data"],
+      "D10": ["Experimental", "test_physical.test_photoeccentric_region_and_missing_data"],
+      "D11": ["Conditional", "test_physical.test_last_depth_cannot_train_its_predictor"],
+      "D13": ["Conditional", "test_physical.test_host_uncertainty_and_energy"],
+      "D14": ["Conditional", "test_physical.test_eccentric_orientation_monte_carlo"]
+    }
+  },
+  {
+    "limit": "Odd/even, secondary, shape and class diagnostics cannot establish a planet.",
+    "tools": {
+      "E02": ["Standard", "test_vetting.test_dilution_and_grazing_share_depth_and_contacts"],
+      "E03": ["Conditional", "test_vetting.test_alternation_preserves_missing_cycles_and_uncertainty"],
+      "E04": ["Standard", "test_vetting.test_displaced_secondary_and_signed_family"],
+      "E05": ["Standard", "test_vetting.test_held_out_prediction_and_activity"],
+      "E06": ["Standard", "test_vetting.test_held_out_prediction_and_activity", "test_vetting.test_held_cycle_cannot_change_training"],
+      "E08": ["Conditional", "test_vetting.test_drop_scores_respect_expected_information"],
+      "E09": ["Standard", "test_vetting.test_projected_scan_matches_direct_joint_fit"],
+      "E10": ["Conditional", "test_vetting.test_reference_overlap_retains_multiple_classes"],
+      "E13": ["Standard", "test_vetting.test_single_cycle_and_empty_scan"]
+    }
+  },
+  {
+    "limit": "An unseen host or unresolved pointing remains possible without independent localization.",
+    "tools": {
+      "F06": ["Conditional", "test_localize.test_free_location_and_centroid"],
+      "F07": ["Conditional", "test_localize.test_free_location_and_centroid"],
+      "F08": ["Conditional", "test_localize.test_separate_extraction_and_leakage"],
+      "F09": ["Conditional", "test_localize.test_variable_competes_with_different_eclipse"],
+      "F10": ["Conditional", "test_localize.test_missing_source_and_degeneracy"],
+      "F12": ["Conditional", "test_localize.test_geometry_alternatives"],
+      "F13": ["Conditional", "test_localize.test_resolved_coverage", "test_localize.test_resolved_alternatives"]
+    }
+  },
+  {
+    "limit": "Conditional on a supplied field, stable losses, response and constraints. Withhold plausible missing rivals.",
+    "tools": {
+      "F11": ["Experimental", "test_challenge.test_aperture_divergence_and_repeat", "test_challenge.test_possible_host_without_active_scenario"],
+      "H08": ["Conditional", "test_challenge.test_priors_and_external_exclusion", "test_challenge.test_possible_host_without_active_scenario"],
+      "M02": ["Experimental", "test_challenge.test_replay_before_access", "test_challenge.test_original_replay_applies_current_assignment_check"],
+      "M03": ["Conditional", "test_challenge.test_calibration_couples_stars"],
+      "M08": ["Conditional", "test_challenge.test_contradiction_and_no_follow_up", "test_challenge.test_motion_bound_and_separate_apertures"]
+    }
+  },
+  {
+    "limit": "Conditional labels and class balance limit transfer. No autonomous triage.",
+    "tools": {
+      "G01": ["Conditional", "test_classification.test_repeatable_fit_and_exclusions"],
+      "G02": ["Conditional", "test_classification.test_unseen_inference_and_label_invariance"],
+      "G03": ["Conditional", "test_classification.test_planet_on_neighbour_is_a_supported_outcome"],
+      "G12": ["Conditional", "test_classification.test_class_mix_at_fixed_scores"],
+      "H07": ["Conditional", "test_classification.test_temperature_log_loss_and_flat_logits"],
+      "I11": ["Conditional", "test_classification.test_empirical_brier_and_bin_boundaries", "test_classification.test_ties_floor_and_precision_curve"]
+    }
+  },
+  {
+    "limit": "Mission transfer and self-supervised comparisons apply only to tested groups.",
+    "tools": {
+      "G04": ["Conditional", "test_orbital.test_medians_and_clock"],
+      "G05": ["Conditional", "test_orbital.test_pixel_location_and_missing_measurements"],
+      "G06": ["Conditional", "test_orbital.test_cache_and_frozen_encoder", "test_orbital.test_reject_related_systems"],
+      "G07": ["Experimental", "test_orbital.test_patch_visibility_and_reconstruction_gradient", "test_orbital.test_unlabelled_scores_identical"]
+    }
+  },
+  {
+    "limit": "Retrospective scores are proxies only. Independent prospective labels required.",
+    "tools": {
+      "G08": ["Conditional", "test_replay.test_reversal_and_matched_membership"],
+      "G09": ["Conditional", "test_replay.test_covariance_and_direct_prediction"],
+      "G10": ["Conditional", "test_replay.test_partial_reconstruction_and_gaps"],
+      "G14": ["Conditional", "test_replay.test_reversal_and_matched_membership"],
+      "I13": ["Conditional", "test_replay.test_tied_scores_enter_together_and_keep_unknowns"],
+      "I14": ["Conditional", "test_replay.test_subsequent_truth_is_separate", "test_replay.test_integer_background_and_legacy_verification"],
+      "M05": ["Conditional", "test_replay.test_reversal_and_matched_membership"]
+    }
+  },
+  {
+    "limit": "Agreement between reviewers cannot establish ground truth.",
+    "tools": {
+      "G11": ["Conditional", "test_review.test_random_sample_precedes_targeting"],
+      "J06": ["Standard", "test_review.test_priority_ties_and_urgency"],
+      "J07": ["Conditional", "test_review.test_agreement_with_unequal_marginals"],
+      "N08": ["Conditional", "test_review.test_blind_packet_and_atomic_import", "test_review.test_adjudication_permissions_and_independent_branch"]
+    }
+  },
+  {
+    "limit": "Conditional errors and null ranks cannot be transferred to another noise distribution.",
+    "tools": {
+      "H02": ["Standard", "test_reliability.test_whitening_matches_dense_likelihood_and_depth"],
+      "H03": ["Conditional", "test_reliability.test_null_replays_all_branches", "test_reliability.test_rank_resolution_ties_and_no_spliced_blocks"],
+      "H05": ["Standard", "test_reliability.test_joint_envelope_and_wrong_model_replication"],
+      "H06": ["Standard", "test_reliability.test_joint_envelope_and_wrong_model_replication", "test_reliability.test_joint_fit_on_resolved_example"],
+      "H09": ["Conditional", "test_reliability.test_population_sensitivity_and_correlated_budget"],
+      "H11": ["Conditional", "test_reliability.test_population_sensitivity_and_correlated_budget"],
+      "I10": ["Conditional", "test_reliability.test_global_assignment_breaks_greedy_collision_and_exposes_ties", "test_science_audit.test_assignment_matches_exhaustive_enumeration"],
+      "I12": ["Conditional", "test_reliability.test_frozen_recovery_and_bias"]
+    }
+  },
+  {
+    "limit": "End-to-end completeness depends on injection conditioning, review and the tested scene.",
+    "tools": {
+      "H04": ["Conditional", "test_recovery.test_complete_replicas_not_individual_peaks"],
+      "I05": ["Experimental", "test_recovery.test_blended_host_with_mismatched_width", "test_recovery.test_center_loss_and_partial_overlap"],
+      "I08": ["Standard", "test_recovery.test_unconditional_conditional_sparse_and_empty"],
+      "I09": ["Standard", "test_recovery.test_trace_conserves_draws", "test_recovery.test_ties_wrong_star_and_alias"],
+      "M01": ["Standard", "test_recovery.test_original_control_and_cleaning_are_distinct", "test_recovery.test_indistinguishable_or_missing_rival"]
+    }
+  },
+  {
+    "limit": "Gate savings and novelty depend on sample and fixed capacity. No automatic dismissals.",
+    "tools": {
+      "H12": ["Conditional", "test_survey_review.test_do_not_split_ties_or_assume_unlabelled_negative"],
+      "L10": ["Standard", "test_survey_review.test_synchrony_then_novelty"],
+      "M07": ["Conditional", "test_survey_review.test_only_relevant_changes_reopen_and_joint_effect"],
+      "N04": ["Conditional", "test_survey_review.test_actual_compute_and_label_independence"],
+      "N06": ["Conditional", "test_survey_review.test_inventory_and_second_product"],
+      "N07": ["Conditional", "test_survey_review.test_shift_controls_and_single_changes"],
+      "N10": ["Conditional", "test_survey_review.test_late_delivery_and_repeat"]
+    }
+  },
+  {
+    "limit": "Reference decisions are conditional on dated labels. Group overlap invalidates blind claims.",
+    "tools": {
+      "I01": ["Standard", "test_references.test_toi_source_and_multiplicity"],
+      "I02": ["Standard", "test_evaluation.test_claim_rules_and_cutoff"],
+      "I03": ["Standard", "test_references.test_transitive_dependencies_and_deliberate_leaks", "test_references.test_hidden_copies_across_partitions"]
+    }
+  },
+  {
+    "limit": "Injections and paired nulls recover the simulated intervention under this search burden.",
+    "tools": {
+      "I04": ["Standard", "test_trials.test_exposure_and_matched_depth", "test_trials.test_original_at_injected_phase_is_vetoed"],
+      "I06": ["Standard", "test_trials.test_exposure_and_matched_depth"],
+      "I07": ["Standard", "test_trials.test_null_sign_runs_and_gaps"],
+      "I15": ["Standard", "test_trials.test_blind_projection_and_replay", "test_trials.test_method_trial_and_leakage_alarm"]
+    }
+  },
+  {
+    "limit": "Supplied windows and teaching profiles establish alignment only.",
+    "tools": {
+      "J01": ["Standard", "test_linked.test_reopen_replays_mask_and_preserves_run_context"],
+      "J02": ["Standard", "test_linked.test_gaps_and_equal_event_weight"],
+      "J11": ["Standard", "test_linked.test_synthetic_exposure_integrals", "test_linked.test_walkthrough"]
+    }
+  },
+  {
+    "limit": "History is local to a verified case. Reproducibility depends on the original inputs.",
+    "tools": {
+      "J08": ["Standard", "test_investigation.test_review_chain_and_stale_predecessors", "test_investigation.test_late_result_and_note_follow_original_selection"],
+      "N05": ["Standard", "test_investigation.test_check_covers_inactive_branches", "test_investigation.test_late_result_and_note_follow_original_selection", "test_case_cli.test_case_workflow_and_forced_drift"]
+    }
+  },
+  {
+    "limit": "Exchanges and practice can preserve evidence without making practice material independent.",
+    "tools": {
+      "J09": ["Standard", "test_folio.test_survey_avoids_false_precision_and_labels"],
+      "J10": ["Standard", "test_folio.test_move_chain_replay_and_rivals"],
+      "J13": ["Standard", "test_folio.test_quarantined_lesson_and_sealed_rounds", "test_folio.test_practice_blocked_from_blind_projection"],
+      "N09": ["Standard", "test_folio.test_typed_tables_preserve_gaps_masks_and_time"]
+    }
+  },
+  {
+    "limit": "Inspectable samples establish traceability. Screen-reader or human success requires separate evaluation.",
+    "tools": {
+      "J12": ["Standard", "test_inspection.test_members_and_time_precision", "test_inspection.test_markup_is_inert_and_script_allowed"]
+    }
+  },
+  {
+    "limit": "Forecasts depend on ephemerides, observing site, clock conversion and atmosphere.",
+    "tools": {
+      "K01": ["Conditional", "test_night.test_clock_pivot_and_separate_assignments"],
+      "K02": ["Conditional", "test_night.test_first_threshold_respects_covariance"],
+      "K03": ["Conditional", "test_night.test_disjoint_constraints_and_moon_with_both_crossings"],
+      "K04": ["Conditional", "test_night.test_differential_precision_and_failures"]
+    }
+  },
+  {
+    "limit": "Expected gains and non-detections depend on instrument sensitivity and a preregistered policy.",
+    "tools": {
+      "K05": ["Conditional", "test_follow.test_archive_counts_planned_trials_including_lost_windows"],
+      "K06": ["Experimental", "test_follow.test_information_cost_and_unusable_channel"],
+      "K07": ["Conditional", "test_follow.test_gaps_and_uncertainty_limit_negative_evidence"],
+      "K12": ["Conditional", "test_follow.test_timing_predicts_new_epoch_or_withholds"],
+      "K13": ["Conditional", "test_follow.test_history_is_bound_to_each_parent_and_independent_group"],
+      "M06": ["Experimental", "test_follow.test_benchmark_uses_only_selected_outcomes_and_scores_truth_later"]
+    }
+  },
+  {
+    "limit": "Joint constraints require compatible targets, passbands, activity assumptions and clocks.",
+    "tools": {
+      "K08": ["Conditional", "test_joint.test_passband_mismatch_suppresses_mass"],
+      "K09": ["Conditional", "test_joint.test_selection_never_extrapolates_contrast"],
+      "K10": ["Conditional", "test_joint.test_spectrograph_zero_points_do_not_create_a_binary", "test_joint.test_sparse_velocities_cannot_clear_missing_phases"],
+      "K11": ["Conditional", "test_joint.test_recover_geometry_clock_and_independent_velocity_mass", "test_joint.test_separate_zero_points_can_absorb_orbit"],
+      "L11": ["Conditional", "test_joint.test_cycle_count_ambiguity_without_spectra", "test_joint.test_intermediate_transit_distinguishes_aliases"]
+    }
+  },
+  {
+    "limit": "Timing or duration changes need independent epochs. Finite gravitational trials cannot prove uniqueness.",
+    "tools": {
+      "L01": ["Conditional", "test_dynamics.test_time_controls", "test_dynamics.test_holdout_cannot_train"],
+      "L02": ["Experimental", "test_dynamics.test_rk4_injection_and_competing_solutions", "test_dynamics.test_close_approach_is_rejected"],
+      "L03": ["Conditional", "test_dynamics.test_settings_and_dilution", "test_dynamics.test_omission_matches_brute_force"],
+      "L04": ["Experimental", "test_dynamics.test_moving_hosts", "test_dynamics.test_masked_eclipses_and_short_baseline"]
+    }
+  },
+  {
+    "limit": "One-band phase and shape fits cannot identify atmospheres, tails, rings, moons or binaries alone.",
+    "tools": {
+      "L05": ["Conditional", "test_light.test_phase_recovers_harmonics", "test_light.test_exact_rotation_alias"],
+      "L06": ["Experimental", "test_light.test_repeating_shape_controls", "test_light.test_baseline_sensitivity_and_direction"],
+      "L07": ["Experimental", "test_light.test_shape_integrals", "test_light.test_short_window_and_bad_control"],
+      "L08": ["Standard", "test_light.test_depth_order_and_uncertainty", "test_light.test_missing_partner"]
+    }
+  },
+  {
+    "limit": "Population estimates are conditional on external selection and calibration. Calendar gains are simulated.",
+    "tools": {
+      "L12": ["Experimental", "test_population.test_truth_recovery", "test_population.test_isotropic_and_transit_equivalence"],
+      "L13": ["Experimental", "test_population.test_false_and_intrinsic_gap", "test_population.test_size_migration_and_forward_control"],
+      "L14": ["Standard", "test_population.test_paired_yield", "test_population.test_exposure_sum_matches_dense_calendar", "test_population.test_calendar_revisit_and_cadence"]
+    }
+  },
+  {
+    "limit": "Reuse is valid only under unchanged content and analysis identity.",
+    "tools": {
+      "N01": ["Standard", "test_jobs.test_sample_and_actuals"],
+      "N02": ["Standard", "test_jobs.test_kill_between_insert_and_commit", "test_jobs.test_pauses"],
+      "N03": ["Standard", "test_jobs.test_invalidation", "test_jobs.test_build_change_and_manifest"]
+    }
+  }
+]

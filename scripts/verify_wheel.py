@@ -1,17 +1,19 @@
 """Build from an sdist, then exercise a clean installation outside the checkout."""
 
+import argparse
 import json
 import os
 import subprocess
 import sys
-from importlib.metadata import version
+import tomllib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def verify(directory: Path) -> None:
+def verify(directory: Path, wheel: Path | None = None) -> None:
+    metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     target = directory / "runtime"
     scripts = target / ("Scripts" if os.name == "nt" else "bin")
     suffix = ".exe" if os.name == "nt" else ""
@@ -32,15 +34,17 @@ def verify(directory: Path) -> None:
         if process.returncode != expected:
             raise RuntimeError(f"Expected exit {expected}, received {process.returncode}")
         report: dict[str, object] = json.loads(process.stdout)
-        if report["version"] != version("missing-light") or report["schema_version"] != 1:
+        if report["version"] != metadata["version"] or report["schema_version"] != 1:
             raise RuntimeError("Unexpected distribution or diagnostic format")
         if report["passed"] is not (expected == 0):
             raise RuntimeError("Exit code and diagnostic report disagree")
         return report
 
-    artifacts = directory / "dist"
-    uv("build", "--no-sources", "--out-dir", str(artifacts))
-    (wheel,) = artifacts.glob("*.whl")
+    if wheel is None:
+        artifacts = directory / "dist"
+        uv("build", "--no-sources", "--out-dir", str(artifacts))
+        (wheel,) = artifacts.glob("*.whl")
+    wheel = wheel.resolve(strict=True)
     uv("venv", str(target))
     install = ("pip", "install", "--python", python, "--no-deps", "--no-index", str(wheel))
     uv(*install)
@@ -1186,5 +1190,7 @@ def verify(directory: Path) -> None:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wheel", type=Path, help="exercise this trusted local build directly")
     with TemporaryDirectory(prefix="wheel check ") as scratch:
-        verify(Path(scratch))
+        verify(Path(scratch), parser.parse_args().wheel)

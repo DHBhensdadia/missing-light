@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "missing-light"
-version = "0.1.0.dev0"
+version = "0.1.0rc1"
 description = "Tools for investigating dips in stellar brightness"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
@@ -23,6 +23,21 @@ dev = [
     "pytest>=9.2,<10",
     "pytest-socket>=0.8.1,<1",
     "ruff>=0.17.8,<0.18",
+]
+
+[tool.uv.build-backend]
+source-include = [
+    ".python-version",
+    "uv.lock",
+    "docs/*.md",
+    "examples/*.csv",
+    "examples/*.json",
+    "examples/*.py",
+    "scripts/*.py",
+    "scripts/*.sh",
+    "scripts/*.json",
+    "scripts/science/*.py",
+    "tests/*.py",
 ]
 
 [tool.pytest.ini_options]
