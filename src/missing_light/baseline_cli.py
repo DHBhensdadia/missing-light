@@ -10,6 +10,7 @@ from .baseline_inspect import inspect
 from .evidence import CaseError, Document, Observation, encode, read_input
 from .inspection import render_view
 from .linked import Clock
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -71,8 +72,7 @@ def _single(args: argparse.Namespace) -> Document:
         if args.html.suffix.lower() != ".html":
             raise CaseError("Choose a new .html file.")
         html = render_view(data, "baseline")
-        with args.html.open("x", encoding="utf-8", newline="\n") as out:
-            out.write(html)
+        write_private(args.html, html)
     return data
 
 

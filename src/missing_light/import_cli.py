@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from textwrap import fill
 
-from .evidence import CaseError, Document, decode, encode, integer, read_input
+from .evidence import CaseError, Document, decode, encode, integer, read_input, read_regular
 from .fits_source import LIMIT, integrity
 from .ingestion import ingest
 from .targets import resolve
@@ -47,13 +47,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
 
 
 def _file(path: Path) -> bytes:
-    if not path.is_file():
-        raise CaseError("Select an existing observation file.")
-    with path.open("rb") as f:
-        data = f.read(LIMIT + 1)
-    if len(data) > LIMIT:
-        raise CaseError("Observation file exceeds 96 MiB.")
-    return data
+    return read_regular(path, LIMIT)
 
 
 def _read(args: argparse.Namespace) -> Document:

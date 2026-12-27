@@ -67,7 +67,28 @@ missing-light review adjudicate work.db T0545 decision.json --author Meridian
 
 **Sample & response** compares invitation and paired-return shares with the eligible population. Compare the two arms separately. Joint candidate yield bounds assign all missing pairs first to other outcomes, then to joint candidates. These are bounds within invitations. They exclude sampling error. Disputes per hour use the full assigned time. The original three-category table includes uncertain votes. Cohen’s κ uses the observed marginal rates for expected agreement and is undefined without pairs or when expected agreement is one. Agreement can be high even when both people are wrong. Neither selective returns nor a targeted queue establishes population prevalence.
 
+## Check what will leave the workspace
+
+After both answers arrive, inspect the proposed exchange in a private terminal. In the atlas, search for **privacy** and open **Before sharing** under collaborative reanalysis.
+
+```sh
+missing-light review export work.db T0545 --audience team --preview
+missing-light review export work.db T0545 --audience team --preview --json
+```
+
+The first command shows the audience, fields, permitted names and checksum. The second prints the complete proposed document, including free text. Keep scrollback, redirected output and logs private. A preview leaves the ledger unchanged. Only a saved export can authorize a new reanalysis. If the contents are unsuitable, stop or choose a narrower disclosure. Do not edit a sealed response or pass a report off as an exchange.
+
+To bind a save to what you inspected, copy the full checksum printed after `--expect` into the command below in place of `CHECKSUM`. A changed audience or changed export contents will stop the save. Preview again before continuing.
+
+```sh
+missing-light review export work.db T0545 --audience team --save case.json --expect CHECKSUM
+```
+
+The snapshot omits internal ledger positions. It retains a case identifier, timestamps, aliases, evidence and the parent checksum of any included refit. Related releases can be linked. The checksum identifies the snapshot content and cannot authenticate the reviewer. Check the [handling guide](privacy.md) before transferring the file.
+
 ## Attach an independent fit
+
+If you saved the checked copy above, skip the first line. The shorter export applies the same audience rules to the current contents without comparing a previous preview.
 
 ```sh
 missing-light review export work.db T0545 --audience team --save case.json

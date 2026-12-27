@@ -1,6 +1,7 @@
 """Rehearse an interrupted worker and check data-only returns against the direct classifier."""
 
 import json
+import os
 import shutil
 import sqlite3
 import subprocess
@@ -188,6 +189,11 @@ def test_return_unchanged_and_equivalent_to_uninterrupted(
     }
     home = tmp_path / "home"
     receipt = accept(job, other, demo / "test.json", home)
+    if os.name == "posix":
+        assert db.stat().st_mode & 0o077 == 0
+        for folder in (demo / "request", other, home):
+            assert folder.stat().st_mode & 0o077 == 0
+            assert all(f.stat().st_mode & 0o077 == 0 for f in folder.iterdir())
     assert receipt["compared"] == 412 * 12 and receipt["max_absolute_difference"] == 0
     assert read(home / "model.json") == fit(demo / "development.json")
     assert read(home / "evaluation.json") == score(demo / "test.json", home / "model.json")

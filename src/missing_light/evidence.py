@@ -3,7 +3,9 @@
 import hashlib
 import json
 import math
+import os
 import re
+import stat
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
@@ -39,25 +41,50 @@ def _invalid_number(token: str) -> None:
     raise CaseError("Use null for missing measurements and finite numbers otherwise.")
 
 
+def _finite_float(token: str) -> float:
+    value = float(token)
+    if not math.isfinite(value):
+        _invalid_number(token)
+    return value
+
+
 def decode(raw: bytes | str) -> Any:
     try:
         if isinstance(raw, bytes):
             raw = raw.decode("utf-8")
-        return json.loads(raw, object_pairs_hook=_unique, parse_constant=_invalid_number)
+        return json.loads(
+            raw,
+            object_pairs_hook=_unique,
+            parse_constant=_invalid_number,
+            parse_float=_finite_float,
+        )
     except CaseError:
         raise
     except (ValueError, RecursionError) as error:
         raise CaseError("Expected valid UTF-8 JSON.") from error
 
 
+def _open_input(path: str, flags: int) -> int:
+    return os.open(path, flags | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+
+
+def read_regular(path: Path, limit: int) -> bytes:
+    """Read at most one byte over budget from a local, regular file."""
+    if path.is_symlink() or not path.is_file():
+        raise CaseError("Choose an existing regular file without redirection.")
+    with open(path, "rb", opener=_open_input) as source:
+        info = os.fstat(source.fileno())
+        if not stat.S_ISREG(info.st_mode):
+            raise CaseError("Choose a regular input file.")
+        if info.st_size <= limit:
+            data = source.read(limit + 1)
+            if len(data) <= limit:
+                return data
+    raise CaseError(f"Input exceeds {limit:,} bytes. Prepare a smaller selection.")
+
+
 def read_input(path: Path) -> bytes:
-    if not path.is_file():
-        raise CaseError("Select an existing input file.")
-    with path.open("rb") as source:
-        data = source.read(MAX_BYTES + 1)
-    if len(data) > MAX_BYTES:
-        raise CaseError("Input exceeds 8 MiB. Prepare a smaller selection.")
-    return data
+    return read_regular(path, MAX_BYTES)
 
 
 def text(value: object, field: str, limit: int = 256) -> str:

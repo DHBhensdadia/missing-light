@@ -16,6 +16,7 @@ from .class_models import ROUNDS, task_samples
 from .classify_cli import development
 from .evidence import CaseError, Document, decode, digest, encode, fields, read_input, text
 from .job_plan import fingerprint, write_new
+from .storage import check_directory
 
 FORMAT = "training/1"
 type Step = tuple[str, str, int]
@@ -61,7 +62,7 @@ def stage(out: Path) -> Iterator[Path]:
         raise CaseError("Choose a new output directory.")
     with tempfile.TemporaryDirectory(dir=out.parent, prefix=".training-") as root:
         staged = Path(root) / "pending"
-        staged.mkdir()
+        staged.mkdir(mode=0o700)
         yield staged
         if out.exists() or out.is_symlink():
             raise CaseError("Output appeared during the run. Choose a new directory.")
@@ -151,6 +152,7 @@ def prepare(development_path: Path, test_path: Path, out: Path) -> Document:
 
 
 def load(folder: Path) -> Request:
+    check_directory(folder)
     content = fields(decode(read_input(folder / "request.json")), {"request", "specification"})
     spec = content["specification"]
     if not isinstance(spec, dict) or not isinstance(spec.get("test"), str):

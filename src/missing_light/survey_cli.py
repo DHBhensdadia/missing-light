@@ -10,6 +10,7 @@ from .flux_pair import compare_flux
 from .inspection import render_view
 from .linked import Clock
 from .seasons import compare_seasons
+from .storage import write_private
 from .survey_context import stellar_profile, validation
 from .survey_inventory import inventory
 
@@ -311,8 +312,7 @@ def run(args: argparse.Namespace) -> int:
             if output.suffix.lower() != ".html":
                 raise CaseError("Choose a new .html path.")
             content = render_view(data, "survey_review" if args.action == "assess" else "flux")
-            with output.open("x", encoding="utf-8", newline="\n") as f:
-                f.write(content)
+            write_private(output, content)
         if args.json:
             print(encode(data))
         else:

@@ -20,6 +20,7 @@ from .evidence import (
     integer,
     number,
     read_input,
+    read_regular,
     text,
 )
 from .reference import day, identifier, star
@@ -53,8 +54,7 @@ class Series:
 def _native(path: Path, column: str) -> tuple[Document, list[list[float | int | None]]]:
     if column not in ("SAP_FLUX", "PDCSAP_FLUX"):
         raise CaseError("Select a SPOC light-curve flux column.")
-    with path.open("rb") as input_file:
-        raw = input_file.read(fits_source.LIMIT + 1)
+    raw = read_regular(path, fits_source.LIMIT)
     with fits_source.opened(raw) as (hdus, checks):
         if any(c["status"] == "invalid" for c in checks["checks"]):
             raise CaseError("Invalid FITS checksum.")

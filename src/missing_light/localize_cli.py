@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .evidence import CaseError, Document, decode, digest, encode, fields, integer, read_input, text
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -112,8 +113,7 @@ def run(args: argparse.Namespace) -> int:
         d = analyze(args.study, args.seed)
         if args.html:
             page = render_view(d, "localize")
-            with args.html.open("x", encoding="utf-8", newline="\n") as f:
-                f.write(page)
+            write_private(args.html, page)
         if args.json:
             print(encode(d))
         else:

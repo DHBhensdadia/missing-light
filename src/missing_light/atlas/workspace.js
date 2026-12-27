@@ -337,6 +337,16 @@ function detail(id) {
     node("p", "Run in a local terminal. This command only shows usage."),
     ...reference(t.command),
   );
+  if (t.command === "review.attach") {
+    route.append(
+      node("h3", "Before sharing"),
+      node(
+        "p",
+        "Preview a paired signal for the team or public. Check which notes travel with the profile before saving a local copy.",
+      ),
+      ...reference("review.export"),
+    );
+  }
   if (t.command === "classify.fit" || t.command.startsWith("jobs.")) {
     route.append(
       node("h3", "Portable training"),

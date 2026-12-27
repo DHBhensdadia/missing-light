@@ -7,6 +7,7 @@ from pathlib import Path
 from .evidence import CaseError, Document, Observation, decode, encode, read_input
 from .inspection import render_view
 from .linked import Clock
+from .storage import write_private
 from .trial_design import settings
 
 
@@ -65,8 +66,7 @@ def _inspect(args: argparse.Namespace) -> Document:
     )
     if args.html:
         html = render_view(data, "variability")
-        with args.html.open("x", encoding="utf-8", newline="\n") as out:
-            out.write(html)
+        write_private(args.html, html)
     return data
 
 

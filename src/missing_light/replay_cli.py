@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .evidence import CaseError, Document, encode
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -48,8 +49,7 @@ def run(args: argparse.Namespace) -> int:
                 payload.update(reveal(record, outcomes(args.answers, record)))
         if getattr(args, "html", None):
             html = render_view(payload, "replay")
-            with args.html.open("x", encoding="utf-8", newline="\n") as stream:
-                stream.write(html)
+            write_private(args.html, html)
         if args.json:
             print(encode(payload))
         else:

@@ -20,6 +20,7 @@ from .evidence import (
     text,
 )
 from .inspection import render_view
+from .storage import write_private
 
 if TYPE_CHECKING:
     from .periodic_inputs import Data
@@ -160,8 +161,7 @@ def run(args: argparse.Namespace) -> int:
         d = analyze(args.spec, args.clock, args.assumptions, args.origin)
         if args.html:
             report = render_view(d, "physical")
-            with args.html.open("x", encoding="utf-8", newline="\n") as out:
-                out.write(report)
+            write_private(args.html, report)
         if args.json:
             print(encode(d))
         else:

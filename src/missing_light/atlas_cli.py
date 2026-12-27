@@ -12,6 +12,7 @@ from pathlib import Path
 from .evidence import Document, Observation, encode
 from .inspection import evidence, render_view
 from .measurement import Window
+from .storage import write_private
 
 
 def configure(cmd: argparse.ArgumentParser) -> None:
@@ -95,8 +96,7 @@ def run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         return 1
     try:
         page = workspace(parser)
-        with path.open("x", encoding="utf-8", newline="\n") as output:
-            output.write(page)
+        write_private(path, page)
     except FileExistsError:
         print("Output already exists. Choose a new file.", file=sys.stderr)
         return 1

@@ -23,6 +23,7 @@ from .evidence import (
     text,
 )
 from .seasons import Season, fit_grid, input_summary, join_seasons, validate_grid
+from .storage import check_directory, write_private
 
 FORMAT = "season-search/1"
 MAX_TARGETS = 20_000
@@ -51,8 +52,7 @@ def engine() -> str:
 def write_new(path: Path, raw: bytes) -> None:
     if len(raw) > MAX_BYTES:
         raise CaseError("Document exceeds 8 MiB. Split the job or narrow the grid.")
-    with path.open("xb") as stream:
-        stream.write(raw)
+    write_private(path, raw)
 
 
 def _list(value: object, limit: int, minimum: int = 1) -> list[object]:
@@ -181,6 +181,7 @@ def _copy_tables(
 
 
 def load(directory: Path) -> Request:
+    check_directory(directory)
     data = fields(decode(read_input(directory / "request.json")), {"id", "body"})
     request = _assemble(directory, data["body"])
     if request.id != data["id"]:

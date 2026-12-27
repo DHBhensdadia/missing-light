@@ -3,7 +3,7 @@
 import math
 import sqlite3
 from collections.abc import Iterator
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
 from itertools import product
 from pathlib import Path
 
@@ -22,14 +22,14 @@ from .evidence import (
 )
 from .job_plan import Request, Task, fingerprint, verify_inputs, write_new
 from .seasons import rank
+from .storage import check_directory, database
 
 APPLICATION = 0x4D4C4A42
 
 
 @contextmanager
 def store(path: Path) -> Iterator[sqlite3.Connection]:
-    with closing(sqlite3.connect(path, autocommit=True)) as db:
-        db.execute("PRAGMA trusted_schema=OFF")
+    with database(path, create=True, autocommit=True) as db:
         db.execute("PRAGMA synchronous=FULL")
         with transaction(db):
             if (
@@ -193,6 +193,7 @@ def export_results(db: sqlite3.Connection, request: Request, directory: Path) ->
 
 
 def accept(db: sqlite3.Connection, request: Request, directory: Path) -> int:
+    check_directory(directory)
     receipt = fields(decode(read_input(directory / "receipt.json")), {"id", "body"})
     body = fields(receipt["body"], {"request", "files"})
     if body["request"] != request.id or fingerprint(body) != receipt["id"]:

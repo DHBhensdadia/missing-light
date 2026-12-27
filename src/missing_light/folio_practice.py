@@ -1,7 +1,5 @@
 """Two rounds of offline practice on reference-quarantined observations only."""
 
-import sqlite3
-from contextlib import closing
 from pathlib import Path
 from secrets import SystemRandom, token_hex
 
@@ -11,6 +9,7 @@ from .inspection import render_view
 from .job_plan import fingerprint
 from .partitions import partition, verify_tables
 from .reference import Collection, rows, star
+from .storage import check_directory, database
 
 OPTIONS = [
     {
@@ -121,7 +120,7 @@ def teach(reference: Path, tables: Path, cases: list[Path], output: Path) -> Doc
     with destination(output) as folder:
         path = folder / "instructor.db"
         write(path, b"")
-        with closing(sqlite3.connect(path)) as db, db:
+        with database(path) as db, db:
             db.execute("CREATE TABLE records(step INTEGER PRIMARY KEY, body TEXT NOT NULL)")
             db.execute("INSERT INTO records VALUES(-1,?)", (encode(lesson),))
         write(folder / "window.html", render_view(packet(lesson, 0), "folio").encode())
@@ -170,6 +169,7 @@ def grade(lesson: Document, step: int, response: object) -> list[Document]:
 def advance(folder: Path, answers: Path, output: Path) -> Document:
     if output.exists() or output.is_symlink() or output.suffix.lower() != ".html":
         raise CaseError("Choose a new HTML output.")
+    check_directory(folder)
     path = folder / "instructor.db"
     if path.is_symlink() or not path.is_file():
         raise CaseError("Select the private instructor directory.")
@@ -181,7 +181,7 @@ def advance(folder: Path, answers: Path, output: Path) -> Document:
     ):
         raise CaseError("Expected a practice answer file.")
     step = incoming["step"]
-    with closing(sqlite3.connect(path)) as db, db:
+    with database(path) as db, db:
         db.execute("BEGIN IMMEDIATE")
         saved = {k: decode(v) for k, v in db.execute("SELECT step,body FROM records")}
         lesson = saved[-1]

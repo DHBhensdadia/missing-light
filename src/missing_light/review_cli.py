@@ -1,13 +1,13 @@
 """Independent judgements on frozen survey profiles."""
 
 import argparse
-import os
 import sqlite3
 import sys
 from pathlib import Path
 
 from .evidence import MAX_BYTES, CaseError, Document, decode, encode, read_input
 from .inspection import render_view
+from .storage import write_private
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
@@ -38,7 +38,16 @@ def configure(parser: argparse.ArgumentParser) -> None:
     share = cmd("export", "make a local, audience-limited copy after both answers")
     share.add_argument("signal")
     share.add_argument("--audience", required=True, choices=["team", "public"])
-    share.add_argument("--save", type=Path, required=True)
+    destination = share.add_mutually_exclusive_group(required=True)
+    destination.add_argument(
+        "--preview",
+        action="store_true",
+        help="--json shows the full snapshot. No copy is issued",
+    )
+    destination.add_argument("--save", type=Path, help="issue a local copy at a new path")
+    share.add_argument(
+        "--expect", metavar="CHECKSUM", help="save only if the preview still matches"
+    )
     refit = cmd("refit", "independently analyse an exported case on another machine")
     refit.add_argument("case", type=Path)
     refit.add_argument("--author", required=True)
@@ -59,16 +68,18 @@ def read(path: Path) -> Document:
     return value
 
 
-def write_private(path: Path, raw: bytes) -> None:
-    with os.fdopen(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "wb") as out:
-        out.write(raw)
-
-
 def html(path: Path, data: Document) -> None:
     if path.suffix.lower() != ".html":
         raise CaseError("Choose a new .html file.")
     content = render_view(data, "review")
     write_private(path, content.encode())
+
+
+def _document(data: Document) -> bytes:
+    raw = (encode(data) + "\n").encode()
+    if len(raw) > MAX_BYTES:
+        raise CaseError("Review document exceeds 8 MiB.")
+    return raw
 
 
 def perform(args: argparse.Namespace) -> Document:
@@ -77,10 +88,7 @@ def perform(args: argparse.Namespace) -> Document:
     from .review_store import initialize, open_ledger, refit
 
     def save(data: Document) -> None:
-        raw = (encode(data) + "\n").encode()
-        if len(raw) > MAX_BYTES:
-            raise CaseError("Review document exceeds 8 MiB.")
-        write_private(args.save, raw)
+        write_private(args.save, _document(data))
 
     if args.action == "plan":
         data = prepare(args.release, args.settings)
@@ -96,6 +104,13 @@ def perform(args: argparse.Namespace) -> Document:
         )
         save(result)
         return dict(author=args.author, fit=result["fit"], access=args.access)
+    if args.action == "export" and args.preview:
+        if args.expect is not None:
+            raise CaseError("Use --expect with --save after reviewing the preview.")
+        with open_ledger(args.database, readonly=True) as ledger:
+            case = ledger.preview(args.signal, args.audience)
+            _document(case)
+            return case
     with open_ledger(args.database) as ledger:
         if args.action == "packet":
             form = packet(ledger.data, args.reviewer)
@@ -108,7 +123,7 @@ def perform(args: argparse.Namespace) -> Document:
         if args.action == "adjudicate":
             return ledger.resolve(args.signal, args.author, read(args.decision))
         if args.action == "export":
-            case = ledger.share(args.signal, args.audience)
+            case = ledger.share(args.signal, args.audience, expect=args.expect)
             save(case)
             return dict(
                 checksum=case["checksum"],
@@ -128,6 +143,17 @@ def run(args: argparse.Namespace) -> int:
         result = perform(args)
         if args.json:
             print(encode(result))
+        elif args.action == "export" and args.preview:
+            snapshot = result["snapshot"]
+            notes = snapshot["annotations"]
+            print(f"Preview for {snapshot['audience']} · no copy issued")
+            print("Profile   Binned losses, noise, period, duration and cadence")
+            print(f"Notes     {len(notes)} included with authors and recording times")
+            for note in notes:
+                print(f"          {note['author']} · {note['kind']}")
+            print("Inspect the full content privately with --preview --json.")
+            print("To save this snapshot, use --save FILE with")
+            print("--expect", result["checksum"])
         elif args.action == "report":
             print(
                 "Allocated",

@@ -13,6 +13,7 @@ from .evidence import CaseError, Document, decode, encode, fields, read_input
 from .job_plan import fingerprint
 from .orbital_data import FAMILIES, Study
 from .pixel_inputs import Array
+from .storage import check_directory, write_private
 
 FORMAT = "orbital-model/1"
 PAIR = ["local", "orbit"]
@@ -100,7 +101,8 @@ def fit(study: Study, cache: Path | None = None) -> tuple[Document, list[str]]:
     def stage(name: str, compute: Callable[[], Document]) -> Document:
         if cache is None:
             return compute()
-        cache.mkdir(parents=True, exist_ok=True)
+        cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+        check_directory(cache)
         key = fingerprint([engine, study.key, name])
         path = cache / (key + ".json")
         if path.exists():
@@ -114,7 +116,7 @@ def fit(study: Study, cache: Path | None = None) -> tuple[Document, list[str]]:
         payload = encode(dict(value=value, checksum=fingerprint([key, value])))
         with tempfile.TemporaryDirectory(dir=cache) as directory:
             tmp = Path(directory) / "stage.json"
-            tmp.write_text(payload, encoding="utf-8")
+            write_private(tmp, payload)
             tmp.replace(path)
         return value
 

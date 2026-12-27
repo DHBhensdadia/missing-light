@@ -16,10 +16,12 @@ from .evidence import (
     integer,
     number,
     read_input,
+    read_regular,
     text,
 )
 from .inspection import render_view
 from .job_plan import fingerprint, write_new
+from .storage import check_directory, write_private
 from .training_plan import FORMAT, Request, runtime, stage
 from .training_store import restore
 
@@ -119,6 +121,7 @@ def _compare(actual: object, expected: list[Document]) -> float:
 
 
 def accept(request: Request, bundle: Path, test: Path, out: Path) -> Document:
+    check_directory(bundle)
     envelope = fields(decode(read_input(bundle / "return.json")), {"manifest", "checksum"})
     manifest = fields(envelope["manifest"], {"version", "request", "files"})
     if (
@@ -181,18 +184,18 @@ def accept(request: Request, bundle: Path, test: Path, out: Path) -> Document:
     )
     outputs["receipt.json"] = (encode(receipt) + "\n").encode()
     if out.exists():
+        check_directory(out)
         for name, data in outputs.items():
             path = out / name
             if (
-                out.is_symlink()
-                or path.is_symlink()
+                path.is_symlink()
                 or not path.is_file()
                 or path.stat().st_size != len(data)
-                or path.read_bytes() != data
+                or read_regular(path, len(data)) != data
             ):
                 raise CaseError("Conflicting local output. Choose a new directory.")
         return dict(**summary, added=0)
     with stage(out) as folder:
         for name, data in outputs.items():
-            (folder / name).write_bytes(data)
+            write_private(folder / name, data)
     return dict(**summary, added=1)
