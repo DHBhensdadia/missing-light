@@ -1,0 +1,113 @@
+.inquiry .studyPhases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.6rem 0;
+  border-block: 1px solid var(--edge);
+  font-variant-numeric: tabular-nums;
+}
+.studyPhases > div {
+  padding: 1rem 0.6rem;
+  border-inline-start: 1px solid var(--edge);
+  display: grid;
+  gap: 0.5rem;
+}
+.studyPhases span {
+  color: var(--quiet);
+  font: 0.8rem/1.4 var(--mono);
+}
+.studyPhases strong {
+  font-size: clamp(0.94rem, 2vw, 1.32rem);
+  font-weight: 500;
+}
+#workbench .inquiry progress {
+  width: 100%;
+  accent-color: var(--cold);
+}
+.inquiry pre {
+  font: 0.87rem/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.inquiry .signalArt .reading {
+  stroke: var(--cold);
+  stroke-width: 1.9;
+}
+.inquiry .tickets,
+.noticeStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+#workbench .tickets button,
+.noticeStrip span {
+  display: grid;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  min-width: 2.5rem;
+  min-height: 2.65rem;
+  font: 0.8rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+#workbench .tickets button::after {
+  position: absolute;
+  content: "";
+  height: 3px;
+  bottom: 3px;
+  left: 9%;
+  width: 0;
+  background: var(--cold);
+}
+#workbench .tickets [data-received="1"]::after {
+  width: 41%;
+}
+#workbench .tickets [data-received="2"]::after {
+  width: 82%;
+}
+#workbench .tickets [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--warm);
+  color: var(--warm);
+}
+.inquiry .roster {
+  margin: 1.4rem 0;
+}
+.inquiry .noticeStrip {
+  margin: 1.25rem 0;
+}
+.noticeStrip span {
+  border: 1px solid var(--edge);
+  border-radius: 0.3rem;
+}
+.noticeStrip [data-state="gap"] {
+  border: 1px dashed var(--warm);
+  color: var(--warm);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--warm) 10%, transparent) 5px 7px
+  );
+}
+.noticeStrip [data-state="received"] {
+  box-shadow: inset 0 -3px var(--cold);
+}
+@media (max-width: 580px) {
+  .inquiry .studyPhases {
+    grid-template-columns: 1fr;
+  }
+  .inquiry .studyPhases > div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0.65rem 0.45rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-still]) .inquiry .tickets button,
+  :root:not([data-still]) .inquiry .tickets button::after {
+    transition:
+      box-shadow 0.15s,
+      color 0.15s,
+      width 0.19s;
+  }
+}

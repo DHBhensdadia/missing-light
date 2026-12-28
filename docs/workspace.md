@@ -67,6 +67,34 @@ Open **Validate**. Each page has a simulation and a saved evidence picker. A rep
 
 Use separate private workspaces for analysts and coordinators. Opening answers makes outcomes visible in that workspace. Repeat warnings count prior scores recorded there. They cannot prove independent custody or detect work done elsewhere. Anonymous curves, submissions, survey records and private downloads can still identify a study. These examples demonstrate procedures. Their thresholds, fitted uncertainties and rates require independent validation for a real survey.
 
+## Review a campaign
+
+Use **Review** in the local workspace. Keep its entire directory private. Each new study has a separate `review-…` folder with its own inputs and receipts. The coordinator has access to the assignment map, submissions and instructor material. Give reviewers only their assigned packet. Anyone with access to the coordinator's machine could read those files.
+
+### Compare predictions with evidence
+
+In **Learning and calibration**, start a simulated pilot and reopen it from Saved studies. Finish the fit locally or move the request to a trusted worker. The pilot fits two trees. The complete example fits 216. Compare the model's adjusted scores with the observed frequency and count of labelled signals in each bin. A missing mark means no support. Inspect a single prediction across the raw, calibrated and adjusted stages. Keep cause, location and reliability separate.
+
+- **Portable training**. Save the request ZIP and extract its three files into a clean `request` directory. Follow the [worker instructions](training.md) on an identical checkout with locked dependencies. The request contains labelled development data and blind test measurements. Keep the original test file at home. Select every JSON file in the worker's return directory on the original pilot. The workstation reproduces each forecast before scoring against the held-out labels. An additional [sample](classification.md) is scored separately and temporarily. Keep its original file.
+- **Compare orbit views**. The [orbit experiment](orbital.md) uses separate development and test manifests and all referenced tables. Compare local, orbital, transfer and pretraining results at fixed capacity. Rankings do not authorize a disposition.
+- **Historical replay**. Freeze the [dated snapshot](replay.md) and catalogue before opening later outcomes. The key must match the original bytes. Read the later date and basis for each answer. Earlier TESS reconstructions agreed with modern proxies on 6/13 and 7/14 answered cases. These small retrospective samples cannot establish the reliability of a future decision.
+
+### Hold a review budget
+
+1. In **Survey triage**, preview the simulated queue with 300 paired minutes, 24 slots and eight reserved random cases. Try 128 minutes with the same seed. Both plans preserve the same random draw. The other invitations compete for the remaining time. The [screening comparison](survey-review.md) is a separate benchmark. Its capacity slider cannot move a case.
+2. Freeze one allocation. Save a private note before closing. A later release can flag pending records for another allocation. Keep the original release files. This check records identifiers and the digest of the later release.
+3. Open **Independent review**. Packet 1 and packet 2 follow reviewer order in the [plan](review.md). Use distinct aliases, check permissions, and transfer each HTML file separately. Reviewers can save and restore draft files offline. Only selected final answers go back. Recognition of a familiar signal is still possible.
+4. Import returns separately. Missing answers stay sealed. After a pair arrives, compare the original bins, reasons and judgements. For the simulation use the designated adjudicator alias `Meridian`. A resolution preserves the first two answers.
+5. Check the audience and preview before issuing a case. Free text can identify people or observations. The reviewer may use a separate private workspace to reanalyse an issued file. Attach a returned refit to the matching profile. Its fit is recalculated locally. An issuance check shows what was released locally. Receipt by another person requires separate confirmation.
+
+## Communicate a measurement
+
+- **Report and handoff**. Build a [measurement case](folio.md) from prepared visits with plain filenames and explicit masks, or start with the simulation. Choose a short printable report, typed event or exposure VOTable, or the reusable ZIP. The latter includes inputs and identifying information. To check a received case, select the unopened ZIP and paste the expected manifest digest obtained separately. The reader checks names, inputs, masks and derived files and repeats the measurement in a fresh directory. Use the command line for multi-revision authoring or larger cases.
+- **Teaching and practice**. Compare exposure averages from two ideal profiles. Then record a decision, evidence and note for each window before examining the timing evidence. The second submission reveals feedback. Reopening restores sealed rounds. A new attempt is practice. The teaching examples stay isolated from evaluation.
+- **Release and observation watch**. Compare a [pair of releases](survey-review.md) using identical controls alongside the full population. Inspect changes by signal. Try a gap, apply backfill twice and check the contiguous cursor. Importing local feeds never starts background monitoring. Supply the inventory files for any notices that reference them.
+
+For these seven tasks keep each browser submission below 34 MiB, with at most 120 named attachments. Individual science formats can impose smaller limits. Use a trusted local filesystem, keep the workspace closed during backup and protect downloads separately.
+
 ## Work with your files
 
 - **Target identity** takes a dated catalogue like [stars.json](../examples/stars.json). Check aliases, observation year and unknown motions. The field is a small-angle illustration. Use the tabulated angular separations for decisions. Inspect a [stellar profile](../examples/stellar.json) separately.

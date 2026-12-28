@@ -8,6 +8,8 @@ The current checkout includes a [local observation workspace](docs/workspace.md)
 
 Upgrading from a candidate build? Keep the original installation for unfinished search and training jobs. [Stage alongside it and rehearse rollback](docs/deployment.md) before switching.
 
+[Review a campaign](docs/workspace.md#review-a-campaign) to check calibration, revisit a dated prediction or collect independent judgements within a fixed budget. [Communicate a measurement](docs/workspace.md#communicate-a-measurement) covers verified handoffs, practice cases and observation updates.
+
 Before working with observations, set up a [private workspace](docs/privacy.md). The guide covers older jobs, files that can travel to a worker, review permissions and recovery copies.
 
 [Back up a local database](docs/snapshots.md) before an upgrade or long run. Verify the recovery copy against a separate receipt and restore it to a fresh path.
