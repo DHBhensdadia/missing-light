@@ -1,6 +1,6 @@
 # Study library and method atlas
 
-These instructions describe a workspace generated from the current source tree. The 0.1.0 release opens directly in the original tool index. Its **Try example** still opens the complete inspection reader. Existing HTML files retain their original interface.
+These instructions cover the 0.2.0 study library. From an exposure method, use **Open Series A · simulation** for the example or choose a matching report for your own data. The 0.1.0 release opens directly in the original tool index. Its **Try example** still opens the complete inspection reader. Existing HTML files retain their original interface.
 
 For a browser connected to the local analysis engine, [start a private study](workspace.md). The file-only atlas remains separate.
 

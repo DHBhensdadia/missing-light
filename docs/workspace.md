@@ -1,10 +1,16 @@
 # Local observation workspace
 
-The development checkout adds a browser interface to selected Python analyses. Use this for a private study on a trusted computer. The [file-only atlas](atlas.md) still works on its own. The published 0.1.0 download predates this interface.
+Missing Light 0.2.0 includes a browser interface to selected Python analyses. Use this for a private study on a trusted computer. The [file-only atlas](atlas.md) still works on its own. The 0.1.0 download predates this interface.
 
 ## Start and stop
 
-Set up the [checkout](../README.md#check-your-installation) and a [private working directory](privacy.md). From the checkout, with the parent directory already created, run
+For a [verified installation](release.md#install-the-verified-build), use the same `root` as during installation. Choose a private directory outside the installation with an existing parent. From the trusted source directory run
+
+```sh
+python3 -I scripts/deploy.py "$root" run -- desk "$HOME/missing-light-study/workspace"
+```
+
+For development, set up the [checkout](../README.md#check-your-installation) and a [private working directory](privacy.md). From the checkout, with the parent directory already created, run
 
 ```sh
 uv run --offline --no-sync missing-light desk "$HOME/missing-light-study/workspace"
@@ -12,7 +18,7 @@ uv run --offline --no-sync missing-light desk "$HOME/missing-light-study/workspa
 
 Keep the terminal open. Select **Open workspace** in the study library. If a browser cannot open automatically, add `--no-browser` and open the printed private address on that same computer. Press Ctrl+C in the terminal to stop. Close the tab as well. Restart with the same workspace directory to see stored observations, runs, notes and requests. Select the observation or request again. The browser never starts a job on reload.
 
-The launcher binds only to 127.0.0.1 on a temporary port. The private link lets its holder use this workspace during this session. Opening it removes the fragment from the address bar and retains access in tab session storage when available. Closing or refreshing the tab can lose unsaved edits. Never post the address, forward the port, run a proxy in front of it or share a browser profile. Use one launcher per study. The launcher does not provide user accounts, remote access or protection against other processes on your machine. Keep observations, backups, downloads and the browser profile private.
+The launcher binds only to 127.0.0.1 on a temporary port. The private link lets its holder use this workspace during this session. Opening it removes the fragment from the address bar and retains access in tab session storage when available. Save drafts before closing or refreshing. A coordinator note keeps its own unsaved text when you change cases. **Discard edit** restores the saved text for that case. A browser may warn about pending edits, but a forced quit can still lose them. Never post the address, forward the port, run a proxy in front of it or share a browser profile. Use one launcher per study. The launcher does not provide user accounts, remote access or protection against other processes on your machine. Keep observations, backups, downloads and the browser profile private.
 
 ## Follow a single measurement
 

@@ -11,10 +11,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-COMMIT = "322be208d8ba3b71b36fc6ec2447393f56e1c0ac"
-RECEIPT = "6049753b40634c56d2b1fed514b16f2376e21e4fad7b4413ffc95642041ed3f9"
 WINDOW = "a7964187eade890df4e9724cb4c59bd59d23636ba5584e47cc7c2a5fe5b90c07"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 Data = dict[str, Any]
 
 GUIDANCE = {
@@ -170,13 +168,9 @@ def main() -> int:
     parser.add_argument("root", type=Path, help="existing private installation")
     parser.add_argument("--require-fallback", action="store_true")
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--expect", help="receipt digest for a separately accepted rebuild")
-    parser.add_argument("--commit", help="commit for the same rebuild")
+    parser.add_argument("--expect", required=True, help="trusted acceptance.json SHA-256")
+    parser.add_argument("--commit", required=True, help="trusted full release commit")
     args = parser.parse_args()
-    if (args.expect is None) != (args.commit is None):
-        parser.error("Supply both rebuild identifiers or neither.")
-    if args.expect is None:
-        args.expect, args.commit = RECEIPT, COMMIT
     probe = None
     try:
         args.bundle = args.bundle.absolute()

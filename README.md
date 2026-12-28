@@ -2,11 +2,11 @@
 
 Tools for investigating dips in stellar brightness and identifying which star in a crowded field dimmed. The initial focus is TESS photometry. The local tools keep a record of selections and judgements, measure loss in supplied windows and replay those measurements against the original evidence. Start with a local TESS SPOC light curve, mapped personal observations or a prepared table.
 
-**[Missing Light 0.1.0](docs/release.md)** · Local exploratory research with Python 3.12–3.14. [Open the tool atlas](docs/atlas.md) to explore a simulated dip, or [verify and install a release](docs/release.md#install-the-verified-build). Review the [scientific limits](docs/candidate.md#what-the-checks-establish) before interpreting a signal.
+**[Missing Light 0.2.0](docs/release.md)** · Local exploratory research with Python 3.12–3.14. [Open the tool atlas](docs/atlas.md) to explore a simulated dip, or [verify and install a release](docs/release.md#install-the-verified-build). Review the [scientific limits](docs/candidate.md#what-the-checks-establish) before interpreting a signal.
 
-The current checkout includes a [local observation workspace](docs/workspace.md) for importing light curves, comparing reductions, [testing competing transit periods](docs/workspace.md#compare-possible-periods), [tracing a dip to its possible sources](docs/workspace.md#trace-the-source-of-a-dip) and resuming seasonal runs. Try a simulated night or a pair of dips across an observing gap. Open [Validate](docs/workspace.md#measure-sensitivity-and-survey-support) to replay a search under noise, compare frozen predictions and trace missed signals into the limits of a survey.
+Version 0.2.0 includes a [local observation workspace](docs/workspace.md) for importing light curves, comparing reductions, [testing competing transit periods](docs/workspace.md#compare-possible-periods), [tracing a dip to its possible sources](docs/workspace.md#trace-the-source-of-a-dip) and resuming seasonal runs. Try a simulated night or a pair of dips across an observing gap. Open [Validate](docs/workspace.md#measure-sensitivity-and-survey-support) to replay a search under noise, compare frozen predictions and trace missed signals into the limits of a survey.
 
-Upgrading from a candidate build? Keep the original installation for unfinished search and training jobs. [Stage alongside it and rehearse rollback](docs/deployment.md) before switching.
+Upgrading from 0.1.0 or a candidate build? Keep the original installation for unfinished search and training jobs. [Stage alongside it and rehearse rollback](docs/deployment.md) before switching.
 
 [Plan and reconcile observations](docs/workspace.md#plan-and-reconcile-observations) to check a full visit against twilight, record what came back and compare joint, timing and orbital models.
 
@@ -47,7 +47,7 @@ Create the [offline tool atlas](docs/atlas.md) in a new file.
 uv run --locked missing-light atlas atlas.html
 ```
 
-Open `atlas.html` in a browser. From the study library, choose **Try Series A**, **Find methods** or **Open report** for a trusted Missing Light HTML report. The library and portable bookmarks are available in the current source tree. The 0.1.0 distribution retains its original atlas. You can switch between reports and the tool index without reloading an observation. Save any drafts before closing or refreshing the tab.
+Open `atlas.html` in a browser. From the study library, choose **Try Series A**, **Find methods** or **Open report** for a trusted Missing Light HTML report. The file opens offline with sample data. Start the [local engine](docs/workspace.md#start-and-stop) to work with your observations. You can switch between reports and the tool index without reloading an observation. Save any drafts before closing or refreshing the tab.
 
 ## Audit observations
 
