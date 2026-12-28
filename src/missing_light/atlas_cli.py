@@ -69,6 +69,9 @@ def workspace(parser: argparse.ArgumentParser, *, local: bool = False) -> str:
                 "signal_search.js",
                 "signal_fit.js",
                 "signals.js",
+                "diagnostics.js",
+                "detector.js",
+                "hypotheses.js",
                 "work.js",
             )
         )
@@ -112,7 +115,16 @@ def workspace(parser: argparse.ArgumentParser, *, local: bool = False) -> str:
         "CSS": asset("workspace.css")
         + "\n"
         + asset("library.css")
-        + ("\n" + asset("workbench.css") + "\n" + asset("signals.css") if local else ""),
+        + (
+            "\n"
+            + asset("workbench.css")
+            + "\n"
+            + asset("signals.css")
+            + "\n"
+            + asset("diagnostics.css")
+            if local
+            else ""
+        ),
         "ALLOW": " ".join(allowed),
         "PAYLOAD": encode(payload).replace("<", r"\u003c"),
     }

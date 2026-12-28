@@ -10,7 +10,7 @@ from . import desk_archive as archive
 from .evidence import CaseError, Document, decode, encode, fields, integer, number
 from .storage import write_private
 
-KINDS = ("periodic", "sparse", "contacts", "physical", "transit", "events")
+KINDS = ("periodic", "sparse", "contacts", "physical", "transit", "events", "vet")
 
 
 def example(db: sqlite3.Connection, partial: bool) -> Document:
@@ -144,7 +144,7 @@ def calculate(db: sqlite3.Connection, parent: str, kind: str, params: Document) 
     previous = _link(db, params, keys)
     masks: list[list[int]] = [[] for key in keys]
     if previous is not None:
-        if kind not in ("periodic", "contacts", "physical"):
+        if kind not in ("periodic", "contacts", "physical", "vet"):
             raise CaseError("Start this comparison from the original visits.")
         for i, sect in enumerate(previous["sectors"]):
             masks[i] = list(map(int, sect["masked"]))
@@ -262,7 +262,22 @@ def calculate(db: sqlite3.Connection, parent: str, kind: str, params: Document) 
                 or not all(isinstance(c, str) for c in clock)
             ):
                 raise CaseError("Give epoch, period and duration.")
-            if kind == "contacts":
+            if kind == "vet":
+                from .vet_cli import analyze as vet
+
+                result = vet(
+                    spec,
+                    clock,
+                    origin=origin,
+                    rotation=params.get("rotation"),
+                    error=number(params.get("error", 0), "clock error"),
+                    trials=integer(params.get("trials", 99), "trials", 39, 999),
+                    assumptions=_assumptions(root, series.target, params)
+                    if params.get("profile")
+                    else None,
+                )
+                result.update(rows=series.rows)
+            elif kind == "contacts":
                 result = contact_cli.analyze(
                     spec, clock, origin, params["state"], params.get("host")
                 )

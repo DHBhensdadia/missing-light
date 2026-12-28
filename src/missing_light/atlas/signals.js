@@ -26,8 +26,16 @@ function signalDesk(ui) {
     events: "sparse",
     contacts: "measure",
     physical: "fit",
+    vet: "discrimination",
   };
-  const names = ["search", "fold", "sparse", "measure", "fit"];
+  const names = [
+    "search",
+    "fold",
+    "sparse",
+    "measure",
+    "fit",
+    "discrimination",
+  ];
   const shared = block(task("search"), "signalSettings");
   const studio = more(shared, "Visits and search settings");
   const visits = more(studio, "Combine additional visits of this target");
@@ -285,6 +293,7 @@ function signalDesk(ui) {
     ]);
   }
   function history(panel, record) {
+    if (record.kind === "vet") return render.vet(record, panel);
     panel.append(
       node("h2", record.result.target),
       node("p", record.result.status || "Experimental comparison"),
@@ -370,6 +379,7 @@ function signalDesk(ui) {
   };
   signalSearch(api);
   signalFit(api);
+  competingTests(api);
   clear();
   return {
     owns: (k) => Object.hasOwn(home, k),

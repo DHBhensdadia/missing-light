@@ -16,7 +16,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--seed", type=int, default=2016, help="joint uncertainty draw seed")
 
 
-def analyze(path: Path, seed: int = 2016) -> Document:
+def analyze(path: Path, seed: int = 2016, *, allow_detector: bool = False) -> Document:
     import numpy as np
 
     from .pixel_inputs import load
@@ -24,14 +24,16 @@ def analyze(path: Path, seed: int = 2016) -> Document:
     from .pixel_series import measure
 
     integer(seed, "seed")
-    s = load(path)
-    yy, xx = np.indices(s.flux.shape[1:])
-    sky = s.wcs.all_pix2world(np.column_stack([xx.ravel(), yy.ravel()]), 0)
-    if not np.isfinite(sky).all():
-        raise CaseError("Incomplete sky projection.")
-    s.info["coordinates"] = sky.tolist()
+    s = load(path, allow_detector=allow_detector)
+    s.info["coordinates"] = None
+    if s.wcs is not None:
+        yy, xx = np.indices(s.flux.shape[1:])
+        sky = s.wcs.all_pix2world(np.column_stack([xx.ravel(), yy.ravel()]), 0)
+        if not np.isfinite(sky).all():
+            raise CaseError("Incomplete sky projection.")
+        s.info["coordinates"] = sky.tolist()
     result, ref, cov, inside = measure(s)
-    scene = model(s, result, ref, cov, inside, seed)
+    scene = model(s, result, ref, cov, inside, seed) if s.wcs is not None else None
     keep = np.isfinite(s.flux)
     top = float(np.max(abs(s.flux[keep]))) if keep.any() else 0.0
     diff = s.flux - ref

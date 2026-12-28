@@ -458,6 +458,7 @@ function signalSearch(s) {
     out.append(
       group(
         button("Measure this clock →", () => route("measure"), "bright"),
+        button("Test explanations", () => route("discrimination")),
         button("Sparse events", () => route("sparse")),
         button("Period search", () => route("search")),
       ),
