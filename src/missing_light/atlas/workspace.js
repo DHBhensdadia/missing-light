@@ -332,7 +332,15 @@ function detail(id) {
   $("heading").textContent = t.name;
   area.append(node("p", t.action, "lead"));
   const route = node("section", null, "route");
-  if (book.local) labMethod(route, id);
+  if (book.guide.pages.curve.methods.includes(id)) {
+    route.append(
+      button("Open Series A · simulation", openSeries, "bright"),
+      node(
+        "p",
+        "Trace one event by exposure. For multiple events, use a matching report below.",
+      ),
+    );
+  } else if (book.local) labMethod(route, id);
   if (t.view) {
     const live = [...sessions.values()].filter(
       (s) => s.view === t.view && s.ready,

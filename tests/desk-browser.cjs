@@ -143,6 +143,31 @@ async function exercise(browser, link) {
   await click("station-model");
   await click("pilotModel");
   assert.match(await p.innerText("#task-model"), /2 trees complete/);
+  await click("station-queue");
+  await click("queueDemo");
+  await click("freezeQueue");
+  const protectedDraft = () =>
+    p.evaluate(() => {
+      const event = new Event("beforeunload", { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    });
+  assert.equal(await protectedDraft(), false);
+  await p.fill("#caseDraft", "First case");
+  await p.selectOption("#queueSelect", "2");
+  assert.equal(await protectedDraft(), true);
+  await p.fill("#caseDraft", "Another case");
+  await click("saveCaseNote");
+  assert.equal(await protectedDraft(), true);
+  await p.selectOption("#queueSelect", "0");
+  assert.equal(await p.inputValue("#caseDraft"), "First case");
+  await click("saveCaseNote");
+  assert.equal(await protectedDraft(), false);
+  await p.fill("#caseDraft", "Reconsider");
+  p.once("dialog", (dialog) => dialog.accept());
+  await click("discardCaseEdit");
+  assert.equal(await p.inputValue("#caseDraft"), "First case");
+  assert.equal(await protectedDraft(), false);
   await click("station-monitor");
   await click("noticeDemo");
   assert.match(await p.innerText("#task-monitor"), /missing batches 2/);

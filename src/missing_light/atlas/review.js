@@ -96,12 +96,19 @@ function reviewDesk(ui) {
       pick.onchange();
     }
   };
-  async function perform(k, op, data = {}, id = current[k]?.meta.id) {
+  async function perform(
+    k,
+    op,
+    data = {},
+    id = current[k]?.meta.id,
+    onSuccess,
+  ) {
     if (op !== "start" && !id) throw Error("Select a study first.");
     const result = await request(op, {
       ...data,
       ...(op === "start" ? { page: kind(k) } : { id }),
     });
+    onSuccess?.();
     if (op === "start") await refresh();
     if (kind(k) === "queue") {
       const other = k === "review" ? "queue" : "review";

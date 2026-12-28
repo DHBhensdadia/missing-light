@@ -26,6 +26,16 @@ function campaignDesk(s) {
     decimal,
   } = s;
   const drafts = new Map();
+  function warnUnsaved(event) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+  function keepDraft(key, change) {
+    if (change) drafts.set(key, change);
+    else drafts.delete(key);
+    if (drafts.size) window.addEventListener("beforeunload", warnUnsaved);
+    else window.removeEventListener("beforeunload", warnUnsaved);
+  }
   const cases = (d) => d.report.rows.filter((x) => x.arm);
   function positions(host, d, meta, key, update) {
     const rows = cases(d),
@@ -298,11 +308,43 @@ function campaignDesk(s) {
           "textarea",
         );
         note.maxLength = 2000;
-        note.oninput = () =>
-          drafts.set(key, {
-            text: note.value,
-            revision: drafts.get(key)?.revision ?? old?.revision ?? 0,
-          });
+        const status = node("p", null, "condition");
+        status.setAttribute("role", "status");
+        const saved = old?.note ?? "";
+        const reset = button("Discard edit", () => {
+          if (!confirm("Discard this edit and return to the last saved text?"))
+            return;
+          note.value = saved;
+          keepDraft(key, null);
+          describe();
+          note.focus();
+        });
+        reset.id = "discardCaseEdit";
+        function describe() {
+          const pending = drafts.get(key);
+          reset.hidden = !pending;
+          status.textContent = !pending
+            ? old
+              ? "Saved revision " + old.revision
+              : "No saved draft"
+            : pending.revision === (old?.revision ?? 0)
+              ? "Unsaved edit · Save before closing"
+              : "Newer draft on disk · Copy your edit before discarding it";
+        }
+        note.oninput = () => {
+          keepDraft(
+            key,
+            note.value === saved
+              ? null
+              : {
+                  text: note.value,
+                  revision: drafts.get(key)?.revision ?? old?.revision ?? 0,
+                },
+          );
+          describe();
+        };
+        describe();
+        p.append(status);
         p.append(
           submit(
             "Save private draft",
@@ -311,21 +353,26 @@ function campaignDesk(s) {
                 text: note.value,
                 revision: old?.revision ?? 0,
               };
-              const result = await perform("queue", "draft", {
-                case: q.id,
-                note: v.text.trim().replace(/[\r\n]+/g, " "),
-                revision: v.revision,
-              });
-              drafts.delete(key);
+              const result = await perform(
+                "queue",
+                "draft",
+                {
+                  case: q.id,
+                  note: v.text.trim().replace(/[\r\n]+/g, " "),
+                  revision: v.revision,
+                },
+                meta.id,
+                () => keepDraft(key, null),
+              );
               return result + " · draft saved";
             },
             "saveCaseNote",
           ),
+          reset,
         );
         small(
           p,
-          (old ? "Saved revision " + old.revision + " · " : "") +
-            "Save before closing. Drafts never enter a reviewer packet.",
+          "Private drafts stay on this computer and never enter reviewer packets.",
         );
       });
       if (d.frozen) {

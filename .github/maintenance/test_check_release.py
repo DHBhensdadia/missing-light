@@ -13,6 +13,9 @@ from unittest.mock import patch
 
 import check_release as check
 
+COMMIT = "a" * 40
+RECEIPT = "b" * 64
+
 
 def result(sparse: bool = False) -> check.Data:
     members = {
@@ -36,19 +39,19 @@ class Controls(unittest.TestCase):
         args = argparse.Namespace(
             bundle=self.bundle,
             root=self.bundle,
-            commit=check.COMMIT,
-            expect=check.RECEIPT,
+            commit=COMMIT,
+            expect=RECEIPT,
             require_fallback=False,
         )
         self.probe = check.Probe(args, self.bundle)
         self.state = dict[str, object](
-            selected=check.RECEIPT,
+            selected=RECEIPT,
             generation=4,
             healthy=True,
             previous=None,
             version=check.VERSION,
-            revision=check.COMMIT,
-            builds=[dict(receipt="prior", version="0.1.0rc2")],
+            revision=COMMIT,
+            builds=[dict(receipt="prior", version="0.1.0")],
             atlas=str(self.atlas),
         )
 
@@ -60,7 +63,7 @@ class Controls(unittest.TestCase):
             last["generation"] = 6
         replies: list[check.Data] = [dict(history=[self.state]), self.state]
         if self.state["previous"] is not None:
-            replies.append(dict(passed=doctor, version="0.1.0rc2"))
+            replies.append(dict(passed=doctor, version="0.1.0"))
         replies.extend([dict(history=[last]), last])
         with (
             patch.object(check, "call") as call,
@@ -82,9 +85,9 @@ class Controls(unittest.TestCase):
                 "verify",
                 str(self.bundle),
                 "--commit",
-                check.COMMIT,
+                COMMIT,
                 "--expect",
-                check.RECEIPT,
+                RECEIPT,
             )
 
     def test_checkout_preserves_release_inputs(self) -> None:
@@ -169,7 +172,15 @@ class Controls(unittest.TestCase):
 
         for machine in [False, True]:
             output, error = io.StringIO(), io.StringIO()
-            args = ["check_release", "private-directory", "private-install"]
+            args = [
+                "check_release",
+                "private-directory",
+                "private-install",
+                "--commit",
+                COMMIT,
+                "--expect",
+                RECEIPT,
+            ]
             if machine:
                 args.append("--json")
             with (
@@ -185,6 +196,15 @@ class Controls(unittest.TestCase):
             self.assertIn(check.GUIDANCE["release"], text)
             if machine:
                 self.assertEqual(json.loads(output.getvalue())["stage"], "release")
+
+    def test_requires_separate_release_identifiers(self) -> None:
+        with (
+            patch.object(sys, "argv", ["check_release", "bundle", "root"]),
+            redirect_stderr(io.StringIO()),
+            self.assertRaises(SystemExit) as error,
+        ):
+            check.main()
+        self.assertEqual(error.exception.code, 2)
 
     def test_partial_rebuild_pins(self) -> None:
         for flag in ("--expect", "--commit"):

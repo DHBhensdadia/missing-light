@@ -3,13 +3,11 @@
 Use a trusted Git checkout containing this guide and a private local installation made with [the deployment tool](../../docs/deployment.md). The published Python archives omit these repository checks. From the checkout root, use a supported CPython (3.12–3.14) and the paths to the five release files and the installation registry directory.
 
 ```sh
-python3 -I -B .github/maintenance/check_release.py ../transfer ../local-install
+python3 -I -B .github/maintenance/check_release.py ../transfer ../local-install \
+  --commit "$commit" --expect "$receipt"
 ```
 
-Use `--require-fallback` on an upgraded installation that should retain a previous build. Add `--json` for a short machine-readable result. The default check is specific to [v0.1.0](https://github.com/DHBhensdadia/missing-light/releases/tag/v0.1.0).
-
-- Commit `322be208d8ba3b71b36fc6ec2447393f56e1c0ac`
-- SHA-256 of acceptance.json `6049753b40634c56d2b1fed514b16f2376e21e4fad7b4413ffc95642041ed3f9`
+Use `--require-fallback` on an upgraded installation that should retain a previous build. Add `--json` for a short machine-readable result. Set `commit` and `receipt` first, using the full source revision and SHA-256 of `acceptance.json` in the independently trusted [v0.2.0 release record](https://github.com/DHBhensdadia/missing-light/releases/tag/v0.2.0). Both identifiers are required. The installed build is checked against them, even when transfer checksums agree with one another.
 
 Check the trusted tag and separately retained acceptance record before running any software. Git must preserve LF line endings in `uv.lock` and `examples/window.json`. If an older checkout converted them, use a fresh trusted checkout with the current attributes and keep the original for comparison. Keep the checkout, matching lockfile, installation and interpreter intact. The check executes local code. It cannot establish trust in a compromised machine. For a separately accepted build of this same version only, supply both `--commit` and `--expect` from that acceptance. Do not copy values from a failing bundle to make the check pass.
 
