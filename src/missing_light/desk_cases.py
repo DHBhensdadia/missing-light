@@ -285,6 +285,20 @@ def dispatch(root: Path, data: Document) -> Document:
             return _open(root, tmp, data)
         with archive.journal(root) as db:
             _setup(db)
+            if action not in (
+                "index",
+                "load",
+                "export",
+                "note",
+                "forecast",
+                "aperture",
+                "moments",
+                "field",
+                "signals",
+            ):
+                from . import desk_validation
+
+                return desk_validation.execute(db, tmp, data)
             if action == "index":
                 return dict(
                     records=[

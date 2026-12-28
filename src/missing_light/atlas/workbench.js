@@ -8,6 +8,10 @@ const bench = (() => {
       "Diagnose",
       ["field", "source", "discrimination", "coincidences", "challenge"],
     ],
+    [
+      "Validate",
+      ["uncertainty", "reference", "trials", "recovery", "population"],
+    ],
     ["Run", ["estimate", "jobs", "transfer", "reproduce"]],
   ];
   const pages = book.guide.pages;
@@ -287,6 +291,11 @@ const bench = (() => {
       "source",
       "coincidences",
       "challenge",
+      "uncertainty",
+      "reference",
+      "trials",
+      "recovery",
+      "population",
     ].includes(k);
     const targets = pages[k].methods.length
       ? pages[k].methods

@@ -76,7 +76,15 @@ function diagnosticDesk(ui) {
       list.replaceChildren();
       for (const r of state.diagnostics.records)
         if (types.includes(r.kind))
-          option(list, r.id, r.label + " · " + r.kind + " / " + shorten(r.id));
+          option(
+            list,
+            r.id,
+            (r.kind === "comparison" ? shorten(r.label) : r.label) +
+              " · " +
+              r.kind +
+              " / " +
+              shorten(r.id),
+          );
       parent.hidden = !list.options.length;
       if ([...list.options].some((a) => a.value === old)) list.value = old;
     }
@@ -167,6 +175,7 @@ function diagnosticDesk(ui) {
   detectorViews(api);
   sharedClocks(api);
   predictions(api);
+  validationViews(api);
 }
 
 function sharedClocks(s) {

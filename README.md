@@ -4,7 +4,7 @@ Tools for investigating dips in stellar brightness and identifying which star in
 
 **[Missing Light 0.1.0](docs/release.md)** · Local exploratory research with Python 3.12–3.14. [Open the tool atlas](docs/atlas.md) to explore a simulated dip, or [verify and install a release](docs/release.md#install-the-verified-build). Review the [scientific limits](docs/candidate.md#what-the-checks-establish) before interpreting a signal.
 
-The current checkout includes a [local observation workspace](docs/workspace.md) for importing light curves, comparing reductions, [testing competing transit periods](docs/workspace.md#compare-possible-periods), [tracing a dip to its possible sources](docs/workspace.md#trace-the-source-of-a-dip) and resuming seasonal runs. Try a simulated night or a pair of dips across an observing gap.
+The current checkout includes a [local observation workspace](docs/workspace.md) for importing light curves, comparing reductions, [testing competing transit periods](docs/workspace.md#compare-possible-periods), [tracing a dip to its possible sources](docs/workspace.md#trace-the-source-of-a-dip) and resuming seasonal runs. Try a simulated night or a pair of dips across an observing gap. Open [Validate](docs/workspace.md#measure-sensitivity-and-survey-support) to replay a search under noise, compare frozen predictions and trace missed signals into the limits of a survey.
 
 Upgrading from a candidate build? Keep the original installation for unfinished search and training jobs. [Stage alongside it and rehearse rollback](docs/deployment.md) before switching.
 
