@@ -140,6 +140,19 @@ async function exercise(browser, link) {
     await p.innerText("#task-population"),
     /Rate withheld · No recoveries/,
   );
+  await click("station-model");
+  await click("pilotModel");
+  assert.match(await p.innerText("#task-model"), /2 trees complete/);
+  await click("station-monitor");
+  await click("noticeDemo");
+  assert.match(await p.innerText("#task-monitor"), /missing batches 2/);
+  await click("backfill");
+  await click("backfill");
+  assert.match(await p.innerText("#task-monitor"), /0 new batches/);
+  await click("station-practice");
+  await click("practiceStart");
+  assert.equal(await p.locator("#nextPractice").count(), 1);
+  assert.doesNotMatch(await p.innerText("#task-practice"), /Revealed/);
   await click("station-fold");
   await p.setViewportSize({ width: 320, height: 800 });
   assert.equal(

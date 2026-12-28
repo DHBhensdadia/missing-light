@@ -31,6 +31,10 @@ def dispatch(root: Path, value: object) -> Document:
         return desk_science.product(name, data)
     if name == "inventory":
         return desk_science.inventory(data)
+    if name == "review":
+        from .desk_review import dispatch as review
+
+        return review(root, data)
     if name == "diagnostic":
         from .desk_cases import dispatch as diagnostic
 

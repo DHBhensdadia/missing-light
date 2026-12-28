@@ -12,6 +12,8 @@ const bench = (() => {
       "Validate",
       ["uncertainty", "reference", "trials", "recovery", "population"],
     ],
+    ["Review", ["model", "replay", "queue", "review"]],
+    ["Communicate", ["export", "practice", "monitor"]],
     ["Run", ["estimate", "jobs", "transfer", "reproduce"]],
   ];
   const pages = book.guide.pages;
@@ -264,6 +266,7 @@ const bench = (() => {
   }
   async function refresh() {
     state.data = await call("register");
+    state.review = (await call("review", { op: "index" })).studies;
     state.diagnostics = await call("diagnostic", { operation: "index" });
     const list = $("revisionChoice");
     list.replaceChildren();
@@ -286,6 +289,7 @@ const bench = (() => {
     }
     $("stationChoice").value = k;
     state.signals.enter(k);
+    state.syncCase?.(k);
     $("revisionChoice").closest("label").hidden = [
       "field",
       "source",
@@ -296,6 +300,13 @@ const bench = (() => {
       "trials",
       "recovery",
       "population",
+      "model",
+      "replay",
+      "queue",
+      "review",
+      "export",
+      "practice",
+      "monitor",
     ].includes(k);
     const targets = pages[k].methods.length
       ? pages[k].methods
@@ -399,6 +410,7 @@ const bench = (() => {
     productReaders(ui);
     state.signals = signalDesk(ui);
     diagnosticDesk(ui);
+    reviewDesk(ui);
     work(refresh);
   }
   return { state, route, setup, sections };
