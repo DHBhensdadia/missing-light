@@ -1,0 +1,223 @@
+/* Diagnostic detail stays in the same reading column as its parent study. */
+#stations {
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem;
+  scrollbar-width: thin;
+}
+.validation .signalOutput,
+.validation .instrument,
+.validation .studyDetail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.validation .instrument .fields {
+  margin-top: 0;
+}
+.validation .condition {
+  font-variant-numeric: tabular-nums;
+}
+.validation .studyDetail {
+  margin-block: 1.6rem;
+}
+.validation .roleLane,
+.validation .flowRow {
+  border-bottom: 1px solid var(--edge);
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.65rem 0;
+  font: 0.82rem/1.5 var(--mono);
+}
+.validation .roleLane {
+  grid-template-columns: minmax(6rem, 1fr) 2rem minmax(0, 4fr);
+}
+.roleMarks,
+.phaseStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.roleMarks button,
+.phaseStrip button {
+  font: 0.825rem var(--mono);
+  min-height: 2.45rem;
+}
+.validation button[aria-pressed="true"] {
+  border-color: var(--warm);
+  box-shadow: inset 0 -3px var(--warm);
+  color: var(--ink);
+}
+.signalArt .baseTrace,
+.signalArt .plantTrace {
+  stroke: var(--cold);
+  fill: none;
+  stroke-width: 1.2;
+}
+.signalArt .plantTrace {
+  stroke: var(--warm);
+  stroke-width: 1.45;
+}
+.signalArt .activeColumn {
+  fill: var(--warm);
+  opacity: 0.085;
+}
+.signalArt .primaryCount {
+  fill: var(--quiet);
+  opacity: 0.35;
+}
+.validation .surfaceScroll {
+  overflow: auto;
+  max-height: 60vh;
+  padding: 0.5rem 0.24rem 1rem;
+}
+.validation .recoveryGrid {
+  display: grid;
+  grid-template-columns: 5rem repeat(var(--periods), minmax(5.8rem, 1fr));
+  gap: 0.32rem;
+  align-items: stretch;
+}
+.recoveryGrid > span {
+  display: grid;
+  place-items: center;
+  font: 0.83rem var(--mono);
+  color: var(--quiet);
+  min-height: 2.25rem;
+}
+.validation .recoveryGrid button {
+  min-height: 3.45rem;
+  padding: 0.5rem 0.25rem;
+  position: relative;
+  font: 0.86rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  border-radius: 0.22rem;
+}
+.validation .recoveryGrid button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--warm);
+}
+.validation .recoveryGrid button::after {
+  content: "";
+  position: absolute;
+  bottom: 0.48rem;
+  left: 10%;
+  height: 3px;
+  width: calc(0.8 * var(--amount));
+  background: var(--cold);
+}
+.validation .recoveryGrid button[data-tested="no"] {
+  background: repeating-linear-gradient(
+    -48deg,
+    transparent,
+    transparent 6px,
+    var(--edge) 6px,
+    var(--edge) 7px
+  );
+}
+.validation .recoveryGrid button[data-tested="few"] {
+  border: 2px dotted var(--quiet);
+}
+.validation .flowLine {
+  height: 0.54rem;
+  background: linear-gradient(
+    to right,
+    var(--cold) var(--amount),
+    var(--edge) var(--amount)
+  );
+  border-radius: 1px;
+}
+.flowRow[data-failed="true"] {
+  color: var(--warm);
+}
+.validation .phaseStrip {
+  margin-block: 1rem;
+  gap: 0.2rem;
+}
+.validation .phaseStrip button {
+  flex: 1;
+  min-width: 1.62rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.phaseStrip button::before {
+  content: "";
+  width: 0.49rem;
+  height: 0.49rem;
+  border: 1px solid var(--quiet);
+  border-radius: 50%;
+}
+.phaseStrip button[data-kept="true"]::before {
+  background: var(--cold);
+}
+@media (max-width: 36rem) {
+  .validation .flowRow {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem;
+  }
+  .flowLine {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .validation .roleLane {
+    gap: 0.36rem;
+  }
+  .roleMarks button {
+    width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .validation button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+  .signalArt .baseTrace,
+  .signalArt .plantTrace {
+    stroke: CanvasText;
+  }
+  .signalArt .plantTrace {
+    stroke-dasharray: 3 3;
+  }
+  .signalArt .primaryCount {
+    fill: CanvasText;
+  }
+  .phaseStrip button[data-kept="true"]::before {
+    background: CanvasText;
+  }
+}
+.signalArt .observedLine {
+  stroke: var(--warm);
+  stroke-width: 1.6;
+}
+.surfaceScroll {
+  scroll-padding: 2.7rem 0.4rem 0.4rem 5.6rem;
+}
+.recoveryGrid .radiusAxis,
+.recoveryGrid .periodAxis,
+.recoveryGrid .cornerAxis {
+  position: sticky;
+  z-index: 1;
+  background: var(--paper);
+}
+.recoveryGrid .radiusAxis,
+.recoveryGrid .cornerAxis {
+  left: 0;
+}
+.recoveryGrid .periodAxis,
+.recoveryGrid .cornerAxis {
+  top: 0;
+}
+.recoveryGrid .cornerAxis {
+  z-index: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-still]) .validation .recoveryGrid button {
+    transition:
+      border-color 0.14s,
+      box-shadow 0.14s;
+  }
+}

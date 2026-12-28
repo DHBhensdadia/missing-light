@@ -382,7 +382,12 @@ function signalSearch(s) {
         ),
         button("Inspect individual events", () => route("sparse")),
       );
-    out.append(caution());
+    out.append(
+      caution(),
+      button("Check this search against noise", () =>
+        s.state.inspectAlarm(record, d.alternatives[focus.a]?.clock),
+      ),
+    );
     report(out, record);
   };
   fold.append(

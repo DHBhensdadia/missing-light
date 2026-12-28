@@ -107,6 +107,39 @@ async function exercise(browser, link) {
   await click("freezeDemo");
   await click("openTest");
   assert.match(await p.innerText("#task-challenge"), /First recorded opening/);
+  await click("station-uncertainty");
+  await p.locator("#replicas").evaluate((el) => {
+    el.closest("details").open = true;
+  });
+  await p.fill("#replicas", "2");
+  await click("replayNoise");
+  assert.match(
+    await p.innerText("#task-uncertainty"),
+    /How often did noise reach this peak/,
+  );
+  await click("station-reference");
+  await click("splitTest");
+  assert.match(await p.innerText("#task-reference"), /cannot be separated/);
+  await click("fixSplit");
+  assert.equal(await p.locator("#fixSplit").count(), 0);
+  await click("station-trials");
+  assert.equal(await p.locator("#scorePair").count(), 0);
+  await click("freezePair");
+  await click("scorePair");
+  assert.equal(await p.locator("#pairTarget option").count(), 2);
+  await click("station-recovery");
+  await click("mapRecovery");
+  await p.getByRole("button", { name: /0.9 days, radius ratio 0.28,/ }).click();
+  assert.match(await p.innerText("#task-recovery"), /Untested coordinate/);
+  await p.keyboard.press("ArrowDown");
+  assert.match(await p.innerText("#task-recovery"), /Rate withheld/);
+  await click("station-population");
+  await click("surveyStress");
+  await p.selectOption("#sizeClass", "3");
+  assert.match(
+    await p.innerText("#task-population"),
+    /Rate withheld · No recoveries/,
+  );
   await click("station-fold");
   await p.setViewportSize({ width: 320, height: 800 });
   assert.equal(
