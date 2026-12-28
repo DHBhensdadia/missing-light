@@ -78,6 +78,10 @@ def workspace(parser: argparse.ArgumentParser, *, local: bool = False) -> str:
                 "learning.js",
                 "campaign.js",
                 "handoff.js",
+                "observing.js",
+                "night.js",
+                "follow.js",
+                "observations.js",
                 "work.js",
             )
         )
@@ -132,6 +136,8 @@ def workspace(parser: argparse.ArgumentParser, *, local: bool = False) -> str:
             + asset("validation.css")
             + "\n"
             + asset("review.css")
+            + "\n"
+            + asset("observing.css")
             if local
             else ""
         ),

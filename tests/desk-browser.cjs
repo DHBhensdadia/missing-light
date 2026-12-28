@@ -153,6 +153,28 @@ async function exercise(browser, link) {
   await click("practiceStart");
   assert.equal(await p.locator("#nextPractice").count(), 1);
   assert.doesNotMatch(await p.innerText("#task-practice"), /Revealed/);
+  await click("station-forecast");
+  await click("forecast-plan");
+  const night = () => p.innerText("#task-forecast");
+  assert.match(await night(), /15 min lost/);
+  await p.selectOption("#whichSite", "1");
+  assert.match(await night(), /Full envelope/);
+  await click("station-campaign");
+  await click("campaign-campaign");
+  await click("record-partial");
+  assert.match(await p.innerText("#task-campaign"), /Weights unchanged/);
+  await click("station-instruments");
+  await click("instruments-combined");
+  assert.match(await p.innerText("#task-instruments"), /No exclusion/);
+  await click("station-timing");
+  await click("timing-offset");
+  assert.match(await p.innerText("#task-timing"), /Clock revision withheld/);
+  await click("station-orbital");
+  await click("orbital-phase");
+  await click("aliasLight");
+  assert.match(await p.innerText("#task-orbital"), /Both orders · Occultation/);
+  await click("station-forecast");
+  assert.equal(await p.inputValue("#whichSite"), "1");
   await click("station-fold");
   await p.setViewportSize({ width: 320, height: 800 });
   assert.equal(

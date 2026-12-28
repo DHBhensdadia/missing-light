@@ -34,7 +34,8 @@ function reviewDesk(ui) {
           form.pick,
           r.id,
           [
-            r.example ? "Simulation" : "Study",
+            r.example || r.origin === "simulation" ? "Simulation" : "Study",
+            r.study || "",
             r.orbit ? "Orbits" : r.watch ? "Arrivals" : "",
             shorten(r.id),
             r.stamp,
@@ -72,7 +73,9 @@ function reviewDesk(ui) {
     out.replaceChildren(
       node(
         "p",
-        (meta.example ? "Simulation" : "Private study") +
+        (meta.example || meta.origin === "simulation"
+          ? "Simulation"
+          : "Private study") +
           "  /  " +
           shorten(meta.id) +
           "  ·  " +
@@ -167,4 +170,5 @@ function reviewDesk(ui) {
   learningDesk(tools);
   campaignDesk(tools);
   handoffDesk(tools);
+  observingDesk(tools);
 }
