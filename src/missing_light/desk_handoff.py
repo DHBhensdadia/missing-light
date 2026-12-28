@@ -80,7 +80,7 @@ def _delivery(folder: Path, example: bool, data: Document) -> Document:
     )
 
 
-def _recipient(folder: Path, raw: bytes, expected: str) -> Document:
+def verify_copy(folder: Path, raw: bytes, expected: str) -> Document:
     # No general archive extraction. Only known files in flat revision folders.
     total = 0
     pattern = (
@@ -126,7 +126,7 @@ def receive(data: Document) -> Document:
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         if data["op"] == "recipient":
-            return _recipient(
+            return verify_copy(
                 root,
                 binary(data["file"], LIMIT),
                 text(data["expect"], "expected manifest digest", 64),

@@ -1,0 +1,176 @@
+/* The sky and the observing constraints use separate marks. */
+.observing .studyOrigin {
+  color: var(--quiet);
+  font: 0.86rem/1.6 var(--mono);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  margin: 0 0 0.65rem;
+}
+.observing .instrument h3 {
+  font: 500 clamp(1.32rem, 2.2vw, 1.8rem)/1.18 var(--serif);
+  margin: 0.25rem 0 0.8rem;
+  letter-spacing: -0.025em;
+}
+.observing .visitDetails,
+.observing .branchResult:not(:empty) {
+  margin-block: 1rem;
+}
+.observing .branchResult:not(:empty) {
+  border-inline-start: 2px solid var(--cold);
+  padding-inline-start: 0.9rem;
+}
+.observing .receipt,
+.observing .probeText {
+  display: grid;
+  gap: 0.28rem;
+  align-items: start;
+  margin: 0.85rem 0;
+  padding: 0.85rem 0;
+  font: 0.88rem/1.55 var(--mono);
+  font-variant-numeric: tabular-nums;
+  border-block: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.observing .probeText strong {
+  font: 500 1.2rem/1.25 var(--mono);
+  color: var(--cold);
+}
+.observing .receipt {
+  gap: 0.8rem;
+  justify-items: start;
+}
+.observing .receipt code {
+  max-width: 100%;
+  user-select: all;
+}
+.observing .studyExit {
+  padding-top: 1.25rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--edge);
+}
+.observing .studyExit > button {
+  margin: 0 0.5rem 0.6rem 0;
+}
+.observing .signalArt .probeRing {
+  fill: none;
+  stroke: var(--warm);
+  stroke-width: 1.7;
+}
+.observing .signalArt .starTrack {
+  stroke: var(--cold);
+  stroke-width: 2.2;
+}
+.observing .signalArt .solar {
+  stroke: var(--warm);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.8;
+}
+.observing .signalArt .notch {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.observing .signalArt .sunDot {
+  fill: var(--warm);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+.observing .signalArt .wingBand {
+  fill: var(--cold);
+  fill-opacity: 0.33;
+}
+.observing .signalArt .closedBand {
+  fill: var(--base);
+}
+.observing .signalArt .eventBand {
+  fill: var(--cold);
+  fill-opacity: 0.82;
+}
+.observing .signalArt .marginBand {
+  fill: none;
+  stroke: var(--quiet);
+  stroke-dasharray: 3 3;
+}
+.observing .nightInstrument h2 {
+  margin: 0;
+}
+.observing .signalArt .hairline {
+  stroke: var(--ink);
+  stroke-width: 1.1;
+}
+.observing .nightInstrument .cluster {
+  margin-top: 1.1rem;
+}
+.observing .nightInstrument .chartWindow {
+  margin-block: 0.95rem;
+}
+.observing .branchResult,
+.observing .visitDetails,
+.observing .instrument {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.observing .probeText > * {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-still]) .observing .probeRing {
+    transition:
+      cx 0.12s ease-out,
+      cy 0.12s ease-out;
+  }
+}
+@media (forced-colors: active) {
+  .observing .signalArt :is(path, polyline) {
+    stroke: CanvasText;
+  }
+}
+
+.observing .belowHorizon {
+  fill: var(--base);
+  opacity: 0.43;
+}
+.observing .restricted {
+  fill: var(--base);
+  opacity: 0.45;
+}
+.observing .signalArt .skyTime {
+  font-size: 16px;
+  font-weight: 600;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+}
+.observing .visitClock {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.9rem;
+}
+.observing .timeCell {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  font: 0.86rem/1.48 var(--mono);
+  color: var(--quiet);
+}
+.observing .timeCell strong {
+  font: 500 0.98rem/1.4 var(--mono);
+  color: var(--ink);
+}
+.observing .timeCell p {
+  margin: 0;
+}
+@media (max-width: 42rem) {
+  .observing .timeCell {
+    border-top: 1px solid var(--edge);
+    padding-top: 0.65rem;
+    grid-template-columns: auto 1fr;
+  }
+  .observing .timeCell strong {
+    text-align: right;
+    font-size: 0.875rem;
+  }
+  .observing .timeCell p {
+    grid-column: 1/-1;
+  }
+}

@@ -34,6 +34,12 @@ def upload(root: Path, name: str, data: object) -> Path:
     return path
 
 
+def table_name(name: str) -> bool:
+    return bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _.+-]{0,99}", name)) and not name.endswith(
+        (" ", ".")
+    )
+
+
 def attachments(root: Path, files: list[Document], names: set[str]) -> None:
     if not isinstance(files, list) or not 1 <= len(files) <= 120 or len(files) != len(names):
         raise CaseError("Select the complete set of referenced files only.")
@@ -42,7 +48,7 @@ def attachments(root: Path, files: list[Document], names: set[str]) -> None:
     for row in files:
         fields(row, {"name", "file"})
         name = row["name"]
-        if name not in pending or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,99}", name):
+        if name not in pending or not table_name(name):
             raise CaseError("Match each attachment once by its plain filename.")
         pending.remove(name)
         raw = binary(row["file"], LIMIT)
@@ -77,6 +83,10 @@ def study(root: Path, key: str) -> tuple[Path, Document]:
 
 def execute(folder: Path, meta: Document, data: Document) -> Document:
     page = meta["page"]
+    if page in ("forecast", "campaign", "instruments", "timing", "orbital"):
+        from . import desk_observing
+
+        return desk_observing.run(folder, meta, data)
     if page in ("model", "replay"):
         from . import desk_learning
 

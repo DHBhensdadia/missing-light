@@ -67,6 +67,34 @@ Open **Validate**. Each page has a simulation and a saved evidence picker. A rep
 
 Use separate private workspaces for analysts and coordinators. Opening answers makes outcomes visible in that workspace. Repeat warnings count prior scores recorded there. They cannot prove independent custody or detect work done elsewhere. Anonymous curves, submissions, survey records and private downloads can still identify a study. These examples demonstrate procedures. Their thresholds, fitted uncertainties and rates require independent validation for a real survey.
 
+## Plan and reconcile observations
+
+Open **Plan** or find a method by name. Each example starts a separate simulated study. Moving between tools does not assume the same star, clock, instrument or fit. For your own study, verify these independently before comparing results.
+
+1. In **Observing window**, choose **Compare two sites**. On West ridge the transit ends near 05:10. Thirty minutes of baseline takes the visit to 05:40, about 15 minutes beyond the 05:25 cutoff. Switch to Island for the same event. Compare the stale prediction, then **Cross the clock change** and check the UTC offsets of the repeated hour. Read exact boundaries alongside the altitude plot. A window never books a telescope.
+2. In **Campaign and returns**, choose **Freeze simulated forecast**. Use **Save forecast and receipt** and keep the SHA-256 independently. Record **Early crossing · Partial baseline**. The visit is spent but its missing baseline supplies no evidence against the short orbit. Inspect the original forecast. Freeze separate simulations to compare weather loss, a noisy visit and a well measured quiet visit. Replay decision policies against the original forecast, or start **Search earlier exposures** to distinguish a gap from a measured absence.
+3. In **Joint evidence**, choose **Fit two instruments**. Inspect the original readings and the per-instrument corrections. Omit an instrument and check which solutions still constrain the system. In imaging, check how many trials fall outside the measured separations before interpreting a contrast limit.
+4. In **Timing and dynamics**, compare **Combine observers** with **Shift one clock**. In **Test later epochs**, use the arrow keys to follow one event through timing, duration and depth when available. Change models and check the later open marks separately from the fitted epochs. A withheld revision or a missing event cannot supply a new prediction.
+5. In **Orbital light and shape**, try **Measure orbital light**. Compare the surviving terms after allowing for rotation, the sampled phases and the eclipse alternatives. **Compare silhouettes** tests competing profiles. A preferred model is conditional on those choices.
+
+### Use a prepared study
+
+Choose the destination and provide its JSON plan. The linked guides include input formats and reproducible examples.
+
+| Destination | Plan |
+|---|---|
+| Observing window | [night/1](night.md) and, for a measured contact clock, the verified case ZIP with its independent manifest SHA-256 |
+| Campaign and returns | [follow/1 or archive/1](follow.md) |
+| Joint evidence | [joint/1](joint.md) |
+| Timing and dynamics | [timing/1](follow.md) or [variations/1 or binary/1](dynamics.md) |
+| Orbital light and shape | [orbit/1 or profiles/1](light.md) |
+
+Select exactly the referenced tables by plain filename, with no directory components. Keep attachments within 120 files and 34 MiB total. The encoded request including the plan must fit in 48 MiB. Use the terminal for larger studies.
+
+For a real return, prepare the [observation JSON](follow.md) with the selected `test`, the independently saved current `forecast` digest and any required photometry. Enter that same digest and select **Verify and record**. Save the new receipt before the next visit. Each accepted return adds a record and preserves the original. If the receipt has changed, check the latest history before preparing another submission.
+
+Back up the whole private workspace, including the `review-*` directories. Reopen the saved study to recover its reports and accepted returns. Comparison controls run temporary alternatives. They do not replace a saved fit. Keep downloads private and close finished reports to free reader slots.
+
 ## Review a campaign
 
 Use **Review** in the local workspace. Keep its entire directory private. Each new study has a separate `review-…` folder with its own inputs and receipts. The coordinator has access to the assignment map, submissions and instructor material. Give reviewers only their assigned packet. Anyone with access to the coordinator's machine could read those files.

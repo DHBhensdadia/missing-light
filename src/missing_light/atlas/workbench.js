@@ -12,6 +12,7 @@ const bench = (() => {
       "Validate",
       ["uncertainty", "reference", "trials", "recovery", "population"],
     ],
+    ["Plan", ["forecast", "campaign", "instruments", "timing", "orbital"]],
     ["Review", ["model", "replay", "queue", "review"]],
     ["Communicate", ["export", "practice", "monitor"]],
     ["Run", ["estimate", "jobs", "transfer", "reproduce"]],
@@ -307,6 +308,11 @@ const bench = (() => {
       "export",
       "practice",
       "monitor",
+      "forecast",
+      "campaign",
+      "instruments",
+      "timing",
+      "orbital",
     ].includes(k);
     const targets = pages[k].methods.length
       ? pages[k].methods
