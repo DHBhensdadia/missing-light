@@ -162,7 +162,7 @@ def _verify(info: Document, required: set[str]) -> None:
             raise CaseError("Verify the primary and science FITS checksums.")
 
 
-def load(path: Path) -> Stamp:
+def load(path: Path, *, allow_detector: bool = False) -> Stamp:
     from astropy.wcs import WCS  # type: ignore[import-untyped]
 
     raw = read_input(path)
@@ -194,18 +194,30 @@ def load(path: Path) -> Stamp:
             raise CaseError("Expected the matching aperture image.")
         ny = integer(ap.header["NAXIS2"], "height", 2, 64)
         nx = integer(ap.header["NAXIS1"], "width", 2, 64)
-        if not all(key in ap.header for key in ("CRPIX1", "CRPIX2", "CRVAL1", "CRVAL2")) or not (
-            all(key in ap.header for key in ("CDELT1", "CDELT2"))
-            or all(key in ap.header for key in ("CD1_1", "CD2_2"))
-        ):
-            raise CaseError("Incomplete aperture WCS.")
-        wcs = WCS(ap.header, naxis=2, fix=False)
-        if (
-            not wcs.has_celestial
-            or wcs.wcs.radesys != "ICRS"
-            or list(wcs.wcs.ctype) != ["RA---TAN", "DEC--TAN"]
-        ):
-            raise CaseError("Provide the stamp's celestial RA/Dec tangent WCS.")
+        try:
+            if not all(
+                key in ap.header for key in ("CRPIX1", "CRPIX2", "CRVAL1", "CRVAL2")
+            ) or not (
+                all(key in ap.header for key in ("CDELT1", "CDELT2"))
+                or all(key in ap.header for key in ("CD1_1", "CD2_2"))
+            ):
+                raise CaseError("Incomplete aperture WCS.")
+            wcs = WCS(ap.header, naxis=2, fix=False)
+            if (
+                not wcs.has_celestial
+                or wcs.wcs.radesys != "ICRS"
+                or list(wcs.wcs.ctype) != ["RA---TAN", "DEC--TAN"]
+            ):
+                raise CaseError("Provide the stamp's celestial RA/Dec tangent WCS.")
+            yy, xx = np.indices((ny, nx))
+            if not np.isfinite(
+                wcs.all_pix2world(np.column_stack([xx.ravel(), yy.ravel()]), 0)
+            ).all():
+                raise CaseError("Nonfinite sky projection.")
+        except (CaseError, ValueError, TypeError, ArithmeticError) as exc:
+            if not allow_detector:
+                raise CaseError(str(exc)) from exc
+            wcs = None
         step = bounded(p["TIMEDEL"], "cadence days", 1e-6, 1)
         clock = _clock(h)
         frames, center = _slots(clock, light, mid, width, step)
@@ -260,7 +272,7 @@ def load(path: Path) -> Stamp:
             ny=ny,
             masks=names,
             epoch=2000 + (mid + 2457000 - 2451545) / 365.25,
-            wcs=wcs.to_header_string(),
+            wcs=wcs.to_header_string() if wcs is not None else None,
             sky=np.flatnonzero(sky).tolist(),
         )
     support = np.isfinite(cube) & np.isfinite(err) & (err > 0)

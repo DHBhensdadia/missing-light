@@ -31,6 +31,10 @@ def dispatch(root: Path, value: object) -> Document:
         return desk_science.product(name, data)
     if name == "inventory":
         return desk_science.inventory(data)
+    if name == "diagnostic":
+        from .desk_cases import dispatch as diagnostic
+
+        return diagnostic(root, data)
     with desk_archive.journal(root) as db:
         if name == "run_file":
             saved = desk_science.record(db, data["id"])

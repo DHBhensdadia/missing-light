@@ -1,0 +1,147 @@
+/* Let the observation set the aspect ratio. Retain the film edge and ink scale. */
+#workbench .benchbar label[hidden],
+#workbench .savedStudy[hidden],
+#workbench .diagnostic [hidden] {
+  display: none;
+}
+.studyQuestion {
+  font: 1.12rem/1.6 var(--sans, system-ui);
+  color: var(--quiet);
+  margin: 0.55rem 0 1.35rem;
+}
+.savedStudy,
+.coordinates {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-end;
+  margin: 0.8rem 0 1.4rem;
+}
+.savedStudy label {
+  flex: 1;
+  min-width: 0;
+}
+.savedStudy button {
+  min-height: 2.7rem;
+}
+.diagnostic .signalOutput:not(:empty) {
+  margin-top: 1.9rem;
+}
+.diagnostic .instrument {
+  margin-top: 1.1rem;
+}
+.detectorBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(14rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  align-items: center;
+}
+.detectorPanel {
+  min-width: 0;
+}
+.detectorPanel strong {
+  font-size: 1.05rem;
+  font-weight: 540;
+}
+.stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+}
+.stamp figcaption {
+  color: var(--quiet);
+  font: 0.84rem/1.5 var(--mono);
+  letter-spacing: 0.02em;
+}
+.stamp canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+  border-radius: 0.32rem;
+  touch-action: manipulation;
+}
+.stamp canvas:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+.triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.2vw, 1.2rem);
+  margin: 0 0 1.4rem;
+}
+.coordinates label {
+  width: 6rem;
+  max-width: 45%;
+}
+.cellValue {
+  flex: 1;
+  align-self: center;
+  color: var(--warm);
+  font: 0.88rem/1.7 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.diagnostic .signalArt .sampled {
+  fill: var(--quiet);
+  opacity: 0.38;
+}
+.diagnostic .signalArt .trigger {
+  fill: var(--warm);
+}
+.diagnostic .draftResult {
+  margin-bottom: 1rem;
+}
+.signalOutput .stamp + .stamp {
+  margin-top: 0;
+}
+@media (max-width: 72rem) {
+  .detectorBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .detectorBody .stamp {
+    width: min(100%, 30rem);
+    margin: auto;
+  }
+}
+@media (max-width: 48rem) {
+  .coordinates,
+  .savedStudy {
+    flex-wrap: wrap;
+  }
+  .cellValue {
+    flex-basis: 100%;
+  }
+  .triptych {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .triptych .stamp {
+    max-width: 24rem;
+    width: 100%;
+    margin: auto;
+  }
+}
+@media (max-width: 32rem) {
+  .savedStudy label {
+    flex-basis: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .diagnostic .signalArt .trigger {
+    fill: Highlight;
+  }
+  .diagnostic .signalArt .sampled {
+    fill: CanvasText;
+  }
+}
+.diagnostic .signalArt .shiftContour {
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 1.4;
+}
+@media (forced-colors: active) {
+  .diagnostic .signalArt .shiftContour {
+    stroke: CanvasText;
+  }
+}

@@ -81,6 +81,32 @@ async function exercise(browser, link) {
   await click("fitContacts");
   await p.selectOption("#measureEvent", "1");
   assert.match(await p.innerText("#task-measure"), /withheld/);
+  await click("station-discrimination");
+  await click("checkRivals");
+  assert.match(
+    await p.innerText("#task-discrimination"),
+    /comparison unavailable/,
+  );
+  await click("station-field");
+  await click("loadScene");
+  await p.focus("#task-field canvas");
+  await p.keyboard.press("ArrowRight");
+  await p.keyboard.press("ArrowRight");
+  assert.equal(await p.inputValue("#cellx"), "6");
+  await click("editCell");
+  await click("measureDraft");
+  assert.match(await p.innerText("#task-field"), /19277/);
+  await click("station-source");
+  assert.equal(await p.inputValue("#lossx"), "6");
+  assert.equal(await p.locator("#task-source canvas").count(), 3);
+  await click("station-coincidences");
+  await click("fieldSignals");
+  assert.equal(await p.locator("#detectorChoice option").count(), 2);
+  await click("station-challenge");
+  assert.equal(await p.locator("#openTest").count(), 0);
+  await click("freezeDemo");
+  await click("openTest");
+  assert.match(await p.innerText("#task-challenge"), /First recorded opening/);
   await click("station-fold");
   await p.setViewportSize({ width: 320, height: 800 });
   assert.equal(
